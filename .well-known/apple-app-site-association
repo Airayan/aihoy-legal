@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["N363H4X4P4.com.aihoy.app"],
+        "components": [
+          { "/": "/trip/*", "comment": "megosztott túra" },
+          { "/": "/w/*", "comment": "megosztott utazási ablak" }
+        ]
+      }
+    ]
+  }
+}
