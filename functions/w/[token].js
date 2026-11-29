@@ -12,6 +12,13 @@
 // NEM a profilkép, tudatos, ablakonkénti döntés, és MEGJELENIK a linken, ha
 // van. Ha nincs feltöltve, a viselkedés változatlan (nincs kép).
 //
+// TÖBB KÉP (2026-11-29, 105_ablak_kepek.sql): az RPC `photo_urls`-t is ad
+// (legfeljebb 5, a létrehozó SAJÁT ablak-képtárából — a szerver ellenőrzi);
+// az első a borító (= photo_url, ez megy og:image-nek). 1 képnél a régi nagy
+// kép, 2–5 képnél oldalra húzható galéria — JavaScript NÉLKÜL (CSS
+// scroll-snap), a következő kép kicsit belóg, hogy látsszon: van még.
+// A régi RPC-re (photo_urls nélkül) is működik: akkor a photo_url az egyetlen kép.
+//
 // NYELV (2026-08-18): az oldal a LÁTOGATÓ böngészőnyelvén jelenik meg
 // (Accept-Language → pickLang), nem a létrehozóén. A felhasználó saját
 // szövege (úti cél, leírás) természetesen marad úgy, ahogy beírták.
@@ -23,6 +30,73 @@ import {
 } from '../_shared.js';
 
 const TOKEN_RE = /^[0-9a-f]{8,64}$/i;
+
+// A képek CSAK a projekt nyilvános ablak-képtárából jöhetnek (a szerver is
+// ezt kényszeríti ki — itt egy második, olcsó zár, hogy a src-be soha ne
+// kerüljön más).
+const PHOTO_PREFIX =
+  'https://seufpmzohygxjycpplli.supabase.co/storage/v1/object/public/window_photos/';
+const MAX_PHOTOS = 5;
+
+// Fényképező ikon a darabszám-jelvényhez (a _shared.js ikonjaival azonos stílus).
+const CAMERA_ICON =
+  '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">' +
+  '<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>' +
+  '<circle cx="12" cy="13" r="3"/></svg>';
+
+// A galéria saját stílusa — itt, nem a _shared.js-ben, hogy a változás
+// egyetlen fájl maradjon. (A <style> a <body>-ban is érvényes.)
+const GALLERY_CSS = `<style>
+  .gal-wrap{position:relative;background:#0E1C30}
+  .gal{
+    display:flex;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;
+    scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+    scrollbar-width:thin;scrollbar-color:rgba(234,241,245,.25) transparent;
+  }
+  .gal img{
+    flex:0 0 88%;width:88%;aspect-ratio:4/3;object-fit:cover;display:block;
+    scroll-snap-align:start;background:#0E1C30;
+  }
+  .gal img:last-child{scroll-snap-align:end}
+  .gal-n{
+    position:absolute;top:10px;right:10px;pointer-events:none;
+    display:flex;align-items:center;gap:6px;
+    background:rgba(6,14,26,.72);color:#fff;border-radius:999px;
+    padding:4px 10px;font-size:12.5px;font-weight:600;
+  }
+  .gal-n .ic{width:14px;height:14px}
+</style>`;
+
+/** A megjelenítendő képek: photo_urls (sorrendben), különben a photo_url. */
+function windowPhotos(w) {
+  const list = Array.isArray(w.photo_urls) && w.photo_urls.length > 0
+    ? w.photo_urls
+    : (w.photo_url ? [w.photo_url] : []);
+  const out = [];
+  for (const u of list) {
+    const s = String(u || '').trim();
+    if (s.startsWith(PHOTO_PREFIX) && !out.includes(s)) out.push(s);
+    if (out.length >= MAX_PHOTOS) break;
+  }
+  return out;
+}
+
+/** 0 kép → semmi · 1 → a régi nagy kép · 2–5 → húzható galéria + darabszám. */
+function photoBlock(photos) {
+  if (photos.length === 0) return '';
+  if (photos.length === 1) {
+    return `<img class="hero" src="${esc(photos[0])}" alt="" loading="lazy">`;
+  }
+  const imgs = photos
+    .map((u, i) =>
+      `<img src="${esc(u)}" alt="" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`)
+    .join('');
+  return `${GALLERY_CSS}
+      <div class="gal-wrap">
+        <div class="gal">${imgs}</div>
+        <span class="gal-n">${CAMERA_ICON}${photos.length}</span>
+      </div>`;
+}
 
 export async function onRequestGet({ params, env, request }) {
   const lang = pickLang(request);
@@ -66,13 +140,11 @@ export async function onRequestGet({ params, env, request }) {
     ? w.activities.map((a) => plainLabel(activityLabel(lang, a)))
     : [];
 
+  const photos = windowPhotos(w);
+
   const inner = `
     <div class="card">
-      ${
-        w.photo_url
-          ? `<img class="hero" src="${esc(w.photo_url)}" alt="" loading="lazy">`
-          : ''
-      }
+      ${photoBlock(photos)}
       <div class="body">
         <h1>${esc(who)}</h1>
         <div class="sub">${esc(t(lang, 'windowSub'))}</div>
@@ -107,7 +179,8 @@ export async function onRequestGet({ params, env, request }) {
     // Ha a létrehozó feltöltött egy ablak-képet (photo_url), AZ megy ki
     // social-előnézetnek is — ha nincs, marad az arculati kép (a shell()
     // esik vissza rá a _shared.js-ben).
-    ogImage: w.photo_url || null,
+    // 105: a borító (photos[0] = photo_url) — több kép esetén is csak ez.
+    ogImage: photos[0] || null,
     ogUrl: `https://aihoy.app/w/${token}`,
     // A megosztott ablak ne kerüljön keresőbe: a link címzetteknek szól.
     noindex: true,
