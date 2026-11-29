@@ -1,0 +1,4 @@
+# 182: az iOS az aihoy.app linkek ellenőrzésénél JSON-t vár
+/.well-known/apple-app-site-association
+  Content-Type: application/json
+  Cache-Control: public, max-age=3600
