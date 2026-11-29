@@ -122,14 +122,14 @@ const DICT = {
     modeCharterHost: 'Charter program',
     // 163: szárazföldi (TerrAihoy!) túratípusok — az app szövegeivel egyezően
     modeOffroad: 'Terepjárós túra', modeMotorbike: 'Motoros túra',
-    modeCycling: 'Kerékpártúra', modeHiking: 'Gyalogtúra',
+    modeCycling: 'Kerékpártúra', modeHiking: 'Gyalogtúra', modeWinter: 'Téli sporttúra',
     actSailing: '⛵ Hajózás', actDiving: '🤿 Búvárkodás', actSnorkeling: '🥽 Snorkeling',
     actFishing: '🎣 Horgászat', actWhale: '🐋 Bálnales', actKayak: '🛶 Kajak',
     actBeach: '🏖️ Strand', actCulture: '🏛️ Kultúra', actRuins: '🏺 Romkereső',
     actHiking: '🥾 Gyaloglás', actCycling: '🚴 Kerékpározás', actFood: '🍽️ Gasztro',
     actNightlife: '🎉 Szórakozás', actBaby: '👶 Kisgyerekes',
     // 2026-11-16: TerrAihoy-tevékenységek (az app 156-os buildjétől)
-    actWalking: '🚶 Séta', actMotorbike: '🏍️ Motorozás', actOffroad: '🚙 Terepezés', actDrinks: '☕ Igyunk valamit',
+    actWalking: '🚶 Séta', actMotorbike: '🏍️ Motorozás', actOffroad: '🚙 Terepezés', actDrinks: '☕ Igyunk valamit', actWinter: '⛷️ Téli sportok',
     actParty: '🎉 Buli', actSurf: '🏄 Szörf', actWakeboard: '🏄 Wakeboard',
   },
   en: {
@@ -180,14 +180,14 @@ const DICT = {
     modeCharterHost: 'Charter programme',
     // 163: szárazföldi (TerrAihoy!) túratípusok — az app szövegeivel egyezően
     modeOffroad: '4×4 off-road tour', modeMotorbike: 'Motorbike tour',
-    modeCycling: 'Cycling trip', modeHiking: 'Hiking trip',
+    modeCycling: 'Cycling trip', modeHiking: 'Hiking trip', modeWinter: 'Winter sports trip',
     actSailing: '⛵ Sailing', actDiving: '🤿 Diving', actSnorkeling: '🥽 Snorkelling',
     actFishing: '🎣 Fishing', actWhale: '🐋 Whale watching', actKayak: '🛶 Kayaking',
     actBeach: '🏖️ Beach', actCulture: '🏛️ Culture', actRuins: '🏺 Ruins',
     actHiking: '🥾 Hiking', actCycling: '🚴 Cycling', actFood: '🍽️ Food',
     actNightlife: '🎉 Nightlife', actBaby: '👶 With small children',
     // 2026-11-16: TerrAihoy-tevékenységek (az app 156-os buildjétől)
-    actWalking: '🚶 Walk', actMotorbike: '🏍️ Motorbiking', actOffroad: '🚙 Off-roading', actDrinks: '☕ Grab a drink',
+    actWalking: '🚶 Walk', actMotorbike: '🏍️ Motorbiking', actOffroad: '🚙 Off-roading', actDrinks: '☕ Grab a drink', actWinter: '⛷️ Winter sports',
     actParty: '🎉 Party', actSurf: '🏄 Surfing', actWakeboard: '🏄 Wakeboarding',
   },
   hr: {
@@ -238,14 +238,14 @@ const DICT = {
     modeCharterHost: 'Charter program',
     // 163: szárazföldi (TerrAihoy!) túratípusok — az app szövegeivel egyezően
     modeOffroad: 'Izlet terencem', modeMotorbike: 'Moto izlet',
-    modeCycling: 'Biciklistički izlet', modeHiking: 'Pješačka tura',
+    modeCycling: 'Biciklistički izlet', modeHiking: 'Pješačka tura', modeWinter: 'Zimski sportski izlet',
     actSailing: '⛵ Jedrenje', actDiving: '🤿 Ronjenje', actSnorkeling: '🥽 Ronjenje na dah',
     actFishing: '🎣 Ribolov', actWhale: '🐋 Promatranje kitova', actKayak: '🛶 Kajak',
     actBeach: '🏖️ Plaža', actCulture: '🏛️ Kultura', actRuins: '🏺 Ruševine',
     actHiking: '🥾 Pješačenje', actCycling: '🚴 Biciklizam', actFood: '🍽️ Gastro',
     actNightlife: '🎉 Izlasci', actBaby: '👶 S malom djecom',
     // 2026-11-16: TerrAihoy-tevékenységek (az app 156-os buildjétől)
-    actWalking: '🚶 Šetnja', actMotorbike: '🏍️ Vožnja motorom', actOffroad: '🚙 Off-road', actDrinks: '☕ Na piće',
+    actWalking: '🚶 Šetnja', actMotorbike: '🏍️ Vožnja motorom', actOffroad: '🚙 Off-road', actDrinks: '☕ Na piće', actWinter: '⛷️ Zimski sportovi',
     actParty: '🎉 Party', actSurf: '🏄 Surfanje', actWakeboard: '🏄 Wakeboard',
   },
   el: {
@@ -296,14 +296,14 @@ const DICT = {
     modeCharterHost: 'Πρόγραμμα charter',
     // 163: szárazföldi (TerrAihoy!) túratípusok — az app szövegeivel egyezően
     modeOffroad: 'Εκδρομή με 4×4', modeMotorbike: 'Εκδρομή με μοτοσυκλέτα',
-    modeCycling: 'Ποδηλατική εκδρομή', modeHiking: 'Πεζοπορία',
+    modeCycling: 'Ποδηλατική εκδρομή', modeHiking: 'Πεζοπορία', modeWinter: 'Εκδρομή χειμερινών σπορ',
     actSailing: '⛵ Ιστιοπλοΐα', actDiving: '🤿 Καταδύσεις', actSnorkeling: '🥽 Snorkeling',
     actFishing: '🎣 Ψάρεμα', actWhale: '🐋 Παρατήρηση φαλαινών', actKayak: '🛶 Καγιάκ',
     actBeach: '🏖️ Παραλία', actCulture: '🏛️ Πολιτισμός', actRuins: '🏺 Αρχαία ερείπια',
     actHiking: '🥾 Πεζοπορία', actCycling: '🚴 Ποδηλασία', actFood: '🍽️ Γαστρονομία',
     actNightlife: '🎉 Διασκέδαση', actBaby: '👶 Με μικρά παιδιά',
     // 2026-11-16: TerrAihoy-tevékenységek (az app 156-os buildjétől)
-    actWalking: '🚶 Βόλτα', actMotorbike: '🏍️ Βόλτα με μηχανή', actOffroad: '🚙 Off-road 4×4', actDrinks: '☕ Ένα ποτό',
+    actWalking: '🚶 Βόλτα', actMotorbike: '🏍️ Βόλτα με μηχανή', actOffroad: '🚙 Off-road 4×4', actDrinks: '☕ Ένα ποτό', actWinter: '⛷️ Χειμερινά σπορ',
     actParty: '🎉 Πάρτι', actSurf: '🏄 Σέρφινγκ', actWakeboard: '🏄 Wakeboard',
   },
   pl: {
@@ -354,14 +354,14 @@ const DICT = {
     modeCharterHost: 'Program czarterowy',
     // 163: szárazföldi (TerrAihoy!) túratípusok — az app szövegeivel egyezően
     modeOffroad: 'Wyprawa 4×4', modeMotorbike: 'Wyprawa motocyklowa',
-    modeCycling: 'Wycieczka rowerowa', modeHiking: 'Wycieczka piesza',
+    modeCycling: 'Wycieczka rowerowa', modeHiking: 'Wycieczka piesza', modeWinter: 'Wyjazd na sporty zimowe',
     actSailing: '⛵ Żeglarstwo', actDiving: '🤿 Nurkowanie', actSnorkeling: '🥽 Snorkeling',
     actFishing: '🎣 Wędkarstwo', actWhale: '🐋 Obserwacja wielorybów', actKayak: '🛶 Kajak',
     actBeach: '🏖️ Plaża', actCulture: '🏛️ Kultura', actRuins: '🏺 Ruiny',
     actHiking: '🥾 Wędrówki', actCycling: '🚴 Rower', actFood: '🍽️ Gastronomia',
     actNightlife: '🎉 Życie nocne', actBaby: '👶 Z małymi dziećmi',
     // 2026-11-16: TerrAihoy-tevékenységek (az app 156-os buildjétől)
-    actWalking: '🚶 Spacer', actMotorbike: '🏍️ Jazda motocyklem', actOffroad: '🚙 Off-road', actDrinks: '☕ Coś do picia',
+    actWalking: '🚶 Spacer', actMotorbike: '🏍️ Jazda motocyklem', actOffroad: '🚙 Off-road', actDrinks: '☕ Coś do picia', actWinter: '⛷️ Sporty zimowe',
     actParty: '🎉 Impreza', actSurf: '🏄 Surfing', actWakeboard: '🏄 Wakeboard',
   },
   de: {
@@ -412,14 +412,14 @@ const DICT = {
     modeCharterHost: 'Charter-Programm',
     // 163: szárazföldi (TerrAihoy!) túratípusok — az app szövegeivel egyezően
     modeOffroad: 'Geländewagen-Tour', modeMotorbike: 'Motorradtour',
-    modeCycling: 'Radtour', modeHiking: 'Wanderung',
+    modeCycling: 'Radtour', modeHiking: 'Wanderung', modeWinter: 'Wintersport-Tour',
     actSailing: '⛵ Segeln', actDiving: '🤿 Tauchen', actSnorkeling: '🥽 Schnorcheln',
     actFishing: '🎣 Angeln', actWhale: '🐋 Walbeobachtung', actKayak: '🛶 Kajak',
     actBeach: '🏖️ Strand', actCulture: '🏛️ Kultur', actRuins: '🏺 Ruinen',
     actHiking: '🥾 Wandern', actCycling: '🚴 Radfahren', actFood: '🍽️ Kulinarik',
     actNightlife: '🎉 Nachtleben', actBaby: '👶 Mit Kleinkindern',
     // 2026-11-16: TerrAihoy-tevékenységek (az app 156-os buildjétől)
-    actWalking: '🚶 Spaziergang', actMotorbike: '🏍️ Motorradfahren', actOffroad: '🚙 Offroad', actDrinks: '☕ Etwas trinken',
+    actWalking: '🚶 Spaziergang', actMotorbike: '🏍️ Motorradfahren', actOffroad: '🚙 Offroad', actDrinks: '☕ Etwas trinken', actWinter: '⛷️ Wintersport',
     actParty: '🎉 Party', actSurf: '🏄 Surfen', actWakeboard: '🏄 Wakeboard',
   },
   it: {
@@ -470,14 +470,14 @@ const DICT = {
     modeCharterHost: 'Programma charter',
     // 163: szárazföldi (TerrAihoy!) túratípusok — az app szövegeivel egyezően
     modeOffroad: 'Tour in fuoristrada', modeMotorbike: 'Tour in moto',
-    modeCycling: 'Tour in bici', modeHiking: 'Escursione a piedi',
+    modeCycling: 'Tour in bici', modeHiking: 'Escursione a piedi', modeWinter: 'Gita sulla neve',
     actSailing: '⛵ Vela', actDiving: '🤿 Immersioni', actSnorkeling: '🥽 Snorkeling',
     actFishing: '🎣 Pesca', actWhale: '🐋 Avvistamento balene', actKayak: '🛶 Kayak',
     actBeach: '🏖️ Spiaggia', actCulture: '🏛️ Cultura', actRuins: '🏺 Rovine',
     actHiking: '🥾 Escursioni', actCycling: '🚴 Ciclismo', actFood: '🍽️ Gastronomia',
     actNightlife: '🎉 Vita notturna', actBaby: '👶 Con bambini piccoli',
     // 2026-11-16: TerrAihoy-tevékenységek (az app 156-os buildjétől)
-    actWalking: '🚶 Passeggiata', actMotorbike: '🏍️ Giro in moto', actOffroad: '🚙 Fuoristrada', actDrinks: '☕ Bere qualcosa',
+    actWalking: '🚶 Passeggiata', actMotorbike: '🏍️ Giro in moto', actOffroad: '🚙 Fuoristrada', actDrinks: '☕ Bere qualcosa', actWinter: '⛷️ Sport invernali',
     actParty: '🎉 Festa', actSurf: '🏄 Surf', actWakeboard: '🏄 Wakeboard',
   },
 };
@@ -505,6 +505,8 @@ export function activityLabel(lang, key) {
     // 2026-11-16: TerrAihoy (szárazföldi mód) — az app 156-os buildjétől választhatók.
     walking: 'actWalking', motorbike: 'actMotorbike', offroad4x4: 'actOffroad',
     drinks: 'actDrinks',
+    // 2026-11-29: téli sport (az app 164-es buildjétől)
+    winter_sports: 'actWinter',
     // Régi értékek: már nem választhatók az appban, de meglévő sorokban
     // még szerepelhetnek. Megtartva, hogy azok se essenek vissza nyers kulcsra.
     party: 'actParty', surf: 'actSurf', wakeboard: 'actWakeboard',
@@ -525,6 +527,8 @@ export function modeLabel(lang, mode) {
     motorbike: 'modeMotorbike',
     cycling: 'modeCycling',
     hiking: 'modeHiking',
+    // 2026-11-29: téli sporttúra (164)
+    winter_sports: 'modeWinter',
   };
   const dictKey = map[mode];
   return dictKey ? t(lang, dictKey) : '';
@@ -532,7 +536,7 @@ export function modeLabel(lang, mode) {
 
 /** 163: szárazföldi (TerrAihoy!) túra-e — a trips.trip_mode alapján. */
 export function isLandMode(mode) {
-  return ['offroad4x4', 'motorbike', 'cycling', 'hiking'].includes(mode);
+  return ['offroad4x4', 'motorbike', 'cycling', 'hiking', 'winter_sports'].includes(mode);
 }
 
 /**

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Aihoy! — Everything's easier in good company | Company nearby</title>
-<meta name="description" content="Everything's easier in good company — but don't scroll all day: in a few minutes Aihoy! finds who nearby you can share a boat trip, a hike, a dive or just a free afternoon with, anywhere, anytime. If it clicks, the radar leads you there. Free Android app.">
+<meta name="description" content="Everything's easier in good company — but don't scroll all day: in a few minutes Aihoy! finds who nearby you can share a boat trip, a hike, a ski week, a dive or just a free afternoon with, anywhere, anytime. If it clicks, the radar leads you there. Free Android app.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://aihoy.app/">
 <link rel="alternate" hreflang="en" href="https://aihoy.app/">
@@ -372,6 +372,11 @@ footer { text-align: center; padding: 48px 24px; border-top: 1px solid var(--lin
 .terra-types { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .terra-types li { display: flex; gap: 12px; align-items: center; min-width: 0; background: var(--t-surface); border: 1px solid var(--t-line); border-radius: 14px; padding: 12px 14px; }
 .terra-types .ic { width: 22px; height: 22px; color: var(--t-accent); }
+.terra-types li.wide { grid-column: 1 / -1; }
+.terra-snow { display: flex; gap: 16px; align-items: flex-start; margin-top: 28px; background: var(--t-surface); border: 1px solid var(--t-line); border-radius: 18px; padding: 20px 22px; }
+.terra-snow > .ic { width: 30px; height: 30px; color: var(--t-accent); flex: 0 0 auto; margin-top: 2px; }
+.terra-snow h3 { font-size: 18px; font-weight: 700; margin: 0 0 6px; }
+.terra-snow p { margin: 0; color: var(--t-sec); font-size: 15px; line-height: 1.55; }
 .terra-types div { min-width: 0; }
 .terra-types b { display: block; font-size: 15px; font-weight: 600; line-height: 1.3; }
 .terra-types span { display: block; font-size: 12.5px; color: var(--t-sec); line-height: 1.4; }
@@ -574,6 +579,7 @@ footer { text-align: center; padding: 48px 24px; border-top: 1px solid var(--lin
   <symbol id="i-car" viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></symbol>
   <symbol id="i-bike" viewBox="0 0 24 24"><circle cx="18.5" cy="17.5" r="3.5"/><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="15" cy="5" r="1"/><path d="M12 17.5V14l-3-3 4-3 2 3h2"/></symbol>
   <symbol id="i-motorbike" viewBox="0 0 24 24"><circle cx="5.5" cy="16.5" r="3.5"/><circle cx="18.5" cy="16.5" r="3.5"/><path d="M5.5 16.5 9 11h6l-2.5 5.5H9"/><path d="M18.5 16.5 15 7h-2.5"/><path d="M7 9h4l1 2"/></symbol>
+  <symbol id="i-snowflake" viewBox="0 0 24 24"><path d="m10 20-1.25-2.5L6 18"/><path d="M10 4 8.75 6.5 6 6"/><path d="m14 20 1.25-2.5L18 18"/><path d="m14 4 1.25 2.5L18 6"/><path d="m17 21-3-6h-4"/><path d="m17 3-3 6 1.5 3"/><path d="M2 12h6.5L10 9"/><path d="m20 10-1.5 2 1.5 2"/><path d="M22 12h-6.5L14 15"/><path d="m4 10 1.5 2L4 14"/><path d="m7 21 3-6-1.5-3"/><path d="m7 3 3 6h4"/></symbol>
   <symbol id="i-mountain" viewBox="0 0 24 24"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></symbol>
   <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></symbol>
   <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></symbol>
@@ -624,7 +630,7 @@ footer { text-align: center; padding: 48px 24px; border-top: 1px solid var(--lin
   <div class="hero-brand"><img class="logo-mark" src="/favicon-192.png" width="44" height="44" alt=""><span class="hero-wordmark">Aihoy!</span><span class="hero-tagline">The Vibematcher</span></div>
   <div class="hero-modes" role="group" aria-label="Two modes">
     <a class="hero-mode" href="#what"><svg class="ic" aria-hidden="true"><use href="#i-sailboat"/></svg><span><b>Aihoy!</b><i id="mode-water">On water</i></span></a>
-    <a class="hero-mode hero-mode-terra" href="#terra"><svg class="ic" aria-hidden="true"><use href="#i-mountain"/></svg><span><b>TerrAihoy!</b><i id="mode-land">On land</i></span><em id="mode-new">New</em></a>
+    <a class="hero-mode hero-mode-terra" href="#terra"><svg class="ic" aria-hidden="true"><use href="#i-mountain"/></svg><span><b>TerrAihoy!</b><i id="mode-land">On land &amp; snow</i></span><em id="mode-new">New</em></a>
   </div>
   <p class="hero-where">Company nearby&nbsp;· anywhere,&nbsp;anytime</p>
   <h1 id="hero-title">Everything's easier<br>in good&nbsp;company. <span class="hero-sub">Don't scroll all day&nbsp;— a&nbsp;few&nbsp;minutes of Aihoy! is&nbsp;enough.</span></h1>
@@ -658,6 +664,7 @@ footer { text-align: center; padding: 48px 24px; border-top: 1px solid var(--lin
     <h2 class="section-title" id="pd-title">Not made to keep you scrolling</h2>
     <p class="pd-p" id="pd-p1">Aihoy! won't pile on screen time, and it isn't an album of strangers nearby to flick through. If you'd like to scroll all day, dating apps and social feeds are there for that — we'd rather point you to the beach.</p>
     <p class="pd-p" id="pd-p2">I'm building it to be as simple as possible, so it gives <strong>the most accurate match with the least use</strong>. Filter well, or post your travel window in time, and it finds who or what you're looking for straight away — and off you go.</p>
+    <p class="pd-p" id="pd-p3">No endless feed and no ads: what it shows you comes from your dates, your location and your filters. The more you tell it about your plans, the more accurate it gets.</p>
     <p class="kicker" id="pd-kicker">A few taps, then go and live.<br><span>Look at the view, the sea. You can put the phone&nbsp;down.</span></p>
   </div>
 </section>
@@ -667,14 +674,14 @@ footer { text-align: center; padding: 48px 24px; border-top: 1px solid var(--lin
   <div class="cans-inner">
     <p class="section-tag" id="can-tag">What the app does</p>
     <h2 class="section-title" id="can-title">Not just boats, and not just for one day</h2>
-    <p class="section-lead" id="can-lead">A boat rental is one day out of eight. Aihoy! finds company for the rest too — anywhere, anytime. It searches in five ways — on water and on land.</p>
+    <p class="section-lead" id="can-lead">A boat rental is one day out of eight. Aihoy! finds company for the rest too — anywhere, anytime. It searches in five ways — on water, on land and on snow.</p>
     <div class="cans-grid">
       <div class="can"><span class="f-ic"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></span><h3 id="can1-t">Trips near you</h3><p id="can1-d">Browse by date, price and seats left — you see what is actually reachable nearby, not an endless global catalogue.</p></div>
       <div class="can"><span class="f-ic"><svg class="ic" aria-hidden="true"><use href="#i-sparkles"/></svg></span><h3 id="can2-t">Or by vibe</h3><p id="can2-d">The same list, filtered to what suits you: style, interests, age range, language. Not more results — better ones.</p></div>
       <div class="can"><span class="f-ic"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg></span><h3 id="can3-t">Nothing posted? Post it yourself</h3><p id="can3-d">Spotted a six-seater down on the beach, or just got an idea? Put it up, and the people who want exactly that turn up.</p></div>
       <div class="can"><span class="f-ic"><svg class="ic" aria-hidden="true"><use href="#i-calendar-range"/></svg></span><h3 id="can4-t">Travel window — instead of a Facebook post</h3><p id="can4-d">Enter when and where you'll be. Only people whose dates overlap yours and who match your filters see it — not a whole group, most of whom aren't even going then.</p></div>
       <div class="can"><span class="f-ic"><svg class="ic" aria-hidden="true"><use href="#i-radar"/></svg></span><h3 id="can5-t">Radar — for the hours that open up</h3><p id="can5-d">Two free hours, on holiday or at home? A small boat going spare on the beach? See who's nearby in the same situation. I once arrived on Zakynthos three days early and wandered the town alone — that's what the Radar is for. And if it clicks, <a href="#aihoy">give them an Aihoy!</a> — the radar leads you there.</p></div>
-      <div class="can can-terra"><span class="f-ic"><svg class="ic" aria-hidden="true"><use href="#i-mountain"/></svg></span><h3 id="can6-t">TerrAihoy! — on land, too</h3><p id="can6-d">4×4, motorbike, cycling and hiking tours, with a radar tuned for dry land. One switch in the app — <a href="#terra">see what it does</a>.</p></div>
+      <div class="can can-terra"><span class="f-ic"><svg class="ic" aria-hidden="true"><use href="#i-mountain"/></svg></span><h3 id="can6-t">TerrAihoy! — on land and snow</h3><p id="can6-d">4×4, motorbike, cycling, hiking and winter sports tours, with a radar tuned for dry land. One switch in the app — <a href="#terra">see what it does</a>.</p></div>
     </div>
   </div>
 </section>
@@ -732,27 +739,33 @@ footer { text-align: center; padding: 48px 24px; border-top: 1px solid var(--lin
       <div class="terra-text">
         <p class="section-tag" id="terra-tag">New mode</p>
         <h2 class="section-title" id="terra-title">TerrAihoy!<span class="terra-sub">The same app — on dry land.</span></h2>
-        <p class="section-lead" id="terra-lead">Not everyone is after the water, and even sailors come ashore. One tap in the header and the app turns olive green: instead of boats you get 4×4, motorbike, cycling and hiking tours, and the radar shows whoever nearby is up for the same thing you are.</p>
+        <p class="section-lead" id="terra-lead">Not everyone is after the water, and even sailors come ashore. One tap in the header and the app turns olive green: instead of boats you get 4×4, motorbike, cycling, hiking and winter sports tours, and the radar shows whoever nearby is up for the same thing you are.</p>
         <ul class="terra-types">
           <li><svg class="ic" aria-hidden="true"><use href="#i-car"/></svg><div><b id="terra-t1">4×4 off-road tour</b><span id="terra-t1d">Overland, off-road, convoy</span></div></li>
           <li><svg class="ic" aria-hidden="true"><use href="#i-motorbike"/></svg><div><b id="terra-t2">Motorbike tour</b><span id="terra-t2d">On tarmac or off it</span></div></li>
           <li><svg class="ic" aria-hidden="true"><use href="#i-bike"/></svg><div><b id="terra-t3">Cycling tour</b><span id="terra-t3d">Road, gravel, bikepacking</span></div></li>
           <li><svg class="ic" aria-hidden="true"><use href="#i-mountain"/></svg><div><b id="terra-t4">Hiking tour</b><span id="terra-t4d">Mountains, wild camping, canyons</span></div></li>
+          <li class="wide"><svg class="ic" aria-hidden="true"><use href="#i-snowflake"/></svg><div><b id="terra-t5">Winter sports tour</b><span id="terra-t5d">Ski, snowboard, ski touring, snowshoes, ski camps</span></div></li>
         </ul>
       </div>
+    </div>
+
+    <div class="terra-snow">
+      <svg class="ic" aria-hidden="true"><use href="#i-snowflake"/></svg>
+      <div><h3 id="terra-snow-t">Snow days</h3><p id="terra-snow-d">A ski week with friends, a weekend on the slopes, a ski camp or a guided snowshoe hike — post it as a winter sports tour, or add your travel window with the “Winter sports” tag. Going with little kids? You can mark that on the window too.</p></div>
     </div>
 
     <div class="terra-points">
       <div class="terra-point"><span class="f-ic"><svg class="ic" aria-hidden="true"><use href="#i-radar"/></svg></span><h3 id="terra1-t">Radar for wherever you are</h3><p id="terra1-d">You arrive somewhere and check who'd be up for a walk, a bike ride, a motorbike loop — or just a drink. Got something else in mind? Type it in: you can even look for a golf partner.</p></div>
       <div class="terra-point"><span class="f-ic"><svg class="ic" aria-hidden="true"><use href="#i-car"/></svg></span><h3 id="terra2-t">Bring your vehicle, or take a seat</h3><p id="terra2-d">Join a convoy tour with your own vehicle, ask the organiser for a rental, or sign up without one for a free seat. The organiser sets how many vehicles fit and the minimum number of people.</p></div>
       <div class="terra-point"><span class="f-ic"><svg class="ic" aria-hidden="true"><use href="#i-wallet"/></svg></span><h3 id="terra3-t">A price you can read</h3><p id="terra3-d">Per person, per vehicle or for the whole group — the price always says what it covers. No commission here either.</p></div>
-      <div class="terra-point"><span class="f-ic"><svg class="ic" aria-hidden="true"><use href="#i-calendar-range"/></svg></span><h3 id="terra4-t">Travel windows for land, too</h3><p id="terra4-d">Hiking, cycling, motorbiking, off-roading, food: say when and where you'll be and what you fancy, and people whose dates overlap with yours will find you.</p></div>
+      <div class="terra-point"><span class="f-ic"><svg class="ic" aria-hidden="true"><use href="#i-calendar-range"/></svg></span><h3 id="terra4-t">Travel windows for land, too</h3><p id="terra4-d">Hiking, cycling, motorbiking, off-roading, winter sports, food: say when and where you'll be and what you fancy, and people whose dates overlap with yours will find you.</p></div>
     </div>
 
     <div class="terra-shots">
       <figure class="shot">
         <picture><source type="image/webp" srcset="/screen-terra-tura.webp"><img src="/screen-terra-tura.jpg" width="620" height="1209" alt="TerrAihoy! — creating a tour: mode switch and four tour types" loading="lazy"></picture>
-        <figcaption id="terra-shot1">One switch: Aihoy! on the water, TerrAihoy! on land. Post a tour in any of four types.</figcaption>
+        <figcaption id="terra-shot1">One switch: Aihoy! on the water, TerrAihoy! on land. Post a tour by type — now as a winter sports tour, too.</figcaption>
       </figure>
       <figure class="shot">
         <picture><source type="image/webp" srcset="/screen-terra-radar.webp"><img src="/screen-terra-radar.jpg" width="620" height="1023" alt="TerrAihoy! radar — people and organisers" loading="lazy"></picture>
@@ -857,7 +870,7 @@ footer { text-align: center; padding: 48px 24px; border-top: 1px solid var(--lin
     <div class="feature"><span class="f-ic"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></span><h3 id="tf4-t">Shared plans</h3><p id="tf4-d">Brought together by vibe, interests and language — with people you actually click with.</p></div>
     <div class="feature"><span class="f-ic"><svg class="ic" aria-hidden="true"><use href="#i-languages"/></svg></span><h3 id="tf5-t">Chat with translation</h3><p id="tf5-d">They write in their language, you read it in yours. Language is no barrier.</p></div>
     <div class="feature"><span class="f-ic"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></span><h3 id="tf6-t">A safe space</h3><p id="tf6-d">A friendly crowd with clear rules. Women-only trips, reporting, blocking, moderation, 18+.</p></div>
-    <div class="feature"><span class="f-ic"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg></span><h3 id="tf7-t">Share with one link</h3><p id="tf7-d">Send a trip or your travel window to anyone with a single link — WhatsApp, a Facebook group, wherever. Whoever opens it sees what matters without the app, and can join with one tap.</p></div>
+    <div class="feature"><span class="f-ic"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg></span><h3 id="tf7-t">Share with one link</h3><p id="tf7-d">Send a trip or your travel window — with up to 5 photos — to anyone with a single link — WhatsApp, a Facebook group, wherever. Whoever opens it sees what matters without the app, and can join with one tap.</p></div>
   </div>
 </section>
 
@@ -869,13 +882,14 @@ footer { text-align: center; padding: 48px 24px; border-top: 1px solid var(--lin
     <p class="section-lead" id="host-lead">Charter, tour operator or boat rental? Post your trips and let the app handle bookings — with zero commission.</p>
     <div class="feature-grid">
       <div class="feature"><span class="f-ic"><svg class="ic" aria-hidden="true"><use href="#i-repeat"/></svg></span><h3 id="hf1-t">Recurring trips</h3><p id="hf1-d">14 days × 3 slots with one tap. No need to re-enter them every day.</p></div>
-      <div class="feature"><span class="f-ic"><svg class="ic" aria-hidden="true"><use href="#i-clipboard"/></svg></span><h3 id="hf2-t">Booking management</h3><p id="hf2-d">Requests, approvals, cancellations, headcount — all in one place, with notifications.</p></div>
-      <div class="feature"><span class="f-ic"><svg class="ic" aria-hidden="true"><use href="#i-images"/></svg></span><h3 id="hf3-t">Boat gallery</h3><p id="hf3-d">Separate personal and boat photos. Pictures sell better than words.</p></div>
+      <div class="feature"><span class="f-ic"><svg class="ic" aria-hidden="true"><use href="#i-clipboard"/></svg></span><h3 id="hf2-t">Booking management</h3><p id="hf2-d">Requests, approvals, headcount, cancellations with a reason — all in one place, with notifications. A deleted tour can be re-posted with one tap for 180 days.</p></div>
+      <div class="feature"><span class="f-ic"><svg class="ic" aria-hidden="true"><use href="#i-images"/></svg></span><h3 id="hf3-t">Galleries with captions</h3><p id="hf3-d">Personal and boat or vehicle photos kept apart, each with a caption: model, berths, equipment. Pictures sell better than words.</p></div>
       <div class="feature"><span class="f-ic"><svg class="ic" aria-hidden="true"><use href="#i-languages"/></svg></span><h3 id="hf4-t">Chat with translation</h3><p id="hf4-d">Your German or Polish guest writes in their language, you read it in yours.</p></div>
       <div class="feature"><span class="f-ic"><svg class="ic" aria-hidden="true"><use href="#i-wheel"/></svg></span><h3 id="hf5-t">Captain pricing</h3><p id="hf5-d">The captain and crew aren't paying seats — so the per-person price is real.</p></div>
       <div class="feature"><span class="f-ic"><svg class="ic" aria-hidden="true"><use href="#i-percent"/></svg></span><h3 id="hf6-t">Zero commission</h3><p id="hf6-d">What you use today stays free. We don't take a cut of your bookings.</p></div>
       <div class="feature"><span class="f-ic"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg></span><h3 id="hf7-t">Every trip gets a link</h3><p id="hf7-d">Every trip gets its own shareable link — post it to a Facebook group or send it on WhatsApp. Whoever opens it sees the price, the date and the free seats right away, no app required.</p></div>
-      <div class="feature"><span class="f-ic"><svg class="ic" aria-hidden="true"><use href="#i-flag"/></svg></span><h3 id="hf8-t">Land tours, too</h3><p id="hf8-d">4×4, motorbike, cycling or hiking tours: priced per person, per vehicle or per group, with a vehicle cap and a minimum headcount. <a href="#terra" style="color:var(--accent-ink);font-weight:600;text-decoration:none;">TerrAihoy!</a></p></div>
+      <div class="feature"><span class="f-ic"><svg class="ic" aria-hidden="true"><use href="#i-flag"/></svg></span><h3 id="hf8-t">On land and snow, too</h3><p id="hf8-d">4×4, motorbike, cycling, hiking or winter sports tours: priced per person or per group, with a minimum headcount; for 4×4 and motorbike tours also per vehicle, with a vehicle cap. <a href="#terra" style="color:var(--accent-ink);font-weight:600;text-decoration:none;">TerrAihoy!</a></p></div>
+      <div class="feature"><span class="f-ic"><svg class="ic" aria-hidden="true"><use href="#i-calendar-range"/></svg></span><h3 id="hf9-t">Flexible dates</h3><p id="hf9-d">Day not fixed yet? Give the period and the length of the tour; you settle the exact days with the applicants — it’s final once you approve.</p></div>
     </div>
   </div>
 </section>
