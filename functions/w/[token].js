@@ -38,6 +38,51 @@ const PHOTO_PREFIX =
   'https://seufpmzohygxjycpplli.supabase.co/storage/v1/object/public/window_photos/';
 const MAX_PHOTOS = 5;
 
+// 199 (2026-12-03): ÁRUHÁZ-LINK ESZKÖZ SZERINT + „koppints újra” megjegyzés.
+// iPhone-on eddig is a Play-re vitt a gomb. Amíg az app nincs kint az App Store-ban, iPhone-on a
+// főoldal iOS-várólistájára visz; ha kint van, ide jön az App Store-link (és minden iPhone-os
+// látogató oda megy):
+const APP_STORE_URL = null; // pl. 'https://apps.apple.com/app/id6840762280'
+// Telepítés után a link NEM viszi tovább magát az appba (nincs „deferred deep link”) — ezért
+// megkérjük a látogatót, hogy telepítés után koppintson újra a linkre: az app (199-es kör óta)
+// egyből ezt az ablakot nyitja meg.
+const UJRA = {
+  hu: 'Telepítés után koppints újra erre a linkre — az app egyből ezt az ablakot nyitja meg.',
+  en: 'After installing, tap this link again — the app opens this window right away.',
+  de: 'Tippe nach der Installation noch einmal auf diesen Link — die App öffnet direkt dieses Fenster.',
+  it: "Dopo l'installazione tocca di nuovo questo link: l'app apre subito questa finestra.",
+  el: 'Μετά την εγκατάσταση πάτησε ξανά αυτόν τον σύνδεσμο — η εφαρμογή ανοίγει κατευθείαν αυτό το παράθυρο.',
+  hr: 'Nakon instalacije ponovno dodirni ovaj link — aplikacija odmah otvara ovaj prozor.',
+  pl: 'Po instalacji dotknij ponownie tego linku — aplikacja od razu otworzy to okno.',
+};
+const IOS_VAR = {
+  hu: 'iPhone-od van? Iratkozz fel — szólok, amint kész',
+  en: "On iPhone? Sign up — I'll let you know when it's ready",
+  de: 'iPhone? Trag dich ein — ich sage Bescheid, sobald es so weit ist',
+  it: 'Hai un iPhone? Iscriviti: ti avviso appena è pronta',
+  el: 'Έχεις iPhone; Γράψου — θα σε ειδοποιήσω μόλις είναι έτοιμο',
+  hr: 'Imaš iPhone? Prijavi se — javit ću ti čim bude spremno',
+  pl: 'Masz iPhone’a? Zapisz się — dam znać, gdy będzie gotowe',
+};
+const szoveg = (tabla, lang) => tabla[lang] || tabla.en;
+
+function iPhone(request) {
+  const ua = request.headers.get('user-agent') || '';
+  return /iPhone|iPad|iPod/i.test(ua);
+}
+
+/** A gomb: { href, felirat, ujra } — Android / gép: Play; iPhone: App Store vagy a várólista. */
+function aruhazGomb(request, lang) {
+  if (iPhone(request)) {
+    if (APP_STORE_URL) {
+      return { href: APP_STORE_URL, felirat: t(lang, 'windowCta'), ujra: true };
+    }
+    const fo = lang === 'hu' ? 'https://aihoy.app/hu/' : 'https://aihoy.app/';
+    return { href: `${fo}#ios-box-1`, felirat: szoveg(IOS_VAR, lang), ujra: false };
+  }
+  return { href: PLAY_URL, felirat: t(lang, 'windowCta'), ujra: true };
+}
+
 // Fényképező ikon a darabszám-jelvényhez (a _shared.js ikonjaival azonos stílus).
 const CAMERA_ICON =
   '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">' +
@@ -141,6 +186,7 @@ export async function onRequestGet({ params, env, request }) {
     : [];
 
   const photos = windowPhotos(w);
+  const gomb = aruhazGomb(request, lang); // 199
 
   const inner = `
     <div class="card">
@@ -162,8 +208,9 @@ export async function onRequestGet({ params, env, request }) {
             ? `<div class="tags">${acts.map((x) => `<span class="tag">${esc(x)}</span>`).join('')}</div>`
             : ''
         }
-        <a class="cta" href="${PLAY_URL}">${esc(t(lang, 'windowCta'))}</a>
+        <a class="cta" href="${esc(gomb.href)}">${esc(gomb.felirat)}</a>
         <div class="cta-note">${esc(t(lang, 'windowCtaNote'))}</div>
+        ${gomb.ujra ? `<div class="cta-note">${esc(szoveg(UJRA, lang))}</div>` : ''}
       </div>
     </div>`;
 
