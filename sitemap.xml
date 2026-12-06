@@ -3,6 +3,30 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
 
   <url>
+    <loc>https://aihoy.app/safety</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://aihoy.app/biztonsag"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aihoy.app/safety"/>
+  </url>
+  <url>
+    <loc>https://aihoy.app/biztonsag</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://aihoy.app/biztonsag"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aihoy.app/safety"/>
+  </url>
+  <url>
+    <loc>https://aihoy.app/trips</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://aihoy.app/turak"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aihoy.app/trips"/>
+  </url>
+  <url>
+    <loc>https://aihoy.app/turak</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://aihoy.app/turak"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aihoy.app/trips"/>
+  </url>
+  <url>
     <loc>https://aihoy.app/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://aihoy.app/"/>
     <xhtml:link rel="alternate" hreflang="hu" href="https://aihoy.app/hu/"/>

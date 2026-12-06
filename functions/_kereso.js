@@ -1,0 +1,528 @@
+// functions/_kereso.js — a webes túrakereső közös része (217. kör, 2026-12-06)
+// ─────────────────────────────────────────────────────────────────────────────
+// Útvonalak: /turak (magyar) · /trips (angol) — a nyelvet az ÚTVONAL dönti el (mint a
+// főoldalnál: EN a gyökérben, HU a /hu/ alatt), nem a böngésző.
+//
+// Adat: két belépés nélkül hívható Supabase-függvény (121_web_kereso.sql):
+//   · web_turak(...)             — meghirdetett túrák szűrőkkel (a get_public_trip kapuival)
+//   · web_ablak_osszesites(...)  — „hova terveznek mások”: CSAK úti cél + hónap + darabszám
+// A védett jellemzők (nem, irányultság, kor, hangulat, gyerekek) a weben SEHOL nem
+// szűrhetők és nem jelennek meg — összesítve sem. (Arany döntése, 12-06.)
+//
+// Az oldal JavaScript nélkül működik: sima GET-űrlap, szerveroldali kirajzolás.
+// Minden felhasználói szöveg az esc()-en megy át.
+// ─────────────────────────────────────────────────────────────────────────────
+
+import { esc, clip, icon, activityLabel, modeLabel, plainLabel, PLAY_URL } from './_shared.js';
+
+// iPhone: a TestFlight nyilvános linkje. Amíg üres, a főoldal iOS-várólistájára visz.
+// ⚠️ Arany tölti ki, ha megvan a link (pl. 'https://testflight.apple.com/join/XXXXXXX').
+export const TESTFLIGHT_URL = '';
+
+const NYELVEK = ['HU', 'EN', 'DE', 'IT', 'EL', 'HR', 'PL'];
+const VIZ_TIPUSOK = ['skippered', 'bareboat', 'crew_finding', 'charter_host'];
+const FOLD_TIPUSOK = ['offroad4x4', 'motorbike', 'cycling', 'hiking', 'winter_sports'];
+const LAP = 24;
+
+const SZ = {
+  hu: {
+    path: '/turak', masikPath: '/trips', masikNyelv: 'English', htmlLang: 'hu',
+    title: 'Túrák és utazási tervek — Aihoy!',
+    desc: 'Meghirdetett hajós, terepjárós, motoros, kerékpáros, gyalogos és téli túrák — és hogy hova terveznek mások. Keresés helyszín, időpont, ár és nyelv szerint.',
+    h1: 'Túrák és tervek',
+    lead: 'Meghirdetett programok vízen és szárazföldön, és hogy hova készülnek mások. Csatlakozni, foglalni és üzenni az appban tudsz.',
+    mind: 'Mind', viz: 'Vízen', fold: 'Szárazföldön',
+    keres: 'Hova mennél? (hely, túra neve)', tol: 'Ettől', ig: 'Eddig',
+    tobb: 'Több szűrő', tipus: 'Típus', barmi: 'Bármilyen', arMax: 'Legfeljebb (€/fő)',
+    nyelv: 'Nyelv', barmelyik: 'Bármelyik', gyerek: 'Gyerekbarát', nemdoh: 'Nemdohányzó',
+    nok: 'Csak nőknek', szabad: 'Van szabad hely', rend: 'Rendezés', rendDatum: 'Időpont szerint',
+    rendAr: 'Ár szerint', gomb: 'Keresés', torol: 'Szűrők törlése',
+    talalat: (n) => `${n} túra`, nincs: 'Ehhez a kereséshez most nincs meghirdetett túra.',
+    nincsTipp: 'Add meg az utazási terved az appban: ha valaki hasonlót tervez vagy hirdet, az app összehoz vele.',
+    hiba: 'Most nem érjük el a listát. Próbáld újra pár perc múlva.',
+    elozo: '← Előző', kovetkezo: 'Következő →',
+    szabadHely: (n) => `${n} szabad hely`, betelt: 'Betelt', elindult: 'Már elindult',
+    rugalmas: (n) => `${n} napos, rugalmas időpont`, szervezo: 'Szervező',
+    perHajo: '/ hajó', perFo: '/ fő', perJarmu: '/ jármű', perCsoport: 'a csoportnak',
+    tol_: (x) => `${x}-tól / fő`, kb: (x) => `kb. ${x} / fő teli létszámnál`,
+    tervekH: 'Hova terveznek mások',
+    tervekLead: 'Az app utazási tervei, összesítve: hely, hónap és darabszám. Nevet, profilt és pontos dátumot nem mutatunk.',
+    terv: (n) => `${n} terv`, tervekNincs: 'Ehhez a kereséshez most nincs összesíthető terv.',
+    tervTipp: 'Ha ugyanoda készülsz, az appban az utazási terved alapján összeköthetünk azokkal, akikkel illetek egymáshoz. Csak ha mindketten igent mondtok.',
+    ctaH: 'Csatlakoznál?', ctaP: 'A foglalás, az üzenetek és a párosítás az appban van. A regisztráció ingyenes, nincs reklám és nincs végtelen hírfolyam.',
+    android: 'Android — Google Play', iphone: 'iPhone — TestFlight', iphoneVaro: 'iPhone — szólunk, ha kész',
+    biztonsag: 'Biztonság és adatkezelés', adatv: 'Adatvédelem', feltetelek: 'Felhasználási feltételek',
+    gyermek: 'Gyermekvédelem', fooldal: 'Főoldal',
+    honapok: ['január', 'február', 'március', 'április', 'május', 'június', 'július', 'augusztus', 'szeptember', 'október', 'november', 'december'],
+    honapFmt: (ev, nev) => `${ev}. ${nev}`,
+    vizJel: 'Vízen', foldJel: 'Szárazföldön',
+    jelLic: 'Jogosítvány kell',
+  },
+  en: {
+    path: '/trips', masikPath: '/turak', masikNyelv: 'Magyar', htmlLang: 'en',
+    title: 'Trips and travel plans — Aihoy!',
+    desc: 'Sailing, 4×4, motorbike, cycling, hiking and winter trips — and where others are planning to go. Search by place, date, price and language.',
+    h1: 'Trips and plans',
+    lead: 'Trips on the water and on land, and where others are heading. You join, book and message in the app.',
+    mind: 'All', viz: 'On the water', fold: 'On land',
+    keres: 'Where to? (place, trip name)', tol: 'From', ig: 'Until',
+    tobb: 'More filters', tipus: 'Type', barmi: 'Any', arMax: 'Max (€/person)',
+    nyelv: 'Language', barmelyik: 'Any', gyerek: 'Child-friendly', nemdoh: 'Non-smoking',
+    nok: 'Women only', szabad: 'Seats available', rend: 'Sort', rendDatum: 'By date',
+    rendAr: 'By price', gomb: 'Search', torol: 'Clear filters',
+    talalat: (n) => (n === 1 ? '1 trip' : `${n} trips`), nincs: 'No trips match this search right now.',
+    nincsTipp: 'Add your travel plan in the app: if someone plans or posts something similar, the app puts you in touch.',
+    hiba: "We can't reach the list right now. Please try again in a few minutes.",
+    elozo: '← Previous', kovetkezo: 'Next →',
+    szabadHely: (n) => (n === 1 ? '1 seat left' : `${n} seats left`), betelt: 'Full', elindult: 'Already started',
+    rugalmas: (n) => (n === 1 ? '1 day, flexible dates' : `${n} days, flexible dates`), szervezo: 'Host',
+    perHajo: '/ boat', perFo: '/ person', perJarmu: '/ vehicle', perCsoport: 'for the group',
+    tol_: (x) => `from ${x} / person`, kb: (x) => `approx. ${x} / person when full`,
+    tervekH: 'Where others are planning to go',
+    tervekLead: 'Travel plans from the app, summarised: place, month and count. No names, profiles or exact dates.',
+    terv: (n) => (n === 1 ? '1 plan' : `${n} plans`), tervekNincs: 'Nothing to summarise for this search yet.',
+    tervTipp: "Heading the same way? In the app, your travel plan can connect you with people you'd get on with. Only if you both say yes.",
+    ctaH: 'Want to join?', ctaP: 'Booking, messages and matching happen in the app. Signing up is free, with no ads and no endless feed.',
+    android: 'Android — Google Play', iphone: 'iPhone — TestFlight', iphoneVaro: 'iPhone — notify me',
+    biztonsag: 'Safety and data', adatv: 'Privacy', feltetelek: 'Terms of use',
+    gyermek: 'Child safety', fooldal: 'Home',
+    honapok: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+    honapFmt: (ev, nev) => `${nev} ${ev}`,
+    vizJel: 'On the water', foldJel: 'On land',
+    jelLic: 'Licence required',
+  },
+};
+
+// ── Bemenet: csak a várt alakú értékek mennek tovább ─────────────────────────
+function datum(v) {
+  return /^\d{4}-\d{2}-\d{2}$/.test(v || '') ? v : null;
+}
+
+function bemenet(url) {
+  const q = url.searchParams;
+  const mod = ['viz', 'fold'].includes(q.get('mod')) ? q.get('mod') : '';
+  const tipusOk = [...VIZ_TIPUSOK, ...FOLD_TIPUSOK];
+  const ar = parseInt(q.get('ar') || '', 10);
+  const oldal = parseInt(q.get('oldal') || '1', 10);
+  return {
+    q: (q.get('q') || '').slice(0, 60).trim(),
+    mod,
+    tipus: tipusOk.includes(q.get('tipus')) ? q.get('tipus') : '',
+    tol: datum(q.get('tol')),
+    ig: datum(q.get('ig')),
+    ar: Number.isFinite(ar) && ar > 0 && ar <= 100000 ? ar : null,
+    nyelv: NYELVEK.includes((q.get('nyelv') || '').toUpperCase()) ? q.get('nyelv').toUpperCase() : '',
+    gyerek: q.get('gyerek') === '1',
+    nemdoh: q.get('nemdoh') === '1',
+    nok: q.get('nok') === '1',
+    szabad: q.get('szabad') === '1',
+    rend: q.get('rend') === 'ar' ? 'ar' : 'datum',
+    oldal: Number.isFinite(oldal) && oldal >= 1 && oldal <= 25 ? oldal : 1,
+  };
+}
+
+function vanSzuro(b) {
+  return !!(b.q || b.mod || b.tipus || b.tol || b.ig || b.ar || b.nyelv || b.gyerek || b.nemdoh || b.nok || b.szabad || b.rend !== 'datum' || b.oldal > 1);
+}
+
+function link(path, b, valtozas) {
+  const x = { ...b, ...valtozas };
+  const p = new URLSearchParams();
+  if (x.q) p.set('q', x.q);
+  if (x.mod) p.set('mod', x.mod);
+  if (x.tipus) p.set('tipus', x.tipus);
+  if (x.tol) p.set('tol', x.tol);
+  if (x.ig) p.set('ig', x.ig);
+  if (x.ar) p.set('ar', String(x.ar));
+  if (x.nyelv) p.set('nyelv', x.nyelv);
+  if (x.gyerek) p.set('gyerek', '1');
+  if (x.nemdoh) p.set('nemdoh', '1');
+  if (x.nok) p.set('nok', '1');
+  if (x.szabad) p.set('szabad', '1');
+  if (x.rend === 'ar') p.set('rend', 'ar');
+  if (x.oldal > 1) p.set('oldal', String(x.oldal));
+  const s = p.toString();
+  return s ? `${path}?${s}` : path;
+}
+
+// ── Supabase-hívás (jsonb-t visszaadó függvényhez) ───────────────────────────
+async function rpcJson(env, fn, body) {
+  if (!env.SUPABASE_URL || !env.SUPABASE_ANON_KEY) {
+    throw new Error('Hiányzó SUPABASE_URL vagy SUPABASE_ANON_KEY környezeti változó.');
+  }
+  const res = await fetch(`${env.SUPABASE_URL}/rest/v1/rpc/${fn}`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      apikey: env.SUPABASE_ANON_KEY,
+      Authorization: `Bearer ${env.SUPABASE_ANON_KEY}`,
+    },
+    body: JSON.stringify(body),
+  });
+  if (!res.ok) throw new Error(`RPC ${fn} hiba: ${res.status} ${await res.text()}`);
+  return res.json();
+}
+
+// ── Formázók ─────────────────────────────────────────────────────────────────
+// A dátumot NYERSEN olvassuk (mint a /trip/<id> oldal): a szervező faliideje.
+function nap(iso) {
+  const m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+  return m ? { ev: m[1], ho: m[2], nap: m[3] } : null;
+}
+
+function idoszak(s, e) {
+  const a = nap(s);
+  if (!a) return '';
+  const b = nap(e);
+  const elso = `${a.ev}. ${a.ho}. ${a.nap}.`;
+  if (!b || (b.ev === a.ev && b.ho === a.ho && b.nap === a.nap)) return elso;
+  if (b.ev === a.ev) return `${elso} – ${b.ho}. ${b.nap}.`;
+  return `${elso} – ${b.ev}. ${b.ho}. ${b.nap}.`;
+}
+
+function honapNev(sz, yyyymm) {
+  const m = String(yyyymm || '').match(/^(\d{4})-(\d{2})$/);
+  if (!m) return '';
+  return sz.honapFmt(m[1], sz.honapok[parseInt(m[2], 10) - 1] || m[2]);
+}
+
+function penz(x, cur) {
+  const n = Math.round(Number(x) || 0).toLocaleString('hu-HU').replace(/ /g, ' ');
+  return cur === 'EUR' || !cur ? `${n} €` : `${n} ${cur}`;
+}
+
+function arSor(sz, tr) {
+  const cur = tr.currency || 'EUR';
+  if (!(tr.price > 0) && !(tr.price_per_person > 0)) return '';
+  if (tr.is_tiered && tr.price_per_person) return sz.tol_(penz(tr.price_per_person, cur));
+  if (tr.domain === 'land') {
+    if (tr.ar_egyseg === 'jarmu') return `${penz(tr.price, cur)} ${sz.perJarmu}`;
+    if (tr.ar_egyseg === 'fo') return `${penz(tr.price, cur)} ${sz.perFo}`;
+    if (tr.ar_egyseg === 'osszes') return `${penz(tr.price, cur)} ${sz.perCsoport}`;
+    return tr.price_per_person ? `${penz(tr.price_per_person, cur)} ${sz.perFo}` : `${penz(tr.price, cur)}`;
+  }
+  return `${penz(tr.price, cur)} ${sz.perHajo}`;
+}
+
+function arMegj(sz, tr) {
+  const cur = tr.currency || 'EUR';
+  if (tr.is_tiered || !tr.price_per_person) return '';
+  if (tr.domain === 'land' && tr.ar_egyseg !== 'osszes') return '';
+  return sz.kb(penz(tr.price_per_person, cur));
+}
+
+// ── Kártya ───────────────────────────────────────────────────────────────────
+function kartya(sz, lang, tr) {
+  const land = tr.domain === 'land';
+  // rugalmas időpontnál a start_date csak a legkorábbi indulás — ott nem „elindult”
+  const elindult = !tr.rugalmas_napok && tr.start_date ? Date.parse(tr.start_date) < Date.now() : false;
+  const tipus = modeLabel(lang, tr.trip_mode);
+  const hely = tr.destination || tr.indulas_nev || '';
+  const ar = arSor(sz, tr);
+  const megj = arMegj(sz, tr);
+  const jelek = [];
+  if (tr.gyerekbarat) jelek.push(sz.gyerek);
+  if (tr.nemdohanyzo) jelek.push(sz.nemdoh);
+  if (tr.csak_nok) jelek.push(sz.nok);
+  if (tr.license_required) jelek.push(sz.jelLic);
+  if (Array.isArray(tr.languages) && tr.languages.length) jelek.push(tr.languages.join(' · '));
+  const hely_ = elindult
+    ? sz.elindult
+    : typeof tr.free_seats === 'number'
+      ? (tr.free_seats > 0 ? sz.szabadHely(tr.free_seats) : sz.betelt)
+      : '';
+  const ki = [tr.company_name, tr.organizer_name].filter(Boolean).map((x) => clip(x, 40)).join(' · ');
+  return `
+  <a class="tk ${land ? 'tk-land' : ''}" href="/trip/${esc(tr.id)}">
+    <div class="tk-kep">
+      <div class="tk-nokep">${icon(land ? 'route' : 'anchor')}</div>
+      ${tr.image_url
+        ? `<img src="${esc(tr.image_url)}" alt="" loading="lazy" onerror="this.remove()">`
+        : ''}
+      <span class="tk-mod">${esc(land ? sz.foldJel : sz.vizJel)}${tipus ? ` · ${esc(tipus)}` : ''}</span>
+    </div>
+    <div class="tk-test">
+      <h3>${esc(clip(tr.title, 80))}</h3>
+      <div class="tk-sor">${icon('calendar')}<span>${esc(idoszak(tr.start_date, tr.end_date))}${tr.rugalmas_napok ? ` · ${esc(sz.rugalmas(tr.rugalmas_napok))}` : ''}</span></div>
+      ${hely ? `<div class="tk-sor">${icon('pin')}<span>${esc(clip(hely, 60))}</span></div>` : ''}
+      ${hely_ ? `<div class="tk-sor">${icon('users')}<span>${esc(hely_)}</span></div>` : ''}
+      ${ki ? `<div class="tk-sor">${icon(tr.company_name ? 'building' : 'user')}<span>${esc(ki)}</span></div>` : ''}
+      ${ar ? `<div class="tk-ar">${esc(ar)}${megj ? `<small>${esc(megj)}</small>` : ''}</div>` : ''}
+      ${jelek.length ? `<div class="tk-jelek">${jelek.map((j) => `<span>${esc(j)}</span>`).join('')}</div>` : ''}
+    </div>
+  </a>`;
+}
+
+// ── Oldal ────────────────────────────────────────────────────────────────────
+export async function kereso({ request, env }, lang) {
+  const sz = SZ[lang];
+  const url = new URL(request.url);
+  const b = bemenet(url);
+  const iosHref = TESTFLIGHT_URL || (lang === 'hu' ? '/hu/#ios-box-1' : '/#ios-box-1');
+
+  let turak = null;
+  let tervek = null;
+  let hiba = false;
+  try {
+    const params = {
+      p_szoveg: b.q || null,
+      p_domain: b.mod === 'viz' ? 'water' : b.mod === 'fold' ? 'land' : null,
+      p_tipus: b.tipus || null,
+      p_tol: b.tol,
+      p_ig: b.ig,
+      p_ar_max: b.ar,
+      p_nyelv: b.nyelv || null,
+      p_gyerekbarat: b.gyerek || null,
+      p_nemdohanyzo: b.nemdoh || null,
+      p_csak_nok: b.nok || null,
+      p_szabad: b.szabad || null,
+      p_sorrend: b.rend,
+      p_limit: LAP,
+      p_offset: (b.oldal - 1) * LAP,
+    };
+    [turak, tervek] = await Promise.all([
+      rpcJson(env, 'web_turak', params),
+      rpcJson(env, 'web_ablak_osszesites', { p_szoveg: b.q || null, p_tol: b.tol, p_ig: b.ig }),
+    ]);
+  } catch (e) {
+    console.error('[kereso]', e.message);
+    hiba = true;
+  }
+
+  const lista = Array.isArray(turak?.turak) ? turak.turak : [];
+  const osszes = Number(turak?.osszes) || 0;
+  const csoportok = Array.isArray(tervek?.csoportok) ? tervek.csoportok : [];
+
+  const modFul = (kulcs, cimke) =>
+    `<a class="ful ${b.mod === kulcs ? 'on' : ''}" href="${esc(link(sz.path, b, { mod: kulcs, tipus: '', oldal: 1 }))}">${esc(cimke)}</a>`;
+
+  const tipusok = b.mod === 'viz' ? VIZ_TIPUSOK : b.mod === 'fold' ? FOLD_TIPUSOK : [...VIZ_TIPUSOK, ...FOLD_TIPUSOK];
+  const opt = (v, cimke, sel) => `<option value="${esc(v)}"${sel ? ' selected' : ''}>${esc(cimke)}</option>`;
+  const chk = (nev, cimke, on) =>
+    `<label class="chk"><input type="checkbox" name="${nev}" value="1"${on ? ' checked' : ''}><span>${esc(cimke)}</span></label>`;
+  const tobbNyitva = !!(b.tipus || b.ar || b.nyelv || b.gyerek || b.nemdoh || b.nok || b.szabad || b.rend !== 'datum');
+
+  const urlap = `
+  <form class="urlap" method="get" action="${sz.path}">
+    ${b.mod ? `<input type="hidden" name="mod" value="${esc(b.mod)}">` : ''}
+    <div class="sor1">
+      <label class="mezo nagy"><span class="sr">${esc(sz.keres)}</span>${icon('pin')}
+        <input type="search" name="q" value="${esc(b.q)}" placeholder="${esc(sz.keres)}" maxlength="60" autocomplete="off"></label>
+      <label class="mezo"><span class="cimke">${esc(sz.tol)}</span><input type="date" name="tol" value="${esc(b.tol || '')}"></label>
+      <label class="mezo"><span class="cimke">${esc(sz.ig)}</span><input type="date" name="ig" value="${esc(b.ig || '')}"></label>
+      <button class="gomb" type="submit">${esc(sz.gomb)}</button>
+    </div>
+    <details class="tobb"${tobbNyitva ? ' open' : ''}>
+      <summary>${esc(sz.tobb)}</summary>
+      <div class="sor2">
+        <label class="mezo"><span class="cimke">${esc(sz.tipus)}</span><select name="tipus">${opt('', sz.barmi, !b.tipus)}${tipusok.map((x) => opt(x, modeLabel(lang, x), b.tipus === x)).join('')}</select></label>
+        <label class="mezo"><span class="cimke">${esc(sz.arMax)}</span><input type="number" name="ar" min="1" max="100000" step="1" inputmode="numeric" value="${esc(b.ar || '')}"></label>
+        <label class="mezo"><span class="cimke">${esc(sz.nyelv)}</span><select name="nyelv">${opt('', sz.barmelyik, !b.nyelv)}${NYELVEK.map((x) => opt(x, x, b.nyelv === x)).join('')}</select></label>
+        <label class="mezo"><span class="cimke">${esc(sz.rend)}</span><select name="rend">${opt('datum', sz.rendDatum, b.rend === 'datum')}${opt('ar', sz.rendAr, b.rend === 'ar')}</select></label>
+      </div>
+      <div class="sor3">
+        ${chk('szabad', sz.szabad, b.szabad)}${chk('gyerek', sz.gyerek, b.gyerek)}${chk('nemdoh', sz.nemdoh, b.nemdoh)}${chk('nok', sz.nok, b.nok)}
+      </div>
+    </details>
+    ${vanSzuro(b) ? `<a class="torol" href="${sz.path}">${esc(sz.torol)}</a>` : ''}
+  </form>`;
+
+  const lapozo = osszes > LAP
+    ? `<nav class="lapozo">
+        ${b.oldal > 1 ? `<a href="${esc(link(sz.path, b, { oldal: b.oldal - 1 }))}">${esc(sz.elozo)}</a>` : '<span></span>'}
+        <span>${b.oldal} / ${Math.ceil(osszes / LAP)}</span>
+        ${b.oldal * LAP < osszes ? `<a href="${esc(link(sz.path, b, { oldal: b.oldal + 1 }))}">${esc(sz.kovetkezo)}</a>` : '<span></span>'}
+      </nav>`
+    : '';
+
+  const talalatok = hiba
+    ? `<div class="ures">${icon('anchor')}<p>${esc(sz.hiba)}</p></div>`
+    : lista.length
+      ? `<div class="db">${esc(sz.talalat(osszes))}</div><div class="racs">${lista.map((tr) => kartya(sz, lang, tr)).join('')}</div>${lapozo}`
+      : `<div class="ures">${icon('compass')}<p><strong>${esc(sz.nincs)}</strong></p><p>${esc(sz.nincsTipp)}</p></div>`;
+
+  const tervHtml = hiba
+    ? ''
+    : `<section class="tervek">
+        <h2>${esc(sz.tervekH)}</h2>
+        <p class="halk">${esc(sz.tervekLead)}</p>
+        ${csoportok.length
+          ? `<ul class="terv-lista">${csoportok.map((g) => `
+              <li><div class="terv-fej"><strong>${esc(clip(g.cel, 50))}</strong><span>${esc(honapNev(sz, g.honap))}</span><em>${esc(sz.terv(g.db))}</em></div>
+              ${Array.isArray(g.tevekenysegek) && g.tevekenysegek.length
+                ? `<div class="terv-tev">${g.tevekenysegek.map((a) => `<span>${esc(plainLabel(activityLabel(lang, a)))}</span>`).join('')}</div>`
+                : ''}</li>`).join('')}</ul>`
+          : `<p class="halk">${esc(sz.tervekNincs)}</p>`}
+        <p class="tipp">${esc(sz.tervTipp)}</p>
+      </section>`;
+
+  const html = `<!DOCTYPE html>
+<html lang="${sz.htmlLang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(sz.title)}</title>
+<meta name="description" content="${esc(sz.desc)}">
+${vanSzuro(b) ? '<meta name="robots" content="noindex,follow">' : ''}
+<link rel="canonical" href="https://aihoy.app${sz.path}">
+<link rel="alternate" hreflang="hu" href="https://aihoy.app/turak">
+<link rel="alternate" hreflang="en" href="https://aihoy.app/trips">
+<link rel="alternate" hreflang="x-default" href="https://aihoy.app/trips">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aihoy!">
+<meta property="og:title" content="${esc(sz.title)}">
+<meta property="og:description" content="${esc(sz.desc)}">
+<meta property="og:image" content="https://aihoy.app/${lang === 'hu' ? 'og-image-hu.jpg' : 'og-image-en.jpg'}">
+<meta property="og:url" content="https://aihoy.app${sz.path}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0A1628">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;900&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<style>${CSS}</style>
+</head>
+<body>
+<header class="fej">
+  <a class="brand" href="${lang === 'hu' ? '/hu/' : '/'}"><img src="/favicon-192.png" alt="" width="32" height="32"><span>Aihoy!</span></a>
+  <nav><a href="${lang === 'hu' ? '/hu/' : '/'}">${esc(sz.fooldal)}</a><a href="${sz.masikPath}" hreflang="${lang === 'hu' ? 'en' : 'hu'}">${esc(sz.masikNyelv)}</a></nav>
+</header>
+<main class="fo">
+  <h1>${esc(sz.h1)}</h1>
+  <p class="lead">${esc(sz.lead)}</p>
+  <div class="fulek">${modFul('', sz.mind)}${modFul('viz', sz.viz)}${modFul('fold', sz.fold)}</div>
+  ${urlap}
+  ${talalatok}
+  ${tervHtml}
+  <section class="cta-dob">
+    <h2>${esc(sz.ctaH)}</h2>
+    <p>${esc(sz.ctaP)}</p>
+    <div class="cta-gombok">
+      <a class="gomb" href="${PLAY_URL}&utm_source=web&utm_medium=kereso&utm_campaign=turak">${esc(sz.android)}</a>
+      <a class="gomb masod" href="${esc(iosHref)}">${esc(TESTFLIGHT_URL ? sz.iphone : sz.iphoneVaro)}</a>
+    </div>
+  </section>
+</main>
+<footer class="lab">
+  <a href="${lang === 'hu' ? '/hu/' : '/'}">aihoy.app</a> ·
+  <a href="/privacy">${esc(sz.adatv)}</a> ·
+  <a href="${lang === 'hu' ? '/hu/terms' : '/terms'}">${esc(sz.feltetelek)}</a> ·
+  <a href="/child-safety">${esc(sz.gyermek)}</a> ·
+  <a href="${lang === 'hu' ? '/biztonsag' : '/safety'}">${esc(sz.biztonsag)}</a>
+</footer>
+</body>
+</html>`;
+
+  return new Response(html, {
+    status: 200,
+    headers: {
+      'content-type': 'text/html; charset=utf-8',
+      // rövid cache: a szabad helyek változnak, de a Supabase-t se terheljük minden kattintásra
+      'cache-control': 'public, max-age=120',
+    },
+  });
+}
+
+const CSS = `
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0A1628;color:#EAF1F5;font-family:'Outfit',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  -webkit-font-smoothing:antialiased;line-height:1.55;min-height:100vh;position:relative;isolation:isolate}
+body::before{content:'';position:absolute;left:0;right:0;top:0;height:340px;z-index:-1;
+  background:linear-gradient(180deg,rgba(6,14,26,.55) 0%,rgba(6,14,26,.75) 55%,#0A1628 100%),url('/img/hero-1280.webp') center 40%/cover no-repeat}
+a{color:inherit}
+.fej{max-width:1100px;margin:0 auto;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Fraunces',Georgia,serif;font-weight:900;font-size:21px;color:#fff;text-decoration:none}
+.brand img{width:32px;height:32px;border-radius:9px;border:1px solid rgba(234,241,245,.18)}
+.fej nav{display:flex;gap:16px;font-size:14.5px}
+.fej nav a{text-decoration:none;color:#C9D5DE}
+.fej nav a:hover{color:#fff}
+.fo{max-width:1100px;margin:0 auto;padding:10px 20px 40px}
+h1{font-family:'Fraunces',Georgia,serif;font-size:clamp(30px,5vw,44px);line-height:1.1;color:#fff;letter-spacing:-.01em}
+.lead{color:#C9D5DE;font-size:16.5px;max-width:640px;margin:10px 0 22px}
+h2{font-family:'Fraunces',Georgia,serif;font-size:24px;color:#fff;margin-bottom:6px}
+.halk{color:#9BAFC0;font-size:14.5px}
+.fulek{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.ful{padding:8px 16px;border-radius:999px;border:1px solid rgba(234,241,245,.22);text-decoration:none;font-size:14.5px;color:#C9D5DE;background:rgba(10,22,40,.5)}
+.ful.on{background:#147A71;border-color:#147A71;color:#fff;font-weight:600}
+.urlap{background:#13233A;border:1px solid rgba(234,241,245,.09);border-radius:18px;padding:14px;margin-bottom:22px;box-shadow:0 14px 40px rgba(0,0,0,.3)}
+.sor1{display:grid;grid-template-columns:1fr 150px 150px auto;gap:10px;align-items:end}
+.sor2{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.sor3{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px}
+.mezo{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:#9BAFC0;position:relative}
+.mezo.nagy{flex-direction:row;align-items:center;gap:8px;background:#0E1C30;border:1px solid rgba(234,241,245,.12);border-radius:12px;padding:0 12px;color:#3BAE9F}
+.mezo.nagy input{border:0;background:transparent;padding:12px 0}
+.mezo input,.mezo select{width:100%;background:#0E1C30;border:1px solid rgba(234,241,245,.12);border-radius:10px;color:#EAF1F5;
+  font:inherit;font-size:15px;padding:10px 11px;color-scheme:dark}
+.mezo input:focus,.mezo select:focus{outline:2px solid #3BAE9F;outline-offset:1px}
+.cimke{padding-left:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.gomb{display:inline-flex;align-items:center;justify-content:center;padding:12px 22px;border-radius:999px;background:#147A71;color:#fff;
+  border:0;font:inherit;font-weight:600;font-size:15.5px;text-decoration:none;cursor:pointer;white-space:nowrap}
+.gomb:hover{background:#106B63}
+.gomb.masod{background:transparent;border:1px solid rgba(234,241,245,.3);color:#EAF1F5}
+.gomb.masod:hover{background:rgba(234,241,245,.08)}
+.tobb{margin-top:10px}
+.tobb summary{cursor:pointer;color:#3BAE9F;font-size:14.5px;font-weight:500;list-style:none}
+.tobb summary::-webkit-details-marker{display:none}
+.tobb summary::before{content:'+ '}
+.tobb[open] summary::before{content:'– '}
+.chk{display:flex;align-items:center;gap:8px;font-size:14.5px;color:#C9D5DE;cursor:pointer}
+.chk input{width:18px;height:18px;accent-color:#147A71}
+.torol{display:inline-block;margin-top:10px;font-size:13.5px;color:#9BAFC0}
+.db{color:#9BAFC0;font-size:14px;margin-bottom:10px}
+.racs{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.tk{display:flex;flex-direction:column;background:#13233A;border:1px solid rgba(234,241,245,.09);border-radius:18px;overflow:hidden;
+  text-decoration:none;transition:transform .15s,border-color .15s}
+.tk:hover{transform:translateY(-2px);border-color:rgba(59,174,159,.5)}
+.tk-land:hover{border-color:rgba(176,201,108,.55)}
+.tk-kep{position:relative;aspect-ratio:16/9;background:#0E1C30}
+.tk-kep img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.tk-nokep{width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#3BAE9F;
+  background:radial-gradient(circle at 30% 30%,#173a4f,#0E1C30)}
+.tk-land .tk-nokep{color:#B0C96C;background:radial-gradient(circle at 30% 30%,#2c3a1e,#121a0e)}
+.tk-nokep .ic{width:40px;height:40px}
+.tk-mod{position:absolute;left:10px;top:10px;background:rgba(10,22,40,.8);border:1px solid rgba(234,241,245,.2);border-radius:999px;
+  padding:3px 10px;font-size:12px;color:#EAF1F5;backdrop-filter:blur(4px)}
+.tk-land .tk-mod{background:rgba(24,32,14,.85)}
+.tk-test{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.tk-test h3{font-family:'Fraunces',Georgia,serif;font-size:19px;line-height:1.25;color:#fff;margin-bottom:4px}
+.tk-sor{display:flex;gap:9px;align-items:flex-start;font-size:14px;color:#C9D5DE}
+.tk-sor .ic{color:#3BAE9F;width:16px;height:16px;margin-top:3px}
+.tk-land .tk-sor .ic{color:#B0C96C}
+.tk-ar{margin-top:auto;padding-top:8px;font-family:'Fraunces',Georgia,serif;font-size:20px;color:#3BAE9F;font-weight:700}
+.tk-land .tk-ar{color:#B0C96C}
+.tk-ar small{display:block;font-family:'Outfit',sans-serif;font-size:12.5px;color:#9BAFC0;font-weight:400}
+.tk-jelek{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tk-jelek span{border:1px solid rgba(234,241,245,.18);border-radius:999px;padding:2px 9px;font-size:12px;color:#C9D5DE}
+.ures{background:#13233A;border:1px dashed rgba(234,241,245,.2);border-radius:18px;padding:32px 20px;text-align:center;color:#C9D5DE}
+.ures .ic{width:34px;height:34px;color:#3BAE9F;margin-bottom:8px}
+.ures p+p{margin-top:6px;color:#9BAFC0;font-size:14.5px}
+.lapozo{display:flex;justify-content:space-between;align-items:center;margin-top:18px;color:#9BAFC0;font-size:14.5px}
+.lapozo a{color:#3BAE9F;text-decoration:none}
+.tervek{margin-top:42px}
+.terv-lista{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin:16px 0}
+.terv-lista li{background:#13233A;border:1px solid rgba(234,241,245,.09);border-radius:14px;padding:12px 14px}
+.terv-fej{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.terv-fej strong{color:#fff;font-size:16px}
+.terv-fej span{color:#9BAFC0;font-size:14px}
+.terv-fej em{font-style:normal;margin-left:auto;color:#3BAE9F;font-weight:600;font-size:14px}
+.terv-tev{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.terv-tev span{font-size:12px;color:#C9D5DE;border:1px solid rgba(234,241,245,.15);border-radius:999px;padding:2px 9px}
+.tipp{color:#C9D5DE;font-size:14.5px;border-left:3px solid #147A71;padding-left:12px}
+.cta-dob{margin-top:42px;background:linear-gradient(135deg,#13233A,#0F2A33);border:1px solid rgba(59,174,159,.3);border-radius:20px;padding:26px 22px;text-align:center}
+.cta-dob p{color:#C9D5DE;max-width:560px;margin:6px auto 18px}
+.cta-gombok{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.lab{text-align:center;color:#6B8196;font-size:13px;padding:10px 20px 40px}
+.lab a{color:#9BAFC0;text-decoration:none}
+.lab a:hover{color:#EAF1F5}
+:focus-visible{outline:2px solid #3BAE9F;outline-offset:3px}
+@media (max-width:760px){
+  .sor1{grid-template-columns:1fr 1fr}
+  .sor1 .mezo.nagy{grid-column:1/-1}
+  .sor1 .gomb{grid-column:1/-1}
+  .sor2{grid-template-columns:1fr 1fr}
+  .fej nav{gap:12px;font-size:14px}
+}
+`;
