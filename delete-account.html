@@ -197,7 +197,7 @@ footer a:hover { color: var(--text); }
   </div>
 
   <footer>
-    <p><a href="https://aihoy.app">← aihoy.app</a> &nbsp;·&nbsp; <a href="https://aihoy.app/privacy">Adatvédelem / Privacy</a></p>
+    <p><a href="https://aihoy.app">← aihoy.app</a> &nbsp;·&nbsp; <a href="https://aihoy.app/hu/privacy">Adatvédelem</a> / <a href="https://aihoy.app/privacy">Privacy</a></p>
   </footer>
 
 </div>
@@ -211,8 +211,11 @@ footer a:hover { color: var(--text); }
     document.getElementById('btn-en').classList.toggle('active', lang === 'en');
     document.documentElement.lang = lang;
   }
-  // Böngésző nyelve szerint indul: magyar böngésző -> magyar, minden más -> angol
-  if ((navigator.language || 'hu').slice(0,2) !== 'hu') setLang('en');
+  // 219: a ?lang=hu / ?lang=en dönt (a magyar és az angol oldalak így linkelik);
+  // különben a böngésző nyelve: magyar böngésző -> magyar, minden más -> angol
+  var kertNyelv = new URLSearchParams(location.search).get('lang');
+  if (kertNyelv === 'hu' || kertNyelv === 'en') setLang(kertNyelv);
+  else if ((navigator.language || 'hu').slice(0,2) !== 'hu') setLang('en');
 </script>
 </body>
 </html>

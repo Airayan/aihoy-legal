@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gyermekvédelmi szabályzat — Aihoy!</title>
+<meta name="description" content="Az Aihoy! gyermekvédelmi szabályzata: korhatár, nulla tolerancia, bejelentés, moderáció.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://aihoy.app/hu/child-safety">
+<link rel="alternate" hreflang="hu" href="https://aihoy.app/hu/child-safety">
+<link rel="alternate" hreflang="en" href="https://aihoy.app/child-safety">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0A1628">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,700;0,900;1,300&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ocean: #0A1628; --ocean2: #0E1C30; --surface: #13233A;
+  --text: #EAF1F5; --textsec: #9BAFC0;
+  --accent-ink: #3BAE9F;
+  --line: rgba(234,241,245,0.09); --line-strong: rgba(234,241,245,0.18);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Outfit', sans-serif; background: var(--ocean); color: var(--text); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 3px; }
+.ic { width: 1em; height: 1em; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200; height: 58px; padding: 0 20px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(10,22,40,0.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.nav-logo { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 900; color: #fff; text-decoration: none; }
+.nav-back { display: inline-flex; align-items: center; gap: 6px; color: var(--textsec); text-decoration: none; font-size: 14px; transition: color 0.2s; }
+.nav-back .ic { width: 16px; height: 16px; }
+.nav-back:hover { color: var(--text); }
+
+.page { max-width: 760px; margin: 0 auto; padding: 104px 24px 80px; }
+
+.page-header { margin-bottom: 44px; padding-bottom: 32px; border-bottom: 1px solid var(--line); }
+.page-badge {
+  display: inline-flex; align-items: center; gap: 8px; margin-bottom: 20px;
+  padding: 6px 14px; border-radius: 100px; font-size: 13px; font-weight: 600;
+  color: var(--text); border: 1px solid var(--line-strong);
+}
+.page-badge .ic { width: 15px; height: 15px; }
+.page-title { font-family: 'Fraunces', serif; font-size: clamp(32px, 6vw, 52px); font-weight: 900; line-height: 1.1; letter-spacing: -0.015em; margin-bottom: 16px; color: #fff; }
+.page-meta { color: var(--textsec); font-size: 14px; }
+
+.section { margin-bottom: 20px; background: var(--surface); border-radius: 16px; border: 1px solid var(--line); padding: 28px 32px; }
+.section h2 { font-family: 'Fraunces', serif; font-size: 21px; font-weight: 700; color: var(--text); margin-bottom: 14px; display: flex; align-items: center; gap: 12px; }
+.section h2 .ic { width: 22px; height: 22px; color: var(--textsec); }
+.section p { color: var(--textsec); font-size: 15px; line-height: 1.8; margin-bottom: 12px; }
+.section p:last-child { margin-bottom: 0; }
+.section ul { list-style: none; padding: 0; }
+.section ul li { color: var(--textsec); font-size: 15px; line-height: 1.75; padding: 5px 0 5px 20px; position: relative; }
+.section ul li::before { content: '→'; position: absolute; left: 0; color: var(--accent-ink); font-size: 12px; }
+.highlight { border-left: 2px solid var(--accent-ink); background: rgba(59,174,159,0.06); border-radius: 0 8px 8px 0; padding: 14px 18px; margin-top: 16px; }
+.highlight p { margin: 0; }
+
+.contact-box { background: var(--ocean2); border: 1px solid var(--line-strong); border-radius: 16px; padding: 28px 32px; margin-top: 36px; }
+.contact-box h3 { font-family: 'Fraunces', serif; font-size: 19px; font-weight: 700; color: var(--text); margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
+.contact-box h3 .ic { width: 20px; height: 20px; color: var(--textsec); }
+.contact-box p { color: var(--textsec); font-size: 15px; line-height: 1.8; margin-bottom: 8px; }
+.contact-box p:last-child { margin-bottom: 0; }
+.contact-box a { color: var(--accent-ink); text-decoration: none; }
+.contact-box a:hover { text-decoration: underline; }
+
+footer { text-align: center; padding: 40px 24px; border-top: 1px solid var(--line); color: var(--textsec); font-size: 13px; }
+footer a { color: var(--textsec); text-decoration: none; margin: 0 8px; }
+footer a:hover { color: var(--text); }
+
+@media (max-width: 700px) {
+  nav { padding: 0 14px; }
+  .page { padding: 92px 20px 64px; }
+  .section, .contact-box { padding: 24px 20px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<!-- Vonalas ikonok — Lucide (ISC licenc), https://lucide.dev -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol>
+  <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></symbol>
+  <symbol id="i-id-card" viewBox="0 0 24 24"><path d="M16 10h2"/><path d="M16 14h2"/><path d="M6.17 15a3 3 0 0 1 5.66 0"/><circle cx="9" cy="11" r="2"/><rect x="2" y="5" width="20" height="14" rx="2"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+</svg>
+
+<nav>
+  <a href="/hu/" class="nav-logo">Aihoy!</a>
+  <a href="/hu/" class="nav-back" aria-label="Vissza a főoldalra"><svg class="ic" aria-hidden="true"><use href="#i-arrow-left"/></svg><span>Vissza a főoldalra</span></a>
+</nav>
+
+<div class="page">
+
+  <div class="page-header">
+    <div class="page-badge"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg>Gyermekvédelem</div>
+    <h1 class="page-title">Gyermekvédelmi szabályzat</h1>
+    <p class="page-meta">Utolsó frissítés: 2026. október · Aihoy! — The Vibematcher · <a href="/child-safety" hreflang="en" lang="en">English</a></p>
+  </div>
+
+  <div class="section">
+    <h2><svg class="ic" aria-hidden="true"><use href="#i-id-card"/></svg>Korhatár</h2>
+    <p>Az Aihoy!-ban csak <strong style="color:var(--text)">18 éven felüliek</strong> regisztrálhatnak. 18 év alatt nem lehet regisztrálni.</p>
+    <p>Regisztráláskor a születési évet és hónapot kell megadni. Az életkort a szerverünk számolja, és elutasítja, aki a korhatár alatt van. A születési dátum csak egyszer állítható be, és később nem módosítható: fióktörléssel és 30 napon belüli újraregisztrációval sem, ugyanazzal az e-mail-címmel. A Google Playen az app úgy van korlátozva, hogy azok, akiket a Google kiskorúnak azonosított, ne találják meg és ne tölthessék le.</p>
+    <p>További védőhálóként, ha kiderül, hogy egy fiók 18 év alatti emberé, a szerver automatikusan ifjúságvédelmi szabályokat alkalmaz: a fiókot elválasztja a felnőttektől (felnőtt és kiskorú nem látja egymást a Radaron, és közös túrán kívül nem léphet kapcsolatba), a csak felnőtteknek szóló túrák és funkciók, például a Titkos öböl, zárva vannak előtte. A 16 év alattiak fiókját töröljük, és bármely fiókot eltávolíthatunk, amely kiskorúhoz tartozónak tűnik.</p>
+  </div>
+
+  <div class="section">
+    <h2><svg class="ic" aria-hidden="true"><use href="#i-ban"/></svg>Nulla tolerancia a gyermekek szexuális kizsákmányolásával szemben</h2>
+    <p>Az Aihoy! szigorú, nulla toleranciát alkalmaz a gyermekek szexuális bántalmazásával és kizsákmányolásával (CSAE) szemben. Elkötelezettek vagyunk amellett, hogy megelőzzünk, felismerjünk és kezeljünk minden olyan tartalmat vagy viselkedést, amely kiskorúakat szexualizál, kizsákmányol vagy veszélyeztet.</p>
+    <ul>
+      <li>Kiskorúakat szexuális összefüggésben ábrázoló tartalom semmilyen körülmények között nem megengedett</li>
+      <li>Aki gyermekek szexuális bántalmazását ábrázoló anyagot (CSAM) oszt meg, kér vagy terjeszt, azonnal kitiltjuk, és jelentjük a hatóságoknak</li>
+      <li>A bejelentett tartalmat megvizsgáljuk, és ha sérti a szabályainkat, eltávolítjuk</li>
+      <li>A kiskorúakat célzó gyanús fiókokat proaktívan eltávolítjuk</li>
+    </ul>
+    <div class="highlight">
+      <p>Minden igazolt CSAM-esetet jelentünk a <strong style="color:var(--text)">National Center for Missing &amp; Exploited Children (NCMEC)</strong> szervezetnek, és teljes mértékben együttműködünk a bűnüldöző hatóságokkal.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2><svg class="ic" aria-hidden="true"><use href="#i-flag"/></svg>Bejelentés az appban</h2>
+    <p>Az Aihoy! könnyen elérhető eszközöket ad ahhoz, hogy bármilyen gyermekvédelmi aggályt keltő tartalmat vagy viselkedést bejelents.</p>
+    <ul>
+      <li>Minden felhasználói profilon van <strong style="color:var(--text)">Bejelentés</strong> gomb</li>
+      <li>Minden beszélgetésben van bejelentési lehetőség</li>
+      <li>A bejelentés megjelölhető <strong style="color:var(--text)">gyermekvédelmi ügyként</strong>: ezekről mindig ember dönt, és sürgősként kezeljük. A bejelentő űrlap arra is emlékeztet, hogy ha egy gyerek közvetlen veszélyben van, hívd a 112-t</li>
+      <li>A bejelentéseket gyorsan megvizsgáljuk</li>
+      <li>Kritikus biztonsági ügyben a bejelentett fiókot 24 órán belül kivizsgáljuk, és intézkedünk</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>Moderáció és megelőzés</h2>
+    <p>Aktívan teszünk azért, hogy a platformon ne történhessen gyermekkizsákmányolás:</p>
+    <ul>
+      <li>A regisztrációhoz születési év és hónap kell: a szerver elutasítja a 18 év alattiakat, és a születési dátum utólag nem módosítható</li>
+      <li>Az életkor szerinti szétválasztást a szerverünk tartatja be, nem csak az app: felnőtt és kiskorú nem érheti el egymást a Radaron, kapcsolatként vagy üzenetben, közös túrán kívül</li>
+      <li>A rövid, mindenki által látható státusz-szövegeket megjelenés előtt automatikusan ellenőrizzük</li>
+      <li>A bejelentett profilokat, fotókat és üzeneteket megvizsgáljuk, és a szabálysértő tartalmat vagy fiókot eltávolítjuk. A bejelentéseket először mesterséges intelligencia értékeli, de a súlyos esetekről és minden gyermekvédelmi bejelentésről ember dönt, és a gyermekvédelmi bejelentések fotóit soha nem küldjük el az MI-szolgáltatónak (lásd az <a href="/hu/privacy">Adatvédelmi tájékoztató</a> 5. pontját)</li>
+      <li>Bárki bárkit bármikor letilthat</li>
+      <li>Teljes mértékben együttműködünk a kiskorúakat érintő hatósági nyomozásokban</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2><svg class="ic" aria-hidden="true"><use href="#i-scale"/></svg>Jogszabályi megfelelés</h2>
+    <p>Az Aihoy! megfelel a vonatkozó gyermekvédelmi jogszabályoknak, többek között:</p>
+    <ul>
+      <li>az EU digitális szolgáltatásokról szóló rendelete (DSA) gyermekvédelmi rendelkezéseinek</li>
+      <li>a GDPR kiskorúakra vonatkozó különös védelmének</li>
+      <li>azoknak a helyi jogszabályoknak, ahol az app elérhető</li>
+    </ul>
+    <p>Követjük a gyermekvédelmi szabályozás változásait, és ehhez igazítjuk a gyakorlatunkat.</p>
+  </div>
+
+  <div class="contact-box">
+    <h3><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>Kapcsolat — gyermekvédelmi ügyek</h3>
+    <p>Gyermekvédelmi aggály, CSAE-tartalom bejelentése, vagy kérdés a gyermekvédelmi gyakorlatunkról: írj nekünk közvetlenül.</p>
+    <p><strong style="color:var(--text)">E-mail:</strong> <a href="mailto:aihoy.app@gmail.com">aihoy.app@gmail.com</a></p>
+    <p><strong style="color:var(--text)">Válaszidő:</strong> kritikus biztonsági bejelentésre 24 órán belül</p>
+    <p>A kijelölt kapcsolattartónk készen áll a CSAM-megelőzési gyakorlatunk és a gyermekvédelmi előírásoknak való megfelelés megbeszélésére.</p>
+  </div>
+
+</div>
+
+<footer>
+  <p>© 2026 Aihoy! · <a href="/hu/privacy">Adatvédelem</a> · <a href="/biztonsag">Biztonság</a> · <a href="/hu/">Főoldal</a></p>
+</footer>
+
+</body>
+</html>

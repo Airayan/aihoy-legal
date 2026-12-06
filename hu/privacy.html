@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="canonical" href="https://aihoy.app/hu/privacy" />
+  <link rel="alternate" hreflang="hu" href="https://aihoy.app/hu/privacy" />
+  <link rel="alternate" hreflang="en" href="https://aihoy.app/privacy" />
+  <meta name="description" content="Az Aihoy! adatvédelmi tájékoztatója: milyen adatokat gyűjtünk, mire használjuk őket, és hogyan védjük." />
+  <meta name="robots" content="index, follow" />
+  <title>Adatvédelmi tájékoztató — Aihoy!</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0A1628">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,700;0,900;1,300&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --ocean: #0A1628; --ocean2: #0E1C30; --surface: #13233A;
+  --text: #EAF1F5; --textsec: #9BAFC0;
+  --accent: #147A71; --accent-hover: #106B63; --accent-ink: #3BAE9F;
+  --line: rgba(234,241,245,0.09); --line-strong: rgba(234,241,245,0.18);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Outfit', sans-serif; background: var(--ocean); color: var(--text); -webkit-font-smoothing: antialiased; }
+:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 3px; }
+.ic { width: 1em; height: 1em; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 24px 72px; }
+.topbar {
+  position: sticky; top: 0; z-index: 10; margin: 0 -24px 44px; padding: 0 24px; height: 58px;
+  display: flex; justify-content: space-between; align-items: center;
+  background: rgba(10,22,40,0.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.topbar a { display: inline-flex; align-items: center; gap: 6px; color: var(--textsec); text-decoration: none; font-size: 14px; transition: color 0.2s; }
+.topbar a .ic { width: 16px; height: 16px; }
+.topbar a:hover { color: var(--text); }
+.topbar a.brand { font-family: 'Fraunces', serif; color: #fff; font-weight: 900; font-size: 22px; }
+.badge {
+  display: inline-flex; align-items: center; gap: 8px; margin-bottom: 20px;
+  padding: 6px 14px; border-radius: 100px; font-size: 13px; font-weight: 600;
+  color: var(--text); border: 1px solid var(--line-strong);
+}
+.badge .ic { width: 15px; height: 15px; }
+h1 { font-family: 'Fraunces', serif; font-size: clamp(32px, 6vw, 52px); font-weight: 900; line-height: 1.1; letter-spacing: -0.015em; color: #fff; margin-bottom: 14px; }
+.sub { color: var(--textsec); font-size: 14px; padding-bottom: 32px; margin-bottom: 32px; border-bottom: 1px solid var(--line); }
+h2 { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 700; color: var(--text); margin: 44px 0 12px; }
+h3 { font-size: 15.5px; font-weight: 600; margin: 24px 0 8px; color: var(--text); }
+p, li { color: rgba(234,241,245,0.82); font-size: 15.5px; line-height: 1.8; }
+p { margin-bottom: 12px; }
+ul { padding-left: 20px; margin-bottom: 12px; }
+li { margin-bottom: 6px; }
+li::marker { color: var(--accent-ink); }
+a { color: var(--accent-ink); text-decoration: none; }
+a:hover { text-decoration: underline; }
+strong { color: #fff; font-weight: 600; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 24px 26px; margin-top: 40px; }
+.card h3 { display: flex; align-items: center; gap: 10px; font-family: 'Fraunces', serif; font-size: 19px; font-weight: 700; }
+.card h3 .ic { width: 20px; height: 20px; color: var(--textsec); }
+.muted { color: var(--textsec); }
+footer { margin-top: 48px; padding-top: 22px; border-top: 1px solid var(--line); color: var(--textsec); font-size: 13px; text-align: center; }
+footer a { color: var(--textsec); }
+footer a:hover { color: var(--text); text-decoration: none; }
+@media (max-width: 700px) { .wrap { padding: 0 20px 56px; } .topbar { margin: 0 -20px 36px; padding: 0 16px; } .card { padding: 20px; } }
+</style>
+</head>
+<body>
+
+<!-- Vonalas ikonok — Lucide (ISC licenc), https://lucide.dev -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+</svg>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="brand" href="https://aihoy.app/hu/">Aihoy!</a>
+      <a href="https://aihoy.app/hu/" aria-label="Vissza a főoldalra"><svg class="ic" aria-hidden="true"><use href="#i-arrow-left"/></svg><span>Vissza a főoldalra</span></a>
+    </div>
+
+    <div class="badge"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>Adatvédelem</div>
+    <h1>Adatvédelmi tájékoztató</h1>
+    <div class="sub">Utolsó frissítés: 2026. december · Aihoy! — The Vibematcher · <a href="https://aihoy.app/privacy" hreflang="en" lang="en">English</a></div>
+
+    <p>
+      Ez a tájékoztató leírja, hogyan gyűjti, használja és védi az <strong>Aihoy!</strong> („Aihoy!”, „mi”) a
+      személyes adataidat, amikor az Aihoy! mobilalkalmazást és a kapcsolódó szolgáltatásokat (a „Szolgáltatás”)
+      használod. Az Aihoy!-t egyetlen magánszemély üzemelteti. Ha kérdésed van, írj nekünk:
+      <a href="mailto:aihoy.app@gmail.com">aihoy.app@gmail.com</a>.
+    </p>
+    <p>
+      Az Aihoy!-ban csak <strong>18 éven felüliek</strong> regisztrálhatnak. A Szolgáltatás használatával
+      megerősíted, hogy betöltötted a 18. életévedet. Részletek a 11. pontban és a
+      <a href="https://aihoy.app/hu/child-safety">Gyermekvédelmi szabályzatban</a>.
+    </p>
+    <p class="muted">
+      Ez a magyar fordítás. Ha a magyar és az <a href="https://aihoy.app/privacy" hreflang="en" lang="en">angol változat</a>
+      között eltérés volna, az angol az irányadó.
+    </p>
+
+    <h2>1. Ki felel az adataidért</h2>
+    <p>
+      Az adatkezelő az Aihoy! magánszemély üzemeltetője. Elérhetőség:
+      <a href="mailto:aihoy.app@gmail.com">aihoy.app@gmail.com</a>.
+    </p>
+
+    <h2>2. Milyen adatokat gyűjtünk</h2>
+
+    <h3>Fiók- és profiladatok</h3>
+    <ul>
+      <li>E-mail-cím (a belépéshez és a fiók visszaállításához)</li>
+      <li>Név és/vagy felhasználónév, és egy választható profilkép</li>
+      <li>Születési év és hónap: csak egyszer állítható be, utána zárolva van. Arra használjuk, hogy ellenőrizzük a korhatárt, alkalmazzuk az életkoron alapuló biztonsági szabályokat, és a korosztály szerinti párosításhoz</li>
+      <li>Nem: csak egyszer állítható be, utána zárolva van. A párosítási beállításokhoz és a csak nőknek szóló túrákhoz használjuk</li>
+      <li>Választható profiladatok, amelyeket te adsz meg: nemzetiség, nyelvek, érdeklődés és a stílusod („vibe”)</li>
+      <li>A felhasználási feltételek elfogadásának nyilvántartása: melyik változatot fogadtad el, mikor (a szerver órája szerint), milyen nyelvű appban és melyik app-verzióból</li>
+    </ul>
+
+    <h3>Helyadat</h3>
+    <ul>
+      <li>A hozzávetőleges GPS-helyedet a közelség alapú párosításhoz (a „Radarhoz”) és ahhoz használjuk, hogy megmutassuk, milyen messze vannak tőled a túrák</li>
+      <li>A helyadatot akkor kezeljük, amikor ezeket a funkciókat használod, és csak a telefonodon megadott engedéllyel. A telefon beállításaiban kikapcsolhatod</li>
+    </ul>
+
+    <h3>Titkos öböl (választható, csak kifejezett hozzájárulással)</h3>
+    <ul>
+      <li>Ha bekapcsolod a választható <strong>Titkos öböl</strong> módot (a Radaron vagy egy utazási ablakban), rögzítjük, hogy nyitott vagy egy romantikus kapcsolatra. A nemeddel és a keresett nemmel együtt ebből a szexuális irányultságodra lehet következtetni, ami a GDPR szerint a személyes adatok különleges kategóriája</li>
+      <li>Ezt csak a <strong>kifejezett hozzájárulásoddal</strong> kezeljük, amit az app minden bekapcsoláskor megkérdez. A szerverünk a Titkos öbölben csak azoknak mutat meg, akik szintén bekapcsolták, és akiknek a beállításai illenek a tieidhez, és neked is csak őket mutatja</li>
+      <li>A hozzájárulásodat bármikor visszavonhatod a Titkos öböl kikapcsolásával: ilyenkor a jelzés lekerül a Radar-állapotodról vagy az utazási ablakodról. Minden hozzájárulásról nyilvántartást vezetünk (dátum, a hozzájárulási szöveg változata, az app nyelve, hol adtad meg, app-verzió), amíg a fiókod létezik, hogy igazolni tudjuk</li>
+      <li>A Titkos öböl csak felnőtteknek érhető el</li>
+    </ul>
+
+    <h3>Profil-ellenőrzés (választható, csak ha kéred)</h3>
+    <ul>
+      <li>Ha kéred az <strong>„Ellenőrzött”</strong> jelvényt, az app által megadott pózban készítesz magadról egy fotót
+        (csak a telefon kamerájával, galériából nem), és megadsz 1–3 linket a közösségi profiljaidhoz
+        (például Instagram, Facebook, LinkedIn vagy Strava)</li>
+      <li>A fotót és a linkeket csak az Aihoy! üzemeltetője látja. Egy ember veti össze a fotót a profilképeddel és a
+        linkekkel; automatikus arcfelismerést nem használunk, és biometrikus adatot nem hozunk létre</li>
+      <li>A fotó és a linkek a döntéskor (jóváhagyás vagy elutasítás) törlődnek, de legkésőbb
+        <strong>30 nap</strong> után akkor is, ha nem született döntés (lásd a 8. pontot). Más felhasználóknak soha nem
+        mutatjuk meg, és e-mailben sem küldjük el őket</li>
+      <li>A kérésről nyilvántartást vezetünk: mikor érkezett, milyen pózt kértünk, mi lett a döntés, és elutasításnál
+        az indok (például „nem a kért póz”). Más felhasználók csak az „Ellenőrzött” jelvényt látják a profilodon</li>
+      <li>Az ellenőrzés csak felnőtteknek érhető el</li>
+    </ul>
+
+    <h3>Az általad létrehozott tartalom</h3>
+    <ul>
+      <li>A túrák és foglalások, amelyeket létrehozol vagy amelyekhez csatlakozol, a megadott részletekkel együtt (például jogosítvány-adatok, ha megadod)</li>
+      <li>A küldött chat-üzenetek és fotók, az üzenetekre adott reakciók és a kapcsolataid más felhasználókkal</li>
+      <li>A beküldött bejelentések és letiltások (a biztonsághoz és a moderáláshoz használjuk)</li>
+    </ul>
+
+    <h3>Technikai és használati adatok</h3>
+    <ul>
+      <li>Push-értesítési token (hogy az értesítések megérkezzenek a telefonodra)</li>
+      <li>Az app összeomlás- és hibajelentései: a hibaüzenet és hogy az appban hol történt, az app verziója, a telefonod típusa és operációsrendszer-verziója, valamint egy véletlenszerű, telepítésenkénti azonosító. Ezek nem tartalmazzák a nevedet, az e-mail-címedet, a helyedet vagy az üzeneteidet, és nem kötjük őket a fiókodhoz. Csak a hibák megtalálására és javítására használjuk őket</li>
+      <li>Összesített, személyazonosításra nem alkalmas használati statisztika, hogy lássuk, hogyan használják az appot, és javítani tudjuk</li>
+    </ul>
+
+    <h2>3. Mire használjuk az adataidat</h2>
+    <ul>
+      <li>Az alapszolgáltatáshoz: párosítás, üzenetek, túrák, foglalások</li>
+      <li>A biztonsághoz: a bejelentések kivizsgálása (mesterséges intelligencia segítségével, lásd az 5. pontot), a szabályok betartatása, a káros tartalmak vagy fiókok eltávolítása</li>
+      <li>Hogy kérésedre igazoljuk: valódi ember áll a profil mögött (az „Ellenőrzött” jelvény)</li>
+      <li>A tevékenységedhez kapcsolódó értesítésekhez (üzenetek, foglalások, egyezések, az ellenőrzési kérés eredménye)</li>
+      <li>A Szolgáltatás karbantartásához, a hibák elhárításához és fejlesztéséhez</li>
+      <li>A jogszabályi kötelezettségek teljesítéséhez</li>
+    </ul>
+
+    <h2>4. Jogalapok (GDPR)</h2>
+    <p>Ahol a GDPR alkalmazandó, a következő jogalapokra támaszkodunk:</p>
+    <ul>
+      <li><strong>Szerződés teljesítése</strong>: a Szolgáltatás nyújtása, amelyre regisztráltál</li>
+      <li><strong>Hozzájárulás</strong>: a helyadat-hozzáféréshez, a választható profil-ellenőrzéshez (a kérés beküldésével adod meg) és a választható üzenetekhez; a hozzájárulásodat bármikor visszavonhatod</li>
+      <li><strong>Kifejezett hozzájárulás</strong> (GDPR 9. cikk (2) bekezdés a) pont): a választható Titkos öböl módhoz (lásd a 2. pontot); a Titkos öböl kikapcsolásával bármikor visszavonhatod</li>
+      <li><strong>Jogos érdek</strong>: a platform biztonsága (ideértve az 5. pontban leírt, mesterséges intelligenciával segített bejelentés-vizsgálatot, a kiskorúak és a csak nőknek szóló terek védelmét, valamint a 8. pontban leírt 30 napos zárolást) és a Szolgáltatás fejlesztése</li>
+      <li><strong>Jogi kötelezettség</strong>: ha jogszabály írja elő az adatok megőrzését vagy kiadását</li>
+    </ul>
+
+    <h2>5. Mesterséges intelligenciával segített funkciók és fordítás</h2>
+    <p>
+      Egyes funkciók egy külső MI-szolgáltatót (<strong>Anthropic</strong>, a „Claude” API) használnak: rövid
+      egyezés-bemutatkozások és túraleírások írásához, az appon belüli segédhez, a rövid, nyilvános státusz-szövegek
+      szabályainknak való megfelelésének ellenőrzéséhez a megjelenés előtt, és a biztonsági bejelentések
+      kivizsgálásához (lásd lent). A szolgáltatóhoz csak a funkcióhoz szükséges, korlátozott adat jut el (például
+      kiválasztott profil- vagy hangulat-jellemzők). Ha bekapcsoltad a Titkos öblöt, ez tartalmazhatja, hogy egy
+      egyezés romantikus jellegű, és az érintettek nemét, kizárólag azért, hogy a szöveg megfelelően legyen
+      megfogalmazva. Ezeket az adatokat a szolgáltató nem használja a modelljei általános tanítására.
+    </p>
+
+    <h3>A bejelentések mesterséges intelligenciával segített vizsgálata</h3>
+    <p>
+      Ha valaki bejelent egy felhasználót, egy túrát vagy egy üzenetet, a szerverünk ugyanettől az MI-szolgáltatótól
+      (Anthropic) kér egy első értékelést. Ehhez elküldi a bejelentést (az okot és a bejelentő megjegyzését) és a
+      bejelentett tartalmat: a bejelentett üzenetet a körülötte lévő üzenetekkel együtt ugyanabból a beszélgetésből
+      (egy túra csoportos chatjében ez más résztvevők üzeneteit is tartalmazhatja), a bejelentett túrát vagy a
+      bejelentett profilt (szövegek és fotók). Bejelentett felhasználónál vagy túránál elküldi a bejelentő és a
+      bejelentett felhasználó egymással váltott legutóbbi üzeneteit is (közvetlen, foglalási vagy közös túra-chatben),
+      valamint egy rövid összefoglalót a bejelentett felhasználót érintő korábbi bejelentésekről és moderálási
+      döntésekről. Ebből az anyagból néhány fotó is szerepelhet. Más privát beszélgetést nem küld el.
+    </p>
+    <ul>
+      <li>A mesterséges intelligencia önállóan csak akkor zárhat le egy bejelentést, ha nem talál szabálysértést, vagy
+        figyelmeztetést küldhet, vagy törölheti az egy bejelentett üzenetet, és ezt is csak akkor, ha nagyon biztos
+        a dolgában, és az eset nem súlyos. Felfüggesztésről, kitiltásról, túrák vagy profilok eltávolításáról mindig
+        ember dönt.</li>
+      <li>A súlyos esetek és minden gyermekvédelmiként megjelölt bejelentés mindig emberhez kerül. A gyermekvédelmi
+        bejelentések fotóit soha nem küldjük el az MI-szolgáltatónak.</li>
+      <li>Ha rólad vagy a bejelentésedről automatikus döntés született, az app ezt jelzi. Emberi felülvizsgálatot
+        kérhetsz az <a href="mailto:aihoy.app@gmail.com">aihoy.app@gmail.com</a> címen.</li>
+      <li>A mesterséges intelligencia értékelését a bejelentéssel együtt tároljuk, és addig őrizzük, amíg a
+        bejelentést (lásd a 8. pontot).</li>
+    </ul>
+    <p>
+      Az <strong>üzenetek fordítását</strong> a <strong>DeepL SE</strong> (Köln, Németország) végzi. Ha lefordítasz
+      egy chat-üzenetet, a szerverünkön keresztül csak annak az egy üzenetnek a szövege és a célnyelv jut el a
+      DeepL-hez, a neved, a profilod vagy bármilyen más adat nem. A DeepL a szöveget a saját
+      <a href="https://www.deepl.com/privacy" rel="noopener">adatvédelmi szabályai</a> szerint kezeli.
+    </p>
+
+    <h2>6. Kivel osztjuk meg az adatokat</h2>
+    <p>A személyes adataidat nem adjuk el. A Szolgáltatás működtetéséhez megbízható szolgáltatókat („adatfeldolgozókat”) veszünk igénybe:</p>
+    <ul>
+      <li><strong>Supabase</strong>: adatbázis, hitelesítés és fájltárolás (az adatbázisunk az EU-ban, a franciaországi Párizsban van)</li>
+      <li><strong>Google Firebase Cloud Messaging</strong> és <strong>Apple Push Notification service</strong>: a push-értesítések kézbesítése</li>
+      <li><strong>Google Firebase Crashlytics</strong>: összeomlás- és hibajelentések (lásd a 2. pontot)</li>
+      <li><strong>Anthropic</strong>: MI-szövegírás és a bejelentések MI-vel segített vizsgálata (lásd az 5. pontot)</li>
+      <li><strong>DeepL</strong>: a chat-üzenetek fordítása (lásd az 5. pontot)</li>
+      <li><strong>Google-bejelentkezés</strong>: választható belépés a Google-fiókoddal</li>
+      <li><strong>Bejelentkezés Apple-lel</strong>: választható belépés az Apple ID-ddel (iPhone-on); ha az „E-mail-cím elrejtése” lehetőséget választod, csak az Apple privát továbbító címét kapjuk meg</li>
+      <li><strong>Resend</strong>: a biztonsági bejelentésekről és ellenőrzési kérésekről szóló értesítések és a moderálási összefoglalók e-mailben az üzemeltetőnek (ellenőrzési kérésnél csak a neved és a kérés ideje, a fotó és a linkek soha)</li>
+      <li><strong>Google Analytics</strong>: összesített használati statisztika</li>
+      <li><strong>Cloudflare</strong>: ennek a weboldalnak a tárhelye</li>
+    </ul>
+    <p>
+      A közösségi funkciók részeként más felhasználók láthatják a nyilvános profiladataidat (például a nevedet, a
+      fotódat és az általad megadott részleteket), és azt a tartalmat, amelyet megosztasz velük. Az e-mail-címed és a
+      telefonszámod más felhasználóknak soha nem látszik.
+    </p>
+    <p>
+      Az esetleges fizetéseket vagy támogatásokat külső fizetési szolgáltatók (például a Revolut) kezelik. Az Aihoy!
+      nem tárolja a bankkártyád adatait.
+    </p>
+
+    <h2>7. Nemzetközi adattovábbítás</h2>
+    <p>
+      Egyes adatfeldolgozóink az országodon kívül (többek között az EU-ban és az Egyesült Államokban) üzemeltetnek
+      szervereket. Nemzetközi adattovábbításnál megfelelő garanciákra támaszkodunk, például az Európai Bizottság
+      általános szerződési feltételeire (SCC).
+    </p>
+
+    <h2>8. Meddig őrizzük az adataidat</h2>
+    <p>
+      A személyes adataidat addig őrizzük, amíg a fiókod aktív. A fiókodat bármikor törölheted az appban, vagy a
+      <a href="https://aihoy.app/delete-account?lang=hu">Fiók törlése</a> oldalon leírt módon. Ilyenkor törlődik a
+      profilod, a fotóid, a chat-üzeneteid, a túráid, a foglalásaid, a kapcsolataid, a helyadataid, a felhasználási
+      feltételek elfogadásának nyilvántartása, a Titkos öböl hozzájárulások nyilvántartása és a profil-ellenőrzés
+      nyilvántartása.
+    </p>
+    <p>
+      <strong>30 napos zárolás a törlés után.</strong> A születési dátumod és a nemed csak egyszer állítható be, mert
+      az életkoron és nemen alapuló biztonsági szabályok (például a kiskorúak védelme és a csak nőknek szóló túrák)
+      ezekre épülnek. Hogy ezeket a szabályokat ne lehessen fióktörléssel és más adatokkal történő újraregisztrációval
+      megkerülni, a fiók törlése után <strong>30 napig</strong> megőrizzük a következőket: az e-mail-cím egyirányú
+      kriptográfiai lenyomatát (SHA-256 hash), magát a címet nem, a zárolt nemmel és születési évvel és hónappal
+      együtt. Ha a 30 napon belül ugyanazzal az e-mail-címmel újra regisztrálsz, ezek a zárolt értékek visszaállnak.
+      30 nap után ez a nyilvántartás automatikusan törlődik. Jogalap: a platform biztonságához fűződő jogos érdekünk.
+    </p>
+    <p>
+      <strong>Profil-ellenőrzés.</strong> Az ellenőrző fotó és a közösségi profilok linkjei a kérés elbírálásakor,
+      de legkésőbb 30 nap után automatikusan törlődnek. A kérés nyilvántartását (időpont, póz, döntés és indok) és a
+      jelvény dátumát a fiókod fennállásáig megőrizzük, hogy az ismételt próbálkozásokat korlátozni tudjuk; ezek a
+      fiókoddal együtt törlődnek. Bármikor kérheted a jelvény eltávolítását és ezeknek a nyilvántartásoknak a törlését
+      az <a href="mailto:aihoy.app@gmail.com">aihoy.app@gmail.com</a> címen.
+    </p>
+    <p>
+      <strong>Törölt túrák.</strong> Ha egy szervező töröl egy túrát, annak adatairól (cím, leírás, időpontok, ár,
+      találkozási pont, fotók és képaláírások; a foglalások és a chatek nem) <strong>180 napig</strong> másolatot
+      őrzünk, hogy a szervező megtalálja az appban a „Töröltek” között, és egy koppintással újra meghirdethesse. Ezt
+      a másolatot csak a szervező látja, és bármikor véglegesen törölheti; egyébként 180 nap után automatikusan, vagy a
+      fiókkal együtt törlődik. Jogalap: ennek a szolgáltatásnak a nyújtása a szervező számára.
+    </p>
+    <p>
+      A biztonsági bejelentéseket, a róluk hozott moderálási döntésekkel és MI-értékelésekkel együtt, addig
+      őrizhetjük, ameddig a kezelésükhöz és az ismételt visszaélések megelőzéséhez szükséges, és megőrizzük a
+      nyilvántartásokat, ahol ezt jogszabály előírja.
+    </p>
+
+    <h2>9. A jogaid</h2>
+    <p>A lakóhelyedtől függően jogod lehet ahhoz, hogy:</p>
+    <ul>
+      <li>hozzáférj a rólad tárolt személyes adatokhoz</li>
+      <li>kijavíttasd a pontatlan adatokat</li>
+      <li>töröltesd az adataidat („az elfeledtetéshez való jog”)</li>
+      <li>tiltakozz bizonyos adatkezelések ellen, vagy korlátoztasd azokat</li>
+      <li>hordozható formában megkapd az adataidat</li>
+      <li>bármikor visszavond a hozzájárulásodat</li>
+    </ul>
+    <p>
+      Ezeknek a jogoknak a gyakorlásához írj az <a href="mailto:aihoy.app@gmail.com">aihoy.app@gmail.com</a> címre.
+      Panaszt is tehetsz a lakóhelyed szerinti adatvédelmi hatóságnál (Magyarországon: Nemzeti Adatvédelmi és
+      Információszabadság Hatóság, NAIH).
+    </p>
+
+    <h2>10. Biztonság</h2>
+    <p>
+      Az adataid védelmére iparági szabványnak megfelelő intézkedéseket alkalmazunk, többek között titkosítást az
+      adatátvitel során és adatbázis-szintű hozzáférés-szabályozást. Egyetlen rendszer sem garantálhatóan teljesen
+      biztonságos, de azon dolgozunk, hogy megvédjük az adataidat, és gyorsan reagáljunk minden problémára. A
+      gyakorlati részleteket a <a href="https://aihoy.app/biztonsag">Biztonság és bizalom</a> oldalon írjuk le.
+    </p>
+
+    <h2>11. Gyermekek és kiskorúak</h2>
+    <p>
+      Az Aihoy!-ban csak <strong>18 éven felüliek</strong> regisztrálhatnak. Az életkorodat a regisztrációkor
+      megadott születési évből és hónapból számoljuk, és a szerverünk elutasítja a korhatár alatti regisztrációt.
+      A születési dátum később nem módosítható. Tudatosan senkit nem engedünk regisztrálni 18 éves kor alatt.
+    </p>
+    <p>
+      További védelemként, ha kiderül, hogy egy fiók 18 év alatti emberé, a szerverünk automatikusan ifjúságvédelmi
+      szabályokat alkalmaz rá: a fiókot elválasztja a felnőtt felhasználóktól (felnőttek és kiskorúak nem látják
+      egymást a Radaron, és közös túrán kívül nem léphetnek kapcsolatba egymással), nem csatlakozhat csak
+      felnőtteknek szóló túrákhoz, nem használhat csak felnőtteknek szóló funkciókat, például a Titkos öblöt, és nem
+      oszthat meg nyilvános linkeket. A 16 év alattiak fiókját töröljük, és bármely fiókot eltávolíthatunk, amely
+      kiskorúhoz tartozónak tűnik. Lásd a <a href="https://aihoy.app/hu/child-safety">Gyermekvédelmi szabályzatot</a>.
+    </p>
+
+    <h2>12. A tájékoztató változásai</h2>
+    <p>
+      Ezt a tájékoztatót időnként frissíthetjük. Ilyenkor a fenti „Utolsó frissítés” dátumot is frissítjük. Lényeges
+      változás esetén az app a továbblépés előtt kéri, hogy nézd át és fogadd el a frissített feltételeket.
+    </p>
+
+    <div class="card">
+      <h3 style="margin-top:0;"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>Kapcsolat</h3>
+      <p class="muted" style="margin-bottom:0;">
+        Kérdésed van az adataiddal vagy ezzel a tájékoztatóval kapcsolatban?<br />
+        E-mail: <a href="mailto:aihoy.app@gmail.com">aihoy.app@gmail.com</a>
+      </p>
+    </div>
+
+    <footer>
+      © 2026 Aihoy! ·
+      <a href="https://aihoy.app/biztonsag">Biztonság</a> ·
+      <a href="https://aihoy.app/hu/child-safety">Gyermekvédelem</a> ·
+      <a href="https://aihoy.app/hu/terms">Felhasználási feltételek</a> ·
+      <a href="https://aihoy.app/delete-account?lang=hu">Fiók törlése</a> ·
+      <a href="https://aihoy.app/hu/">Főoldal</a>
+    </footer>
+  </div>
+</body>
+</html>

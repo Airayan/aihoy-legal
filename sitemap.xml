@@ -3,6 +3,18 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
 
   <url>
+    <loc>https://aihoy.app/hu/privacy</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://aihoy.app/hu/privacy"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aihoy.app/privacy"/>
+  </url>
+  <url>
+    <loc>https://aihoy.app/hu/child-safety</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://aihoy.app/hu/child-safety"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aihoy.app/child-safety"/>
+  </url>
+  <url>
     <loc>https://aihoy.app/safety</loc>
     <lastmod>2026-12-06</lastmod>
     <xhtml:link rel="alternate" hreflang="hu" href="https://aihoy.app/biztonsag"/>
@@ -31,7 +43,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://aihoy.app/"/>
     <xhtml:link rel="alternate" hreflang="hu" href="https://aihoy.app/hu/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aihoy.app/"/>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -41,7 +53,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://aihoy.app/"/>
     <xhtml:link rel="alternate" hreflang="hu" href="https://aihoy.app/hu/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aihoy.app/"/>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -88,14 +100,14 @@
 
   <url>
     <loc>https://aihoy.app/privacy</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
 
   <url>
     <loc>https://aihoy.app/child-safety</loc>
-    <lastmod>2026-10-07</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>

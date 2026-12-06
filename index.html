@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-mod="viz">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Aihoy! — Everything's easier in good company | Company nearby</title>
-<meta name="description" content="Everything's easier in good company — but don't scroll all day: in a few minutes Aihoy! finds who nearby you can share a boat trip, a hike, a ski week, a dive or just a free afternoon with, anywhere, anytime. If it clicks, the radar leads you there. Free Android app.">
+<title>Aihoy! — Company on the water and on land | Trips, radar, travel windows</title>
+<meta name="description" content="Everything&#x27;s easier in good company. Aihoy! finds who to go with in a few minutes: a boat trip, a 4x4, motorbike or bike tour, a ski week or just a free afternoon. Free, with no ads, and the safety rules are enforced on our server.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://aihoy.app/">
 <link rel="alternate" hreflang="en" href="https://aihoy.app/">
@@ -14,613 +14,259 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0A1628">
-
 <meta property="og:site_name" content="Aihoy!">
-<meta property="og:title" content="Aihoy! — Everything's easier in good company. Don't scroll all day — a few minutes of Aihoy! is enough.">
-<meta property="og:description" content="The app finds who nearby you can share the boat, the dive trip, the hike or a free afternoon with — anywhere, anytime.">
+<meta property="og:title" content="Aihoy! — Company on the water and on land | Trips, radar, travel windows">
+<meta property="og:description" content="Everything&#x27;s easier in good company. Aihoy! finds who to go with in a few minutes: a boat trip, a 4x4, motorbike or bike tour, a ski week or just a free afternoon. Free, with no ads, and the safety rules are enforced on our server.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_GB">
 <meta property="og:url" content="https://aihoy.app/">
 <meta property="og:image" content="https://aihoy.app/og-image-en.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Aihoy! — Everything's easier in good company. Don't scroll all day — a few minutes of Aihoy! is enough.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@aihoy_app">
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,700;0,900;1,300&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<!-- Hero-kép előtöltése (mobilon a függőleges vágat) -->
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;900&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" type="image/webp" imagesrcset="/img/hero-m-720.webp 720w, /img/hero-m-1080.webp 1080w" imagesizes="100vw" media="(max-width: 700px)" fetchpriority="high">
 <link rel="preload" as="image" type="image/webp" imagesrcset="/img/hero-1280.webp 1280w, /img/hero-1920.webp 1920w, /img/hero-2560.webp 2560w" imagesizes="100vw" media="(min-width: 701px)" fetchpriority="high">
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "Aihoy!",
-  "alternateName": "Aihoy! The Vibematcher",
-  "applicationCategory": "TravelApplication",
-  "operatingSystem": "Android",
-  "url": "https://aihoy.app/",
-  "downloadUrl": "https://play.google.com/store/apps/details?id=com.aihoy.app",
-  "description": "Free-time company and boat sharing app: enter where and when you will be and in a few minutes see who else will be there at the same time — anywhere, anytime. No need to scroll all day. Share a private boat and split the cost, and when you are close, the radar leads you to each other.",
-  "inLanguage": ["hu", "en", "de", "it", "el", "hr", "pl"],
-  "isAccessibleForFree": true,
-  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
-  "author": {
-    "@type": "Person",
-    "name": "Arany István",
-    "url": "https://aihoy.app/",
-    "sameAs": ["https://x.com/aihoy_app", "https://www.instagram.com/aihoy.app"]
-  }
-}
-</script>
-
-<!-- Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-7NXGL1PPX6"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Aihoy!","alternateName":"Aihoy! The Vibematcher","applicationCategory":"TravelApplication","operatingSystem":"Android","url":"https://aihoy.app/","downloadUrl":"https://play.google.com/store/apps/details?id=com.aihoy.app","inLanguage":["hu","en","de","it","el","hr","pl"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-7NXGL1PPX6');
-</script>
-
-<!-- Supabase (iOS várólista) -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-  // ⚠️ IDE ÍRD BE A SAJÁT ADATAIDAT (Supabase → Settings → API)
-  const SUPABASE_URL = 'https://seufpmzohygxjycpplli.supabase.co';
-  const SUPABASE_ANON_KEY = 'sb_publishable_0MFGdw6xXimkS9fgdWHXPQ_a3kXoGRx'; // 2026-09-30: az új publishable kulcs (a régi anon kulcsot kivezetjük)
-  const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-</script>
-
-<script>
-/* Eszköz szerinti hero-gomb: iPhone -> feliratkozás elöl, Android -> Play gomb. Gépen mindkettő. */
-(function () {
-  try {
-    var u = navigator.userAgent || '', d = document.documentElement;
-    if (/iPad|iPhone|iPod/.test(u) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) d.classList.add('is-ios');
-    else if (/Android/i.test(u)) d.classList.add('is-android');
-  } catch (e) {}
-})();
-</script>
-
-<style>
-:root {
-  /* Alapszínek — sötét tengerkék marad */
-  --ocean: #0A1628; --ocean2: #0E1C30; --surface: #13233A;
-  --text: #EAF1F5; --textsec: #9BAFC0;
-  /* Egyetlen akcentus: mély türkiz. Ritkán használjuk. */
-  --accent: #147A71;        /* gomb-kitöltés (fehér szöveggel 5.2:1) */
-  --accent-hover: #106B63;
-  --accent-ink: #3BAE9F;    /* ugyanez az árnyalat szövegként sötét háttéren (5.8:1 felett) */
-  --line: rgba(234,241,245,0.09);
-  --line-strong: rgba(234,241,245,0.18);
-  --shade: 6,14,26;         /* fotó-átfedés alapszíne (rgba-hoz) */
-  --gold: #E8A020;          /* csak hibaüzenethez */
-}
-* { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { font-family: 'Outfit', sans-serif; background: var(--ocean); color: var(--text); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
-img { max-width: 100%; }
-:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 3px; }
-
-/* ── Vonalas ikonok (SVG sprite a body elején) ── */
-.ic { width: 1em; height: 1em; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
-.ic-solid { fill: currentColor; }
-
-/* ── Nyelvváltó ── */
-.lang-bar {
-  position: fixed; top: 14px; right: 16px; z-index: 300;
-  display: flex; gap: 2px; padding: 4px;
-  background: rgba(10,22,40,0.62); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--line-strong); border-radius: 100px;
-}
-.lang-btn {
-  display: inline-flex; align-items: center; padding: 6px 11px; border-radius: 100px;
-  font-family: inherit; font-size: 12.5px; font-weight: 600; letter-spacing: 0.08em; line-height: 1;
-  color: var(--textsec); text-decoration: none; transition: background 0.2s, color 0.2s;
-}
-.lang-btn:hover { color: var(--text); background: rgba(234,241,245,0.08); }
-.lang-btn.active { color: var(--text); background: rgba(234,241,245,0.14); }
-
-/* ── Hero (fotós háttér, sötét átfedés) ── */
-.hero {
-  position: relative; isolation: isolate; overflow: hidden;
-  min-height: 100vh; min-height: 100svh;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
-  padding: 96px 24px 84px; background: var(--ocean);
-}
-.hero-media { position: absolute; inset: 0; z-index: -1; }
-.hero-media img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 45% 40%; }
-.hero-media::after {
-  content: ''; position: absolute; inset: 0;
-  background:
-    radial-gradient(ellipse 62% 56% at 50% 52%, rgba(var(--shade),0.58) 0%, rgba(var(--shade),0) 74%),
-    linear-gradient(180deg, rgba(var(--shade),0.60) 0%, rgba(var(--shade),0.36) 28%, rgba(var(--shade),0.52) 66%, var(--ocean) 100%);
-}
-.hero-brand { display: inline-flex; align-items: center; gap: 12px; margin-bottom: 20px; animation: fadeUp 0.8s ease both; }
-.logo-mark { display: block; width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line-strong); box-shadow: 0 8px 24px rgba(0,0,0,0.35); }
-.hero-wordmark { font-family: 'Fraunces', serif; font-size: 28px; font-weight: 900; letter-spacing: -0.02em; color: #fff; line-height: 1; }
-.hero-tagline { font-family: 'Fraunces', serif; font-size: 16px; font-style: italic; font-weight: 300; color: rgba(234,241,245,0.75); line-height: 1; padding-left: 12px; border-left: 1px solid var(--line-strong); }
-/* A két mód a hero-ban (2026-11-16) — az app mód-kapcsolójának párja */
-.hero-modes { display: inline-flex; gap: 6px; padding: 5px; margin-bottom: 22px; border-radius: 18px; background: rgba(8,16,30,0.55); border: 1px solid var(--line-strong); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); animation: fadeUp 0.8s 0.05s ease both; }
-.hero-mode { display: inline-flex; align-items: center; gap: 9px; padding: 8px 14px; border-radius: 13px; color: #fff; text-decoration: none; text-align: left; border: 1px solid rgba(59,174,159,0.45); background: rgba(59,174,159,0.16); transition: background 0.2s, border-color 0.2s; }
-.hero-mode:hover { background: rgba(59,174,159,0.26); border-color: rgba(59,174,159,0.7); }
-.hero-mode .ic { width: 20px; height: 20px; color: var(--accent-ink); }
-.hero-mode b { display: block; font-size: 14.5px; font-weight: 700; line-height: 1.2; }
-.hero-mode i { display: block; font-style: normal; font-size: 11.5px; line-height: 1.2; color: rgba(234,241,245,0.78); }
-.hero-mode em { font-style: normal; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #14160E; background: #A9C25D; padding: 2px 7px; border-radius: 999px; }
-.hero-mode-terra { border-color: rgba(169,194,93,0.5); background: rgba(169,194,93,0.16); }
-.hero-mode-terra:hover { background: rgba(169,194,93,0.26); border-color: rgba(169,194,93,0.75); }
-.hero-mode-terra .ic { color: #A9C25D; }
-.hero-where { font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 600; color: rgba(234,241,245,0.8); margin-bottom: 18px; text-shadow: 0 1px 12px rgba(0,0,0,0.5); animation: fadeUp 0.8s 0.1s ease both; }
-h1 {
-  font-family: 'Fraunces', serif; font-size: clamp(38px, 5.9vw, 68px);
-  font-weight: 900; line-height: 1.12; letter-spacing: -0.025em; margin-bottom: 24px; max-width: 1020px;
-  color: #fff; text-shadow: 0 2px 30px rgba(0,0,0,0.4);
-  animation: fadeUp 0.8s 0.15s ease both;
-}
-/* 4. változat: a főcím második szintje — „Ne görgess egész nap…" (a h1 része,
-   de kisebb, türkiz; asztalon egy sorban, mobilon legalább 20 px). */
-.hero-sub { display: block; margin-top: 16px; font-size: clamp(20px, 2.4vw, 28px); font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; color: var(--accent-ink); text-wrap: balance; }
-.hero-desc { max-width: 640px; font-size: 18px; line-height: 1.7; color: rgba(234,241,245,0.9); margin-bottom: 26px; text-shadow: 0 1px 14px rgba(0,0,0,0.5); animation: fadeUp 0.8s 0.25s ease both; }
-.hero-desc strong { color: #fff; font-weight: 600; }
-.hero-points { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 760px; margin-bottom: 36px; animation: fadeUp 0.8s 0.3s ease both; }
-.hero-points li {
-  display: inline-flex; align-items: center; gap: 9px; text-align: left;
-  padding: 8px 14px; border-radius: 100px; font-size: 14px; line-height: 1.35; color: #fff;
-  background: rgba(var(--shade),0.45); border: 1px solid var(--line-strong);
-  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-}
-.hero-points .ic { width: 17px; height: 17px; color: var(--accent-ink); }
-.hero-actions { display: flex; flex-direction: column; align-items: center; width: 100%; }
-
-/* ── Gombok ── */
-.cta-group { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; animation: fadeUp 0.8s 0.4s ease both; }
-.btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-  padding: 15px 30px; border-radius: 100px; border: 1px solid transparent;
-  font-family: inherit; font-size: 15px; font-weight: 600; line-height: 1.2; letter-spacing: 0.2px;
-  text-decoration: none; cursor: pointer;
-  transition: transform 0.2s, background 0.2s, border-color 0.2s, color 0.2s;
-}
-.btn .ic { width: 18px; height: 18px; }
-.btn:hover { transform: translateY(-1px); }
-.btn-primary { background: var(--accent); color: #fff; box-shadow: 0 6px 20px rgba(0,0,0,0.25); }
-.btn-primary:hover { background: var(--accent-hover); }
-.btn-outline { background: rgba(var(--shade),0.28); color: #fff; border-color: rgba(234,241,245,0.42); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
-.btn-outline:hover { background: rgba(234,241,245,0.1); border-color: rgba(234,241,245,0.7); }
-.btn-play-anthem {
-  background: rgba(var(--shade),0.35); color: rgba(234,241,245,0.8); border-color: rgba(234,241,245,0.16);
-  font-size: 13px; padding: 9px 18px; gap: 8px; margin-top: 26px;
-  animation: fadeUp 0.8s 0.5s ease both;
-}
-.btn-play-anthem .ic { width: 15px; height: 15px; }
-.btn-play-anthem:hover { color: #fff; border-color: rgba(234,241,245,0.35); transform: none; }
-
-/* ── Anthem sticky sáv (rejtett, amíg nem szól) ── */
-#sticky-player {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 400;
-  background: rgba(10,22,40,0.96); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid var(--line);
-  padding: 8px 16px; display: none; align-items: center; gap: 12px;
-}
-#sticky-player.visible { display: flex; }
-#sticky-player .p-btn { width: 34px; height: 34px; border-radius: 50%; border: none; cursor: pointer; background: var(--accent); color: #fff; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; }
-#sticky-player .p-btn .ic { width: 14px; height: 14px; }
-#sticky-player .p-btn .i-play { display: none; }
-#sticky-player .p-btn.is-paused .i-play { display: block; }
-#sticky-player .p-btn.is-paused .i-pause { display: none; }
-#sticky-player .p-label { font-size: 11px; color: var(--textsec); letter-spacing: 1px; text-transform: uppercase; display: inline-flex; align-items: center; gap: 6px; }
-#sticky-player .p-label .ic { width: 13px; height: 13px; }
-#sticky-player .p-bar { flex: 1; height: 3px; background: rgba(255,255,255,0.1); border-radius: 3px; cursor: pointer; position: relative; }
-#sticky-player .p-fill { height: 100%; background: var(--accent-ink); border-radius: 3px; width: 0%; }
-#sticky-player .p-close { background: none; border: none; color: var(--textsec); cursor: pointer; flex-shrink: 0; display: inline-flex; padding: 4px; }
-#sticky-player .p-close .ic { width: 18px; height: 18px; }
-#sticky-player .p-close:hover { color: var(--text); }
-
-/* ── Stats ── */
-.stats { background: var(--ocean2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 52px 24px; }
-.stats-inner { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: repeat(4,1fr); gap: 28px; text-align: center; }
-.stat-num { font-family: 'Fraunces', serif; font-size: clamp(32px, 6vw, 46px); font-weight: 700; color: var(--text); display: block; line-height: 1; height: 1em; margin-bottom: 10px; }
-.stat-num .ic { width: 0.8em; height: 0.8em; stroke-width: 1.5; vertical-align: -0.02em; }
-.stat-label { font-size: 13px; color: var(--textsec); line-height: 1.5; }
-
-/* ── Általános szekció ── */
-.section { padding: 96px 24px; max-width: 1000px; margin: 0 auto; }
-.section-tag { font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent-ink); font-weight: 600; margin-bottom: 14px; text-align: center; }
-.section-title { font-family: 'Fraunces', serif; font-size: clamp(28px, 5vw, 44px); font-weight: 700; line-height: 1.12; letter-spacing: -0.01em; text-align: center; margin-bottom: 16px; }
-.section-lead { font-size: 17px; color: var(--textsec); line-height: 1.7; text-align: center; max-width: 620px; margin: 0 auto 52px; }
-.alt { background: var(--ocean2); }
-
-/* ── Feature rács ── */
-.feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-.feature { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 24px 24px 26px; transition: transform 0.2s, border-color 0.2s; }
-.feature:hover { transform: translateY(-2px); border-color: var(--line-strong); }
-.f-ic { display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 11px; border: 1px solid var(--line-strong); color: var(--text); margin-bottom: 18px; }
-.f-ic .ic { width: 20px; height: 20px; }
-.feature h3 { font-size: 16.5px; font-weight: 600; margin-bottom: 8px; color: var(--text); }
-.feature p { font-size: 14.5px; color: var(--textsec); line-height: 1.65; }
-
-/* ── Szekció-háttérfotó (türelem-blokk, letöltés-sáv) ── */
-.sec-media { position: absolute; inset: 0; z-index: -1; }
-.sec-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.sec-media::after { content: ''; position: absolute; inset: 0; }
-
-/* ── Türelem-blokk ── */
-.patience { position: relative; isolation: isolate; overflow: hidden; text-align: center; background: var(--ocean); padding-top: 140px; padding-bottom: 140px; }
-.patience .sec-media img { object-position: 50% 55%; }
-.patience .sec-media::after { background: linear-gradient(180deg, var(--ocean2) 0, rgba(var(--shade),0.42) 110px, rgba(var(--shade),0.42) calc(100% - 110px), var(--ocean) 100%); }
-.patience .box { max-width: 640px; margin: 0 auto; background: rgba(10,22,40,0.8); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid var(--line-strong); border-radius: 18px; padding: 40px 34px; }
-.patience h2 { font-family: 'Fraunces', serif; font-size: clamp(24px, 4vw, 34px); font-weight: 700; margin-bottom: 20px; }
-.patience p { font-size: 16px; color: var(--textsec); line-height: 1.8; margin-bottom: 16px; }
-.patience p:last-child { margin-bottom: 0; }
-.patience strong { color: var(--text); font-weight: 600; }
-
-/* ── Történet ── */
-.story { max-width: 680px; margin: 0 auto; }
-.story h2 { font-family: 'Fraunces', serif; font-size: clamp(26px, 4.5vw, 38px); font-weight: 700; margin-bottom: 28px; line-height: 1.2; text-align: center; }
-.story p { font-size: 17px; color: var(--textsec); line-height: 1.85; margin-bottom: 20px; }
-.story p strong { color: var(--text); font-weight: 600; }
-.story .signature { font-family: 'Fraunces', serif; font-style: italic; color: var(--textsec); text-align: center; margin-top: 8px; }
-
-/* ── Támogatás ── */
-.support { text-align: center; }
-.support .box { max-width: 560px; margin: 0 auto; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 40px 32px; }
-.support h2 { font-family: 'Fraunces', serif; font-size: clamp(22px, 4vw, 30px); font-weight: 700; margin-bottom: 14px; }
-.support p { font-size: 16px; color: var(--textsec); line-height: 1.7; margin-bottom: 28px; }
-.btn-kofi { background: var(--text); color: var(--ocean); }
-.btn-kofi:hover { background: #fff; }
-.support .note { font-size: 12px; color: var(--textsec); margin-top: 20px; margin-bottom: 0; opacity: 0.75; }
-
-/* ── Pitch kártyák ── */
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 30px; text-decoration: none; transition: transform 0.2s, border-color 0.2s; display: block; }
-.card:hover { transform: translateY(-3px); border-color: var(--line-strong); }
-.card-ic { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 12px; border: 1px solid var(--line-strong); color: var(--text); margin-bottom: 20px; }
-.card-ic .ic { width: 24px; height: 24px; }
-.card-title { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 700; color: var(--text); margin-bottom: 10px; line-height: 1.2; }
-.card-desc { font-size: 14.5px; color: var(--textsec); line-height: 1.65; margin-bottom: 18px; }
-.card-link { color: var(--accent-ink); font-size: 14px; font-weight: 600; }
-
-/* ── Download CTA sáv (fotós háttér) ── */
-.download-cta { position: relative; isolation: isolate; overflow: hidden; background: var(--ocean); text-align: center; padding: 132px 24px 100px; }
-.download-cta .sec-media img { object-position: 50% 62%; }
-.download-cta .sec-media::after {
-  background:
-    radial-gradient(ellipse 55% 50% at 50% 50%, rgba(var(--shade),0.42) 0%, rgba(var(--shade),0) 75%),
-    linear-gradient(180deg, var(--ocean) 0, rgba(var(--shade),0.56) 120px, rgba(var(--shade),0.64) calc(100% - 100px), var(--ocean) 100%);
-}
-.download-cta h2 { font-family: 'Fraunces', serif; font-size: clamp(30px, 6vw, 48px); font-weight: 700; margin-bottom: 28px; color: #fff; text-shadow: 0 2px 24px rgba(0,0,0,0.45); }
-
-/* ── Footer ── */
-footer { text-align: center; padding: 48px 24px; border-top: 1px solid var(--line); }
-.footer-logo { font-family: 'Fraunces', serif; font-size: 24px; font-weight: 900; color: var(--text); margin-bottom: 6px; }
-.footer-sub { color: var(--textsec); font-size: 13px; margin-bottom: 24px; }
-.footer-social { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-bottom: 20px; }
-.footer-social a { color: var(--textsec); text-decoration: none; font-size: 13px; transition: color 0.2s; }
-.footer-social a:hover { color: var(--text); }
-.footer-links { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 18px; color: var(--textsec); }
-.footer-links a { color: var(--textsec); text-decoration: none; font-size: 13px; }
-.footer-links a:hover { color: var(--text); }
-.footer-mail { color: var(--accent-ink); text-decoration: none; font-size: 14px; }
-.footer-sister { margin-bottom: 18px; }
-.footer-sister a { display: inline-flex; align-items: center; gap: 10px; padding: 7px 14px 7px 7px; border: 1px solid var(--line); border-radius: 100px; color: var(--textsec); text-decoration: none; font-size: 13px; transition: color 0.2s, border-color 0.2s; }
-.footer-sister a:hover { color: var(--text); border-color: var(--accent-ink); }
-.footer-sister img { width: 24px; height: 24px; border-radius: 6px; }
-.footer-sister b { color: var(--text); font-weight: 600; }
-
-/* ── iOS várólista ── */
-.ios-box {
-  max-width: 440px; margin: 28px auto 0; padding: 20px 22px;
-  background: rgba(10,22,40,0.62); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-  border: 1px solid var(--line-strong); border-radius: 16px; text-align: center;
-  animation: fadeUp 0.8s 0.45s ease both;
-}
-.ios-box.is-ios { border-color: rgba(59,174,159,0.6); }
-.ios-box p { font-size: 14px; color: rgba(234,241,245,0.8); line-height: 1.6; margin-bottom: 14px; }
-.ios-box p strong { color: #fff; }
-.ios-box .ios-row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
-.ios-box input {
-  flex: 1 1 200px; min-width: 0; padding: 12px 16px; border-radius: 100px;
-  border: 1px solid var(--line-strong); background: rgba(var(--shade),0.55);
-  color: var(--text); font-family: inherit; font-size: 14px;
-}
-.ios-box input::placeholder { color: rgba(155,175,192,0.7); }
-.ios-box input:focus { outline: none; border-color: var(--accent-ink); }
-.ios-box button {
-  padding: 12px 22px; border-radius: 100px; cursor: pointer;
-  background: transparent; color: var(--text); border: 1px solid rgba(234,241,245,0.4);
-  font-family: inherit; font-size: 14px; font-weight: 600;
-  transition: background 0.2s, border-color 0.2s;
-}
-.ios-box button:hover { background: rgba(234,241,245,0.1); border-color: rgba(234,241,245,0.7); }
-.ios-box button:disabled { opacity: 0.5; cursor: default; }
-.ios-box .ios-msg { display: block; font-size: 13px; margin-top: 12px; min-height: 18px; color: var(--accent-ink); }
-.ios-box .ios-msg.err { color: var(--gold); }
-
-/* ── Képernyőkép-galéria ── */
-.shots { background: var(--ocean2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 64px 0 68px; }
-.shots h2 { font-family: 'Fraunces', serif; font-size: clamp(22px, 4vw, 32px); font-weight: 700; text-align: center; margin-bottom: 36px; padding: 0 24px; }
-.shots-row { display: flex; gap: 22px; justify-content: center; align-items: flex-start; flex-wrap: wrap; padding: 0 24px; max-width: 900px; margin: 0 auto; }
-.shot { width: 190px; text-align: center; }
-.shot img {
-  display: block; width: 190px; height: auto;
-  border-radius: 18px; border: 1px solid var(--line-strong);
-  box-shadow: 0 14px 40px rgba(0,0,0,0.5); background: var(--ocean);
-}
-.shot figcaption { font-size: 12.5px; color: var(--textsec); line-height: 1.5; margin-top: 12px; }
-
-/* ── TerrAihoy! — szárazföldi mód (2026-11-16). Az app Terra-éjszaka színei. ── */
-.terra {
-  --t-bg: #14160E; --t-surface: #1F2316; --t-accent: #A9C25D; --t-text: #F0EEE3; --t-sec: #B3AE98;
-  --t-line: rgba(240,238,227,0.10); --t-line-strong: rgba(169,194,93,0.36);
-  padding: 92px 24px; color: var(--t-text); overflow: hidden;
-  background: radial-gradient(900px 480px at 12% 0%, rgba(169,194,93,0.11), transparent 64%), var(--t-bg);
-  border-top: 1px solid var(--t-line-strong); border-bottom: 1px solid var(--t-line-strong);
-}
-.terra-inner { max-width: 1000px; margin: 0 auto; }
-.terra-top { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: center; }
-.terra-media { display: flex; justify-content: center; }
-.terra-media img { display: block; width: 100%; max-width: 360px; height: auto; border-radius: 28px; box-shadow: 0 0 0 1px var(--t-line-strong), 0 24px 70px rgba(0,0,0,0.55), 0 0 90px rgba(169,194,93,0.12); }
-.terra .section-tag { color: var(--t-accent); text-align: left; }
-.terra .section-title { text-align: left; color: var(--t-text); }
-.terra-sub { display: block; font-size: clamp(17px, 0.5em, 24px); line-height: 1.25; letter-spacing: 0; color: var(--t-accent); margin-top: 10px; }
-.terra .section-lead { text-align: left; margin: 0 0 26px; max-width: none; color: var(--t-sec); }
-.terra-types { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.terra-types li { display: flex; gap: 12px; align-items: center; min-width: 0; background: var(--t-surface); border: 1px solid var(--t-line); border-radius: 14px; padding: 12px 14px; }
-.terra-types .ic { width: 22px; height: 22px; color: var(--t-accent); }
-.terra-types li.wide { grid-column: 1 / -1; }
-.terra-snow { display: flex; gap: 16px; align-items: flex-start; margin-top: 28px; background: var(--t-surface); border: 1px solid var(--t-line); border-radius: 18px; padding: 20px 22px; }
-.terra-snow > .ic { width: 30px; height: 30px; color: var(--t-accent); flex: 0 0 auto; margin-top: 2px; }
-.terra-snow h3 { font-size: 18px; font-weight: 700; margin: 0 0 6px; }
-.terra-snow p { margin: 0; color: var(--t-sec); font-size: 15px; line-height: 1.55; }
-.terra-types div { min-width: 0; }
-.terra-types b { display: block; font-size: 15px; font-weight: 600; line-height: 1.3; }
-.terra-types span { display: block; font-size: 12.5px; color: var(--t-sec); line-height: 1.4; }
-.terra-points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 56px; }
-.terra-point { background: var(--t-surface); border: 1px solid var(--t-line); border-radius: 16px; padding: 24px 24px 26px; }
-.terra-point .f-ic { border-color: var(--t-line-strong); color: var(--t-accent); }
-.terra-point h3 { font-size: 16.5px; font-weight: 600; margin-bottom: 8px; color: var(--t-text); }
-.terra-point p { font-size: 14.5px; color: var(--t-sec); line-height: 1.65; }
-.terra-shots { display: flex; gap: 22px; justify-content: center; align-items: flex-start; flex-wrap: wrap; margin-top: 56px; }
-.terra-shots .shot img { background: var(--t-bg); border-color: var(--t-line-strong); }
-.terra-shots .shot figcaption { color: var(--t-sec); }
-.terra-foot { text-align: center; font-size: 14.5px; color: var(--t-sec); line-height: 1.65; max-width: 620px; margin: 40px auto 0; }
-.terra-foot strong { color: var(--t-text); font-weight: 600; }
-.can-terra { border-color: rgba(169,194,93,0.34); background: linear-gradient(160deg, #1F2316, #171A10); }
-.can-terra:hover { border-color: rgba(169,194,93,0.6); }
-.can-terra .f-ic { border-color: rgba(169,194,93,0.4); color: #A9C25D; }
-.can-terra p a { color: #A9C25D; }
-
-/* ── Eszköz szerinti hero-gomb (a <html> osztályát egy korai script állítja) ── */
-.is-android .hero .ios-box { display: none; }
-.is-ios #btn-download, .is-ios #btn-download2 { display: none; }
-.is-ios .hero-actions .ios-box { order: -1; margin: 0 auto 18px; }
-.is-ios .ios-box button { background: var(--accent); border-color: var(--accent); color: #fff; }
-.is-ios .ios-box button:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
-.is-ios .download-cta .ios-box { margin-top: 0; }
-
-/* ── Mit tud az app ── */
-.cans { padding: 92px 24px; background: var(--ocean2); border-bottom: 1px solid var(--line); }
-.cans-inner { max-width: 1000px; margin: 0 auto; }
-.cans-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 16px; }
-.can { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 26px 24px 28px; transition: transform 0.2s, border-color 0.2s; }
-.can:hover { transform: translateY(-2px); border-color: var(--line-strong); }
-.can h3 { font-size: 17px; font-weight: 600; margin-bottom: 8px; color: var(--text); }
-.can p { font-size: 14.5px; color: var(--textsec); line-height: 1.65; }
-
-/* ── Hogyan működik ── */
-.how { padding: 92px 24px; background: var(--ocean2); border-top: 1px solid var(--line); }
-.how-inner { max-width: 1000px; margin: 0 auto; }
-.how-steps { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 16px; counter-reset: how; }
-.how-step { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 26px 24px 28px; }
-.how-num { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line-strong); font-family: 'Fraunces', serif; font-weight: 700; font-size: 18px; color: var(--text); margin-bottom: 18px; }
-.how-step h3 { font-size: 17px; font-weight: 600; margin-bottom: 8px; color: var(--text); }
-.how-step p { font-size: 14.5px; color: var(--textsec); line-height: 1.65; }
-.how-step:last-child { border-color: rgba(59,174,159,0.55); }
-.how-step:last-child .how-num { border-color: var(--accent-ink); color: var(--accent-ink); }
-
-/* ── Az árszámtan ── */
-.math { padding: 80px 24px 84px; background: var(--ocean); }
-.math h2 { font-family: 'Fraunces', serif; font-size: clamp(24px, 5vw, 38px); font-weight: 700; text-align: center; margin-bottom: 12px; line-height: 1.15; }
-.math .math-lead { text-align: center; color: var(--textsec); font-size: 16px; line-height: 1.7; max-width: 560px; margin: 0 auto 44px; }
-.math-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; max-width: 900px; margin: 0 auto; }
-.math-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 26px 22px; text-align: center; }
-.math-card.win { border-color: rgba(59,174,159,0.55); }
-.math-card .mc-label { font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--textsec); font-weight: 600; margin-bottom: 14px; }
-.math-card.win .mc-label { color: var(--accent-ink); }
-.math-card .mc-num { font-family: 'Fraunces', serif; font-size: clamp(28px, 6vw, 40px); font-weight: 700; line-height: 1; margin-bottom: 4px; color: var(--text); }
-.math-card.win .mc-num { color: var(--accent-ink); }
-.math-card .mc-unit { font-size: 13px; color: var(--textsec); margin-bottom: 16px; }
-.math-card .mc-note { font-size: 13.5px; color: var(--textsec); line-height: 1.6; }
-.math-foot { text-align: center; max-width: 620px; margin: 40px auto 0; font-size: 15px; color: var(--textsec); line-height: 1.75; }
-.math-foot strong { color: var(--text); }
-.math-src { display: block; margin-top: 14px; font-size: 12.5px; opacity: 0.7; }
-
-/* ── Aihoy! — a találkozás (új funkció, 2026-09-24) ── */
-.meet { padding: 92px 24px; background: var(--ocean); border-bottom: 1px solid var(--line); }
-.meet-inner { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: center; }
-.meet-media { display: flex; justify-content: center; }
-.meet-media img { display: block; width: 100%; max-width: 380px; height: auto; border-radius: 50%; box-shadow: 0 0 0 1px var(--line-strong), 0 24px 70px rgba(0,0,0,0.55), 0 0 90px rgba(59,174,159,0.16); }
-.meet .section-tag, .meet .section-title { text-align: left; }
-.meet .section-lead { text-align: left; margin: 0 0 30px; max-width: none; }
-.meet-sub { display: block; font-size: clamp(17px, 0.5em, 24px); line-height: 1.25; letter-spacing: 0; color: var(--accent-ink); margin-top: 10px; }
-.meet-points { list-style: none; display: grid; gap: 18px; }
-.meet-points li { display: flex; gap: 16px; align-items: flex-start; }
-.meet-points .f-ic { flex: 0 0 auto; margin-bottom: 0; }
-.meet-points h3 { font-size: 16.5px; font-weight: 600; margin-bottom: 4px; color: var(--text); }
-.meet-points p { font-size: 14.5px; color: var(--textsec); line-height: 1.65; }
-.can p a { color: var(--accent-ink); font-weight: 600; text-decoration: none; }
-.can p a:hover { text-decoration: underline; }
-
-/* ── Nem azért készült, hogy pörgesd (2026-09-24 — Arany: „ez a legfontosabb üzenet") ── */
-.putdown { padding: 96px 24px; background: var(--ocean); border-bottom: 1px solid var(--line); text-align: center; }
-.putdown-inner { max-width: 700px; margin: 0 auto; }
-.putdown .section-title { margin-bottom: 26px; }
-.putdown .pd-p { font-size: 17px; line-height: 1.8; color: var(--textsec); margin-bottom: 16px; text-wrap: pretty; }
-.putdown .pd-p strong { color: var(--text); font-weight: 600; }
-.putdown .kicker { margin-top: 30px; font-family: 'Fraunces', serif; font-weight: 700; font-size: clamp(21px, 2.8vw, 27px); line-height: 1.35; color: var(--text); text-wrap: balance; }
-.putdown .kicker span { color: var(--accent-ink); }
-
-/* ── Idézet: egyedül a nyaraláson (2026-09-24) ── */
-.quote-band { position: relative; isolation: isolate; overflow: hidden; background: var(--ocean); padding: 132px 24px; text-align: center; }
-.quote-band .sec-media img { object-position: 50% 58%; }
-.quote-band .sec-media::after {
-  background:
-    radial-gradient(ellipse 60% 64% at 50% 50%, rgba(var(--shade),0.5) 0%, rgba(var(--shade),0) 78%),
-    linear-gradient(180deg, var(--ocean2) 0, rgba(var(--shade),0.6) 120px, rgba(var(--shade),0.6) calc(100% - 120px), var(--ocean) 100%);
-}
-.quote { max-width: 780px; margin: 0 auto; }
-.quote blockquote p { font-family: 'Fraunces', serif; font-style: italic; font-weight: 300; font-size: clamp(25px, 3.6vw, 38px); line-height: 1.32; color: #fff; text-shadow: 0 2px 26px rgba(0,0,0,0.5); text-wrap: balance; }
-.quote-cite { margin-top: 20px; font-size: 12.5px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600; color: rgba(234,241,245,0.8); text-shadow: 0 1px 12px rgba(0,0,0,0.5); }
-.quote-more { max-width: 600px; margin: 26px auto 0; font-size: 16.5px; line-height: 1.75; color: rgba(234,241,245,0.92); text-shadow: 0 1px 14px rgba(0,0,0,0.55); text-wrap: pretty; }
-@media (max-width: 820px) {
-  .meet-inner { grid-template-columns: 1fr; gap: 36px; }
-  .meet .section-tag, .meet .section-title, .meet .section-lead { text-align: center; }
-  .meet .section-lead { margin: 0 auto 28px; max-width: 560px; }
-  .meet-media img { max-width: 280px; }
-  .terra-top { grid-template-columns: 1fr; gap: 36px; }
-  .terra .section-tag, .terra .section-title, .terra .section-lead { text-align: center; }
-  .terra-media img { max-width: 260px; }
-}
-
-/* Alacsony asztali ablak (pl. 1366×768-as vagy 125%-os nagyítású laptop: a böngészőben
-   ~650–730 px magas): a háromsoros főcím mellett is látsszon a letöltés gomb. */
-@media (min-width: 701px) and (max-height: 760px) {
-  .hero { padding-top: 40px; padding-bottom: 40px; }
-  .hero-brand { margin-bottom: 12px; }
-  .hero-modes { margin-bottom: 12px; }
-  .hero-mode { padding: 6px 12px; }
-  .hero-where { margin-bottom: 10px; }
-  h1 { font-size: clamp(38px, 5.9vw, 58px); margin-bottom: 12px; }
-  .hero-desc { margin-bottom: 14px; }
-  .hero-points { margin-bottom: 18px; }
-}
-
-@keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-
-/* ── Mobil ── */
-@media (max-width: 700px) {
-  .hero { padding: 76px 20px 56px; }
-  .hero-media img { object-position: 50% 30%; }
-  h1 { font-size: clamp(30px, 8.1vw, 38px); margin-bottom: 18px; }
-  .hero-desc { font-size: 15.5px; line-height: 1.6; margin-bottom: 18px; }
-  .hero-brand { margin-bottom: 14px; }
-  .hero-modes { margin-bottom: 16px; }
-  .hero-mode { padding: 7px 11px; gap: 7px; }
-  .hero-mode b { font-size: 13.5px; }
-  .hero-mode i { font-size: 11px; }
-  .hero-mode .ic { width: 18px; height: 18px; }
-  .hero-tagline { display: none; }
-  .hero-where { font-size: 11px; margin-bottom: 14px; }
-  .hero-points { flex-direction: column; align-items: stretch; gap: 6px; margin-bottom: 24px; width: 100%; }
-  .hero-points li { border-radius: 12px; font-size: 13.5px; padding: 7px 12px; }
-  .how, .cans, .meet, .putdown { padding: 72px 20px; }
-  .terra { padding: 72px 20px; }
-  .terra-points { grid-template-columns: 1fr; margin-top: 40px; }
-  .terra-shots { margin-top: 40px; }
-  .putdown .pd-p { font-size: 16px; }
-  .quote-band { padding: 96px 20px; }
-  .section { padding: 72px 20px; }
-  .patience { padding-top: 104px; padding-bottom: 104px; }
-  .patience .box { padding: 32px 22px; }
-  .download-cta { padding: 104px 20px 80px; }
-}
-@media (max-width: 640px) {
-  .stats-inner { grid-template-columns: repeat(2,1fr); gap: 32px 16px; }
-  .shot { width: 150px; }
-  .shot img { width: 150px; height: auto; }
-  .shots-row { gap: 14px; }
-  .terra-shots { gap: 14px; }
-  .terra-types { grid-template-columns: 1fr; }
-}
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-}
-
-[data-i18n-lang].hidden { display: none; }
-</style>
-
-</head>
-<body>
-
-<!-- Vonalas ikonok — Lucide (ISC licenc), https://lucide.dev -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
-  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></symbol>
-  <symbol id="i-radar" viewBox="0 0 24 24"><path d="M19.07 4.93A10 10 0 0 0 6.99 3.34"/><path d="M4 6h.01"/><path d="M2.29 9.62A10 10 0 1 0 21.31 8.35"/><path d="M16.24 7.76A6 6 0 1 0 8.23 16.67"/><path d="M12 18h.01"/><path d="M17.99 11.66A6 6 0 0 1 15.77 16.67"/><circle cx="12" cy="12" r="2"/><path d="m13.41 10.59 5.66-5.66"/></symbol>
-  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
-  <symbol id="i-languages" viewBox="0 0 24 24"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></symbol>
-  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
-  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
-  <symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></symbol>
-  <symbol id="i-clipboard" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></symbol>
-  <symbol id="i-images" viewBox="0 0 24 24"><path d="M18 22H4a2 2 0 0 1-2-2V6"/><path d="m22 13-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18"/><circle cx="12" cy="8" r="2"/><rect width="16" height="16" x="6" y="2" rx="2"/></symbol>
-  <symbol id="i-wheel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 2v7.5"/><path d="m19 5-5.23 5.23"/><path d="M22 12h-7.5"/><path d="m19 19-5.23-5.23"/><path d="M12 14.5V22"/><path d="M10.23 13.77 5 19"/><path d="M9.5 12H2"/><path d="M10.23 10.23 5 5"/><circle cx="12" cy="12" r="2.5"/></symbol>
-  <symbol id="i-percent" viewBox="0 0 24 24"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m15 9-6 6"/><path d="M9 9h.01"/><path d="M15 15h.01"/></symbol>
-  <symbol id="i-anchor" viewBox="0 0 24 24"><path d="M12 22V8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/><circle cx="12" cy="5" r="3"/></symbol>
-  <symbol id="i-luggage" viewBox="0 0 24 24"><path d="M6 20a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2"/><path d="M8 18V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v14"/><path d="M10 20h4"/><circle cx="16" cy="20" r="2"/><circle cx="8" cy="20" r="2"/></symbol>
-  <symbol id="i-sailboat" viewBox="0 0 24 24"><path d="M22 18H2a4 4 0 0 0 4 4h12a4 4 0 0 0 4-4Z"/><path d="M21 14 10 2 3 14h18Z"/><path d="M10 2v16"/></symbol>
-  <symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></symbol>
-  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/></symbol>
-  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
-  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
-  <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol>
-  <symbol id="i-coffee" viewBox="0 0 24 24"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></symbol>
-  <symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
-  <symbol id="i-compass" viewBox="0 0 24 24"><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/><circle cx="12" cy="12" r="10"/></symbol>
-  <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol>
-  <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></symbol>
-  <symbol id="i-calendar-range" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M7 14h4"/><path d="M13 18h4"/></symbol>
-  <symbol id="i-car" viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></symbol>
-  <symbol id="i-bike" viewBox="0 0 24 24"><circle cx="18.5" cy="17.5" r="3.5"/><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="15" cy="5" r="1"/><path d="M12 17.5V14l-3-3 4-3 2 3h2"/></symbol>
-  <symbol id="i-motorbike" viewBox="0 0 24 24"><circle cx="5.5" cy="16.5" r="3.5"/><circle cx="18.5" cy="16.5" r="3.5"/><path d="M5.5 16.5 9 11h6l-2.5 5.5H9"/><path d="M18.5 16.5 15 7h-2.5"/><path d="M7 9h4l1 2"/></symbol>
-  <symbol id="i-snowflake" viewBox="0 0 24 24"><path d="m10 20-1.25-2.5L6 18"/><path d="M10 4 8.75 6.5 6 6"/><path d="m14 20 1.25-2.5L18 18"/><path d="m14 4 1.25 2.5L18 6"/><path d="m17 21-3-6h-4"/><path d="m17 3-3 6 1.5 3"/><path d="M2 12h6.5L10 9"/><path d="m20 10-1.5 2 1.5 2"/><path d="M22 12h-6.5L14 15"/><path d="m4 10 1.5 2L4 14"/><path d="m7 21 3-6-1.5-3"/><path d="m7 3 3 6h4"/></symbol>
-  <symbol id="i-mountain" viewBox="0 0 24 24"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></symbol>
-  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></symbol>
-  <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></symbol>
-</svg>
-
-<script>
-/* Magyar böngésző a gyökéren -> /hu/. Egyszer fut, a ?lang=en felülírja.
-   Ha nem kell, ez a teljes script-blokk törölhető. */
+/* Magyar böngésző a gyökéren -> /hu/. A ?lang=en felülírja (és megjegyzi). */
 (function () {
   try {
     if (location.pathname !== '/' && location.pathname !== '/index.html') return;
     var p = new URLSearchParams(location.search);
     if (p.get('lang') === 'en') { localStorage.setItem('aihoy_lang', 'en'); return; }
     if (localStorage.getItem('aihoy_lang') === 'en') return;
-    if ((navigator.language || '').slice(0, 2).toLowerCase() === 'hu') {
-      location.replace('/hu/' + location.hash);
-    }
+    if ((navigator.language || '').slice(0, 2).toLowerCase() === 'hu') location.replace('/hu/' + location.search + location.hash);
   } catch (e) {}
 })();
 </script>
-
+<script>
+/* A mód (víz / szárazföld) a kirajzolás ELŐTT — hogy ne villanjon. ?mod=terra / #terra / mentett választás. */
+(function(){try{var q=location.search+location.hash,m=/(mod=(terra|fold|land)|#terra)/.test(q)?'fold':(localStorage.getItem('aihoy_mod')||'viz');
+document.documentElement.setAttribute('data-mod',m==='fold'?'fold':'viz');
+var u=navigator.userAgent||'',d=document.documentElement;
+if(/iPad|iPhone|iPod/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))d.classList.add('is-ios');
+else if(/Android/i.test(u))d.classList.add('is-android');}catch(e){}})();
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7NXGL1PPX6"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-7NXGL1PPX6');</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+html{--bg:#0A1628;--kartya:#13233A;--kartya2:#0F1E33;--acc:#3BAE9F;--acc-eros:#147A71;--acc-hover:#106B63;--acc-halvany:rgba(59,174,159,.12);--acc-keret:rgba(59,174,159,.38);--szoveg:#EAF1F5;--halk:#C9D5DE;--halkabb:#93A7B8}
+html[data-mod="fold"]{--bg:#12160D;--kartya:#1E2416;--kartya2:#181D11;--acc:#B0C96C;--acc-eros:#5E7A2E;--acc-hover:#4F6826;--acc-halvany:rgba(176,201,108,.12);--acc-keret:rgba(176,201,108,.4);--szoveg:#F0F2E8;--halk:#D2D8C4;--halkabb:#A3AC93}
+html[data-mod="viz"] .f,html[data-mod="fold"] .v{display:none}
+body{background:var(--bg);color:var(--szoveg);font-family:'Outfit',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.6;transition:background-color .35s}
+a{color:inherit}
+.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ic-s{width:15px;height:15px}
+.i-play,.i-pause{fill:currentColor;stroke:none}
+/* fejléc */
+.fejlec{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:18px;padding:10px 22px;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.07)}
+.brand{display:flex;align-items:center;gap:9px;font-family:'Fraunces',Georgia,serif;font-weight:900;font-size:21px;text-decoration:none;color:#fff}
+.brand img{border-radius:9px;border:1px solid rgba(255,255,255,.18)}
+.fomenu{display:flex;gap:18px;margin-left:8px;font-size:15px}
+.fomenu a{text-decoration:none;color:var(--halk)}
+.fomenu a:hover{color:#fff}
+.fej-jobb{margin-left:auto;display:flex;align-items:center;gap:10px}
+.modkapcs{display:flex;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:3px}
+.modkapcs button{display:flex;align-items:center;gap:6px;border:0;background:transparent;color:var(--halk);font:inherit;font-size:14px;font-weight:600;padding:7px 13px;border-radius:999px;cursor:pointer}
+.modkapcs button[aria-pressed="true"]{background:var(--acc-eros);color:#fff}
+.nyelv{font-size:13.5px;font-weight:700;text-decoration:none;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 11px;color:var(--halk)}
+.nyelv:hover{color:#fff}
+/* hős */
+.hos{position:relative;isolation:isolate;min-height:min(86vh,760px);display:flex;align-items:center;padding:60px 22px 50px;overflow:hidden}
+.hos-kep{position:absolute;inset:0;z-index:-1}
+.hos-kep img{width:100%;height:100%;object-fit:cover;display:block}
+.hk-viz::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,14,26,.88) 0%,rgba(6,14,26,.6) 55%,rgba(6,14,26,.25) 100%),linear-gradient(180deg,transparent 60%,var(--bg) 100%)}
+.hk-fold{display:none;background:radial-gradient(circle at 75% 45%,#3a4a24 0%,#1c2412 45%,#12160D 75%)}
+.hk-fold picture{position:absolute;right:6%;top:50%;transform:translateY(-50%);width:min(40vw,460px);aspect-ratio:1}
+.hk-fold img{border-radius:50%;box-shadow:0 30px 80px rgba(0,0,0,.5);opacity:.95}
+html[data-mod="fold"] .hk-viz{display:none}
+html[data-mod="fold"] .hk-fold{display:block}
+.hos-belso{max-width:1180px;width:100%;margin:0 auto}
+.eyebrow{color:var(--acc);font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:14px;margin-bottom:14px}
+h1{font-family:'Fraunces',Georgia,serif;font-weight:900;font-size:clamp(40px,7vw,78px);line-height:1.02;letter-spacing:-.02em;color:#fff;max-width:760px}
+h1 em{font-style:normal;color:var(--acc)}
+.hos-sub{font-size:clamp(19px,2.4vw,24px);font-weight:600;color:#fff;margin:18px 0 10px}
+.hos-p{max-width:600px;color:var(--halk);font-size:17px}
+.hos-gombok{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.gomb{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:999px;background:var(--acc-eros);color:#fff;border:0;font:inherit;font-weight:600;font-size:15.5px;text-decoration:none;cursor:pointer;white-space:nowrap}
+.gomb:hover{background:var(--acc-hover)}
+.gomb.masod{background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.3);color:#fff}
+.gomb.masod:hover{background:rgba(255,255,255,.1)}
+html.is-ios .hos .g-play{order:2;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.3)}
+html.is-ios .hos .g-ios{order:1;background:var(--acc-eros);border-color:var(--acc-eros)}
+html.is-android .hos .g-ios{display:none}
+.hos-tenyek{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;color:var(--halk);font-size:14px}
+.hos-tenyek span::before{content:'✓ ';color:var(--acc);font-weight:700}
+/* blokkok */
+main{max-width:1180px;margin:0 auto;padding:0 22px}
+.blokk{padding:54px 0 8px}
+.blokk-fej{max-width:720px;margin-bottom:24px}
+h2{font-family:'Fraunces',Georgia,serif;font-size:clamp(27px,3.6vw,38px);line-height:1.12;color:#fff;letter-spacing:-.01em}
+.blokk-fej p{color:var(--halk);font-size:16.5px;margin-top:8px}
+.kozep{text-align:center;margin-top:20px}
+.szoveg-link{display:inline-flex;align-items:center;gap:6px;color:var(--acc);font-weight:600;text-decoration:none}
+.szoveg-link:hover{text-decoration:underline}
+/* bizalom */
+.bizalom-blokk{padding-top:40px}
+.bizalom-racs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.bizalom{display:flex;flex-direction:column;gap:8px;background:var(--kartya);border:1px solid var(--acc-keret);border-radius:18px;padding:20px 18px;text-decoration:none;transition:transform .15s,background .15s}
+.bizalom:hover{transform:translateY(-2px);background:var(--kartya2)}
+.b-ic,.c-ic,.kc-ic,.mk-ic{display:flex;align-items:center;justify-content:center;border-radius:12px;background:var(--acc-halvany);color:var(--acc);border:1px solid var(--acc-keret)}
+.b-ic{width:42px;height:42px}
+.b-ic .ic{width:21px;height:21px}
+.bizalom strong{font-size:17.5px;color:#fff}
+.b-p{color:var(--halk);font-size:14.5px;flex:1}
+.b-link{display:inline-flex;align-items:center;gap:5px;color:var(--acc);font-weight:600;font-size:14px}
+/* funkció-csempék */
+.csempe-racs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.csempe{background:var(--kartya);border:1px solid rgba(255,255,255,.07);border-radius:18px;padding:20px 18px;display:flex;flex-direction:column;gap:8px}
+.c-ic{width:40px;height:40px}
+.csempe h3{font-size:17.5px;color:#fff}
+.csempe p{color:var(--halk);font-size:14.5px;flex:1}
+.c-link{display:inline-flex;align-items:center;gap:5px;color:var(--acc);font-weight:600;font-size:14px;text-decoration:none}
+/* két mód */
+.mod-racs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.mod-kartya{display:grid;grid-template-columns:1fr 150px;gap:14px;align-items:center;border-radius:20px;padding:22px;border:1px solid rgba(255,255,255,.1);transition:opacity .3s,transform .3s}
+.mk-viz{background:linear-gradient(140deg,#14304a,#0F1E33)}
+.mk-fold{background:linear-gradient(140deg,#2f3c1c,#181D11)}
+html[data-mod="viz"] .mk-fold,html[data-mod="fold"] .mk-viz{opacity:.62}
+.mk-fej{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.mk-ic{width:46px;height:46px}
+.mk-viz .mk-ic{color:#3BAE9F;background:rgba(59,174,159,.12);border-color:rgba(59,174,159,.38)}
+.mk-fold .mk-ic{color:#B0C96C;background:rgba(176,201,108,.12);border-color:rgba(176,201,108,.4)}
+.mk-fej h3{font-family:'Fraunces',Georgia,serif;font-size:24px;color:#fff;line-height:1.1}
+.mk-fej span{color:#C9D5DE;font-size:14px}
+.mod-kartya ul{list-style:none;display:flex;flex-direction:column;gap:7px}
+.mod-kartya li{position:relative;padding-left:18px;color:#DDE6EC;font-size:14.5px}
+.mod-kartya li::before{content:'';position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:50%}
+.mk-viz li::before{background:#3BAE9F}
+.mk-fold li::before{background:#B0C96C}
+.mk-kep img{width:100%;height:auto;border-radius:14px;display:block;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+.mod-valt .ic{margin-right:2px}
+.mod-valt span{display:inline-flex;align-items:center;gap:6px}
+html[data-mod="viz"] .mod-valt span.f,html[data-mod="fold"] .mod-valt span.v{display:none}
+/* lépések */
+.lepesek{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.lepesek li{display:flex;gap:14px;background:var(--kartya);border-radius:18px;padding:20px 18px;border:1px solid rgba(255,255,255,.07)}
+.lepes{flex:none;width:36px;height:36px;border-radius:50%;background:var(--acc-eros);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+.lepesek strong{color:#fff;font-size:16.5px}
+.lepesek p{color:var(--halk);font-size:14.5px;margin-top:3px}
+/* szervezők */
+.kis-racs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kis-csempe{display:flex;gap:12px;align-items:flex-start;background:var(--kartya);border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:16px}
+.kc-ic{flex:none;width:36px;height:36px}
+.kis-csempe strong{color:#fff;font-size:15.5px}
+.kis-csempe p{color:var(--halk);font-size:13.8px;margin-top:2px}
+/* őszintén */
+.oszinten .osz-belso{max-width:760px;margin:0 auto;background:var(--kartya);border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:28px 28px 24px}
+.oszinten h2{margin-bottom:10px}
+.oszinten p{color:var(--halk);font-size:16px;margin-bottom:10px}
+.tortenet{margin:6px 0 14px}
+.tortenet summary{cursor:pointer;color:var(--acc);font-weight:600;list-style:none}
+.tortenet summary::-webkit-details-marker{display:none}
+.tortenet summary::before{content:'+ '}
+.tortenet[open] summary::before{content:'– '}
+.tortenet p{margin-top:10px}
+.osz-also{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:6px}
+.kofi{display:flex;gap:8px;align-items:flex-start;color:var(--halkabb);font-size:13.5px;text-decoration:none;max-width:420px}
+.kofi .ic{color:#E7849A;margin-top:2px}
+.kofi:hover span{color:var(--szoveg)}
+/* letöltés */
+.letoltes{text-align:center;padding-bottom:30px}
+.letoltes>p{color:var(--halk);margin:8px 0 20px}
+.dl-gombok{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:20px}
+.ios-box{max-width:520px;margin:0 auto;background:var(--kartya);border:1px solid var(--acc-keret);border-radius:18px;padding:18px;text-align:left}
+.ios-box p{color:var(--halk);font-size:15px;margin-bottom:10px}
+.ios-box strong{color:#fff}
+.ios-row{display:flex;gap:8px}
+.ios-email{flex:1;min-width:0;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:11px 15px;color:var(--szoveg);font:inherit;font-size:15px}
+.ios-email:focus{outline:2px solid var(--acc);outline-offset:1px}
+.ios-submit{border:0;border-radius:999px;background:var(--acc-eros);color:#fff;font:inherit;font-weight:600;padding:11px 18px;cursor:pointer;white-space:nowrap}
+.ios-submit:disabled{opacity:.6}
+.ios-msg{display:block;min-height:1.2em;margin-top:8px;font-size:14px;color:var(--acc)}
+.ios-msg.err{color:#F0A08C}
+html.is-ios .ios-box{box-shadow:0 0 0 2px var(--acc)}
+/* lábléc */
+.lablec{text-align:center;padding:30px 22px 46px;color:var(--halkabb);font-size:14px;border-top:1px solid rgba(255,255,255,.07);margin-top:40px;display:flex;flex-direction:column;gap:8px}
+.lablec a{color:var(--halk);text-decoration:none}
+.lablec a:hover{color:#fff}
+.lab-copy{font-size:12.5px}
+/* lejátszó */
+#sticky-player{position:fixed;left:50%;bottom:16px;transform:translate(-50%,140%);z-index:30;display:flex;align-items:center;gap:12px;background:#0d1a2b;border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:8px 12px;box-shadow:0 12px 40px rgba(0,0,0,.5);transition:transform .3s;width:min(92vw,420px)}
+#sticky-player:not(.visible){visibility:hidden}
+#sticky-player.visible{transform:translate(-50%,0)}
+.p-btn,.p-close{border:0;background:var(--acc-eros);color:#fff;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.p-close{background:transparent;color:#C9D5DE}
+.p-btn .i-play{display:none}
+.p-btn.is-paused .i-play{display:block}
+.p-btn.is-paused .i-pause{display:none}
+.p-label{display:flex;align-items:center;gap:6px;font-size:13.5px;white-space:nowrap;color:#EAF1F5}
+.p-bar{flex:1;height:6px;background:rgba(255,255,255,.15);border-radius:3px;cursor:pointer}
+.p-fill{height:100%;width:0;background:var(--acc);border-radius:3px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.lapoz-jel{display:none;color:var(--halkabb);font-size:13px;margin:-14px 0 10px}
+@media (max-width:1020px){
+  .fomenu{display:none}
+  .bizalom-racs,.csempe-racs,.kis-racs{grid-template-columns:1fr 1fr}
+  .mod-racs{grid-template-columns:1fr}
+}
+@media (max-width:700px){
+  .fejlec{padding:9px 14px;gap:10px}
+  .modkapcs button span{display:none}
+  .modkapcs button{padding:8px 11px}
+  .hos{min-height:auto;padding:48px 18px 34px}
+  .hk-fold picture{right:-60px;top:auto;bottom:-40px;transform:none;width:240px;opacity:.35}
+  .hos-gombok .gomb{flex:1 1 100%}
+  main{padding:0 16px}
+  .blokk{padding-top:42px}
+  .lepesek{grid-template-columns:1fr}
+  .mod-kartya{grid-template-columns:1fr 110px;padding:18px}
+}
+@media (max-width:700px){
+  /* mobilon a csempék vízszintesen lapozhatók — kevesebb görgetés lefelé */
+  .csempe-racs,.kis-racs{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;
+    scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px 10px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+  .csempe,.kis-csempe{scroll-snap-align:start}
+  .kis-racs{grid-template-rows:repeat(2,auto)}
+  .bizalom-racs{grid-template-columns:1fr;gap:10px}
+  .bizalom{display:grid;grid-template-columns:40px 1fr;column-gap:12px;row-gap:4px;padding:14px}
+  .bizalom .b-ic{grid-row:span 3;width:40px;height:40px}
+  .bizalom strong{font-size:16.5px}
+  .lapoz-jel{display:block}
+}
+@media (max-width:480px){
+  .ios-row{flex-direction:column}
+}
+</style>
+</head>
+<body>
 <audio id="aihoy-audio" src="/Aihoy!%20(Remastered).mp3" preload="none" loop></audio>
-
-<!-- Anthem sticky sáv (csak lejátszáskor jelenik meg) -->
 <div id="sticky-player">
-  <button class="p-btn" id="sp-btn" onclick="togglePlay()" title="Play / pause" aria-label="Play / pause"><svg class="ic ic-solid i-pause" aria-hidden="true"><use href="#i-pause"/></svg><svg class="ic ic-solid i-play" aria-hidden="true"><use href="#i-play"/></svg></button>
-  <span class="p-label"><svg class="ic" aria-hidden="true"><use href="#i-music"/></svg>Aihoy! Anthem</span>
+  <button class="p-btn is-paused" id="sp-btn" onclick="togglePlay()" title="Play / pause" aria-label="Play / pause"><svg class="ic i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg><svg class="ic i-play" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg></button>
+  <span class="p-label"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>Aihoy! Anthem</span>
   <div class="p-bar" id="sp-bar" onclick="seek(event)"><div class="p-fill" id="sp-fill"></div></div>
-  <button class="p-close" onclick="stopAnthem()" title="Close" aria-label="Close"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+  <button class="p-close" onclick="stopAnthem()" title="Close" aria-label="Close"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
 </div>
 
-<!-- Nyelvváltó -->
-<div class="lang-bar">
-  <a class="lang-btn" href="/trips">Trips</a>
-  <a class="lang-btn" href="/hu/" hreflang="hu" lang="hu">HU</a>
-  <span class="lang-btn active" aria-current="page">EN</span>
-</div>
+<header class="fejlec">
+  <a class="brand" href="/"><img src="/favicon-192.png" alt="" width="34" height="34"><span>Aihoy!</span></a>
+  <nav class="fomenu"><a href="/trips">Trips</a><a href="/safety">Safety</a><a href="#szervezoknek">For organisers</a><a href="#letoltes">Download</a></nav>
+  <div class="fej-jobb">
+    <div class="modkapcs" role="group" aria-label="Mode">
+      <button type="button" data-set="viz" aria-label="On the water"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22V8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/><circle cx="12" cy="5" r="3"/></svg><span>On the water</span></button>
+      <button type="button" data-set="fold" aria-label="On land"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg><span>On land</span></button>
+    </div>
+    <a class="nyelv" href="/hu/" hreflang="hu">HU</a>
+  </div>
+</header>
 
-<!-- ══════════ HERO ══════════ -->
-<section class="hero">
-  <div class="hero-media" aria-hidden="true">
+<section class="hos">
+  <div class="hos-kep hk-viz" aria-hidden="true">
     <picture>
       <source media="(max-width: 700px)" type="image/webp" srcset="/img/hero-m-720.webp 720w, /img/hero-m-1080.webp 1080w" sizes="100vw">
       <source media="(max-width: 700px)" srcset="/img/hero-m-1080.jpg">
@@ -628,450 +274,231 @@ footer { text-align: center; padding: 48px 24px; border-top: 1px solid var(--lin
       <img src="/img/hero-1920.jpg" alt="" width="1920" height="1081" fetchpriority="high">
     </picture>
   </div>
-  <div class="hero-brand"><img class="logo-mark" src="/favicon-192.png" width="44" height="44" alt=""><span class="hero-wordmark">Aihoy!</span><span class="hero-tagline">The Vibematcher</span></div>
-  <div class="hero-modes" role="group" aria-label="Two modes">
-    <a class="hero-mode" href="#what"><svg class="ic" aria-hidden="true"><use href="#i-sailboat"/></svg><span><b>Aihoy!</b><i id="mode-water">On water</i></span></a>
-    <a class="hero-mode hero-mode-terra" href="#terra"><svg class="ic" aria-hidden="true"><use href="#i-mountain"/></svg><span><b>TerrAihoy!</b><i id="mode-land">On land &amp; snow</i></span><em id="mode-new">New</em></a>
+  <div class="hos-kep hk-fold" aria-hidden="true"><picture><source type="image/webp" srcset="/img/terra-emblem-720.webp"><img src="/img/terra-emblem-720.jpg" alt="" width="720" height="720" loading="lazy"></picture></div>
+  <div class="hos-belso">
+    <p class="eyebrow"><span class="v">Aihoy! · on the water</span><span class="f">TerrAihoy! · on land and snow</span></p>
+    <h1>Everything&#x27;s easier<br><em>in good company.</em></h1>
+    <p class="hos-sub">Don&#x27;t scroll all day. A few minutes of Aihoy! is enough.</p>
+    <p class="hos-p"><span class="v">Say when and where you&#x27;ll be and what you&#x27;re up for: a boat trip, sailing, diving or just a free afternoon. The app finds who it works out with. Then off you go.</span><span class="f">Say when and where you&#x27;ll be and what you&#x27;re up for: a 4x4 or motorbike tour, cycling, hiking, a ski week or just a free afternoon. The app finds who it works out with. Then off you go.</span></p>
+    <div class="hos-gombok">
+      <a class="gomb g-play" href="https://play.google.com/store/apps/details?id=com.aihoy.app&amp;utm_source=web&amp;utm_medium=fooldal&amp;utm_campaign=hero" onclick="trackPlay('hero')">Get it on Google Play</a>
+      <a class="gomb masod g-ios" href="#letoltes"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.94c1.5 0 2.75 1.06 4 1.06 3 0 6-8 6-12.22A4.91 4.91 0 0 0 17 5c-2.22 0-4 1.44-5 2-1-.56-2.78-2-5-2a4.9 4.9 0 0 0-5 4.78C2 14 5 22 8 22c1.25 0 2.5-1.06 4-1.06Z"/><path d="M10 2c1 .5 2 2 2 5"/></svg>iPhone? We&#x27;ll let you know</a>
+      <a class="gomb masod" href="/trips"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>Trips on the web</a>
+    </div>
+    <div class="hos-tenyek"><span>Free</span><span>No ads</span><span>7 languages</span><span>Zero commission</span></div>
   </div>
-  <p class="hero-where">Company nearby&nbsp;· anywhere,&nbsp;anytime</p>
-  <h1 id="hero-title">Everything's easier<br>in good&nbsp;company. <span class="hero-sub">Don't scroll all day&nbsp;— a&nbsp;few&nbsp;minutes of Aihoy! is&nbsp;enough.</span></h1>
-  <p class="hero-desc" id="hero-desc">Say when and where you'll be and what you're up for — a boat trip, a hike, a dive or just a free afternoon — and Aihoy! finds <strong>who nearby it works out with</strong>. Then you're on your&nbsp;way.</p>
-  <ul class="hero-points">
-    <li><svg class="ic" aria-hidden="true"><use href="#i-map-pin"/></svg><span>Nearby — and the radar leads the way</span></li>
-    <li><svg class="ic" aria-hidden="true"><use href="#i-languages"/></svg><span>Similar interests, a shared language — the chat translates</span></li>
-    <li><svg class="ic" aria-hidden="true"><use href="#i-compass"/></svg><span>Together, what's too pricey for two adds up</span></li>
-  </ul>
-  <div class="hero-actions">
-  <div class="cta-group">
-    <a href="https://play.google.com/store/apps/details?id=com.aihoy.app" target="_blank" rel="noopener" class="btn btn-primary" id="btn-download" onclick="trackPlay('hero')"><svg class="ic ic-solid" aria-hidden="true"><use href="#i-play"/></svg>Get it on Google Play</a>
-    <a href="#what" class="btn btn-outline" id="btn-learn">What the app does<svg class="ic" aria-hidden="true"><use href="#i-arrow-down"/></svg></a>
+</section>
+
+<main>
+<section class="blokk bizalom-blokk" id="bizalom">
+  <div class="blokk-fej"><h2>What you should know first</h2><p>You&#x27;ll be heading off with strangers, so this comes first. For each point we only describe what we actually enforce.</p></div>
+  <div class="bizalom-racs">
+      <a class="bizalom" href="/safety">
+        <span class="b-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg></span>
+        <strong>Safety on our server</strong>
+        <span class="b-p">The rules aren&#x27;t just in the app, they&#x27;re enforced on our server: women-only trips, blocking, moderation. An old app version can&#x27;t get around them.</span>
+        <span class="b-link">Safety and trust <svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+      </a>
+      <a class="bizalom" href="/privacy">
+        <span class="b-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg></span>
+        <strong>Your data</strong>
+        <span class="b-p">Our database is in the EU. Your email address and phone number are never shown to other users, and we never sell data.</span>
+        <span class="b-link">Privacy Policy <svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+      </a>
+      <a class="bizalom" href="/child-safety">
+        <span class="b-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12h.01"/><path d="M15 12h.01"/><path d="M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5"/><path d="M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1"/></svg></span>
+        <strong>Child safety</strong>
+        <span class="b-p">You can&#x27;t sign up under 18, and our server keeps adults and minors apart. Every child-safety report is decided by a person.</span>
+        <span class="b-link">Child Safety Standards <svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+      </a>
+      <a class="bizalom" href="/terms">
+        <span class="b-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/><path d="M3 3l18 18"/></svg></span>
+        <strong>Less screen time</strong>
+        <span class="b-p">No endless feed and no ads. It&#x27;s built to give the most accurate match with the least use.</span>
+        <span class="b-link">Terms of Use <svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+      </a>
+  </div>
+</section>
+
+<section class="blokk" id="mit-tud">
+  <div class="blokk-fej"><h2>What the app does</h2><p><span class="v">A boat day is one day out of eight. Aihoy! finds you company for the rest too.</span><span class="f">A big tour is a day or two of your holiday. Aihoy! finds you company for the rest too.</span></p></div>
+  <p class="lapoz-jel">Swipe for more →</p>
+  <div class="csempe-racs">
+      <div class="csempe">
+        <span class="c-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg></span>
+        <h3>Trips and plans</h3>
+        <p><span class="v">Boat trips, sailing, diving, islands, by date, price and free seats, as a list and on the map.</span><span class="f">4x4, motorbike, cycling, hiking, skiing, with your own vehicle or in a free seat, with flexible dates too.</span></p>
+        <a class="c-link" href="/trips">Trips on the web <svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      </div>
+      <div class="csempe">
+        <span class="c-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.07 4.93A10 10 0 0 0 6.99 3.34"/><path d="M4 6h.01"/><path d="M2.29 9.62A10 10 0 1 0 21.31 8.35"/><path d="M16.24 7.76A6 6 0 1 0 8.23 16.67"/><path d="M12 18h.01"/><path d="M17.99 11.66A6 6 0 0 1 15.77 16.67"/><circle cx="12" cy="12" r="2"/><path d="m13.41 10.59 5.66-5.66"/></svg></span>
+        <h3>Radar</h3>
+        <p><span class="v">Two free hours? See who&#x27;s nearby and up for the same thing, from 100 metres to 150 km.</span><span class="f">Arrive somewhere and see who fancies a walk, a ride, a bike tour, or just a drink.</span></p>
+        
+      </div>
+      <div class="csempe">
+        <span class="c-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.14-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.14a.5.5 0 0 1 .96 0L14.06 8.5A2 2 0 0 0 15.5 9.94l6.14 1.58a.5.5 0 0 1 0 .96L15.5 14.06a2 2 0 0 0-1.44 1.44l-1.58 6.14a.5.5 0 0 1-.96 0z"/></svg></span>
+        <h3>Match</h3>
+        <p>AI shows you why you fit: shared interests, languages, travel style. Before you even write.</p>
+        
+      </div>
+      <div class="csempe">
+        <span class="c-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></span>
+        <h3>Travel window</h3>
+        <p>Say when and where you&#x27;ll be. Only people whose dates and filters fit yours see it, not the whole internet.</p>
+        
+      </div>
+      <div class="csempe">
+        <span class="c-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></svg></span>
+        <h3>Aihoy! meet-up</h3>
+        <p>A few hundred metres apart? A compass and distance lead you there or, if you choose it, your exact location, only for the meet-up. Only if you both say yes.</p>
+        
+      </div>
+      <div class="csempe">
+        <span class="c-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span>
+        <h3>Chat that translates</h3>
+        <p>Everyone writes in their own language, the other person reads it in theirs. Group chat for every trip.</p>
+        
+      </div>
+      <div class="csempe">
+        <span class="c-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></svg></span>
+        <h3>Can&#x27;t find it? Post it</h3>
+        <p><span class="v">Spotted a six-seat boat on the beach? An idea and a date are enough, and the people who want exactly that will come.</span><span class="f">Organising a convoy, or just looking for company on a mountain trip? An idea and a date are enough.</span></p>
+        
+      </div>
+      <div class="csempe">
+        <span class="c-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></svg></span>
+        <h3>More people, lower price</h3>
+        <p><span class="v">Six on a private boat pay about the same each as on a crowded big one. A real private trip in Zadar: about €170, for up to 7.</span><span class="f">Share the cost of the 4x4, the fuel or the guide: per person, per vehicle or for the whole group.</span></p>
+        
+      </div>
+  </div>
+</section>
+
+<section class="blokk" id="modok">
+  <div class="blokk-fej"><h2>Two modes, one app</h2><p>One tap in the header and the app switches. Your account, chats and settings stay the same, only the view changes.</p></div>
+  <div class="mod-racs">
+      <div class="mod-kartya mk-viz">
+        <div class="mk-szoveg">
+          <div class="mk-fej"><span class="mk-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22V8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/><circle cx="12" cy="5" r="3"/></svg></span><div><h3>Aihoy!</h3><span>On the water</span></div></div>
+          <ul><li>Boat trips, sailing, snorkelling, diving</li><li>Charter with or without a skipper</li><li>Skipper pricing: the crew aren&#x27;t paying seats</li><li>Greek islands, the Adriatic, Lake Balaton</li></ul>
+        </div>
+        <div class="mk-kep"><img src="/screen-radar.jpg" width="620" height="1058" alt="Aihoy! Radar — filters by language, age group, role and group size" loading="lazy"></div>
+      </div>
+      <div class="mod-kartya mk-fold">
+        <div class="mk-szoveg">
+          <div class="mk-fej"><span class="mk-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg></span><div><h3>TerrAihoy!</h3><span>On land and snow</span></div></div>
+          <ul><li>4x4 and motorbike tours, in convoy too</li><li>Cycling, hiking, wild camping</li><li>Ski weeks, ski camps, snowshoe hikes</li><li>Bring your own vehicle or take a free seat</li></ul>
+        </div>
+        <div class="mk-kep"><picture><source type="image/webp" srcset="/screen-terra-radar.webp"><img src="/screen-terra-radar.jpg" width="620" height="1023" alt="TerrAihoy! radar — people and organisers" loading="lazy"></picture></div>
+      </div>
+  </div>
+  <div class="kozep"><button type="button" class="gomb masod mod-valt" data-toggle="1"><span class="v"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>See it as TerrAihoy!</span><span class="f"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22V8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/><circle cx="12" cy="5" r="3"/></svg>See it as Aihoy!</span></button></div>
+</section>
+
+<section class="blokk" id="hogyan">
+  <div class="blokk-fej"><h2>How it works</h2></div>
+  <ol class="lepesek"><li><span class="lepes">1</span><div><strong>Say what you&#x27;d like</strong><p>When and where you&#x27;ll be, and what you&#x27;re into. It takes a few minutes.</p></div></li><li><span class="lepes">2</span><div><strong>The app looks for you</strong><p>Not a hundred offers, just the people you fit with in style, language and interests.</p></div></li><li><span class="lepes">3</span><div><strong>Team up and go</strong><p>Sort it out in the chat, translated if needed, and off you go.</p></div></li></ol>
+  <div class="kozep"><a class="szoveg-link" href="/pitch_user">More for travellers <svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
+</section>
+
+<section class="blokk" id="szervezoknek">
+  <div class="blokk-fej"><h2>For organisers</h2><p>Charter, tour organiser, boat or vehicle rental? Set it up once and let it run.</p></div>
+  <p class="lapoz-jel">Swipe for more →</p>
+  <div class="kis-racs"><div class="kis-csempe"><span class="kc-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></span><div><strong>Recurring trips</strong><p>14 days × 3 slots in one go.</p></div></div><div class="kis-csempe"><span class="kc-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg></span><div><strong>Booking management</strong><p>Requests, approvals, headcount, cancellations with a reason. A deleted trip can be reposted with one tap for 180 days.</p></div></div><div class="kis-csempe"><span class="kc-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></svg></span><div><strong>Company page</strong><p>All your programmes in one place, water and land kept apart.</p></div></div><div class="kis-csempe"><span class="kc-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg></span><div><strong>Galleries with captions</strong><p>Boat, vehicle, equipment, each with a caption.</p></div></div><div class="kis-csempe"><span class="kc-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span><div><strong>Flexible dates</strong><p>Set the window and the trip length, and agree the days with the people who apply.</p></div></div><div class="kis-csempe"><span class="kc-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></svg></span><div><strong>Clear pricing</strong><p>Per person, per vehicle or per group, with a minimum headcount and a vehicle limit.</p></div></div><div class="kis-csempe"><span class="kc-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span><div><strong>Your own link + web search</strong><p>Every trip gets a link and can be found on the web, even without the app.</p></div></div><div class="kis-csempe"><span class="kc-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h12"/><path d="M4 14h9"/><path d="M19 6a7.7 7.7 0 0 0-5.2-2A7.9 7.9 0 0 0 6 12c0 4.4 3.5 8 7.8 8 2 0 3.8-.8 5.2-2"/></svg></span><div><strong>Zero commission</strong><p>We don&#x27;t take anything from bookings.</p></div></div></div>
+  <div class="kozep"><a class="szoveg-link" href="/pitch_business-2">More for organisers <svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
+</section>
+
+<section class="blokk oszinten" id="oszinten">
+  <div class="osz-belso">
+    <h2>Honestly</h2>
+    <p>Aihoy! has just launched. In the first weeks the radar will be quiet: that&#x27;s not a bug, it&#x27;s the beginning. An app like this is like a new bar: it gets good once people start going. If you like it, tell one person you&#x27;d happily go somewhere with.</p><p>I&#x27;m building it on my own, in the evenings, alongside work and family. There&#x27;s no company, investor or marketing budget behind it.</p>
+    <details class="tortenet"><summary>An old idea, a quarter of a century late</summary><p>Twenty-five years ago I built an accommodation booking system. It worked. I just didn&#x27;t see how big the opportunity was: years later I realised I&#x27;d once had my own Booking.com and hadn&#x27;t noticed.</p><p>It doesn&#x27;t weigh on me. I accept that I couldn&#x27;t see it then. But now that there&#x27;s an idea for the second time, I don&#x27;t want to let go until it gets to where it no longer depends only on me. There&#x27;s one thing I want to find out: does it work?</p></details>
+    <div class="osz-also">
+      <button class="gomb masod" onclick="togglePlay()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>Aihoy! Anthem</button>
+      <a class="kofi" href="https://ko-fi.com/aihoy" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg><span>If you&#x27;d like to support it, a coffee helps a lot (Ko-fi). Support is voluntary and gives no in-app advantage.</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="blokk letoltes" id="letoltes">
+  <h2>Ready? Onto the water, or onto the road!</h2>
+  <p>Free, with no ads. Available on Android now, iPhone coming soon.</p>
+  <div class="dl-gombok">
+    <a class="gomb g-play" href="https://play.google.com/store/apps/details?id=com.aihoy.app&amp;utm_source=web&amp;utm_medium=fooldal&amp;utm_campaign=letoltes" onclick="trackPlay('letoltes')">Get it on Google Play</a>
+    <a class="gomb masod" href="/trips"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>Trips on the web</a>
   </div>
   <div class="ios-box" id="ios-box-1">
-    <p id="ios-text"><strong>On iPhone?</strong> The iOS version is still in the works. Leave your email and I'll let you know when it's ready.</p>
-    <div class="ios-row">
-      <input type="email" class="ios-email" placeholder="email@example.com" autocomplete="email">
-      <button class="ios-submit" onclick="iosSignup(this)" id="ios-btn">Notify me</button>
-    </div>
-    <span class="ios-msg"></span>
-  </div>
-  <button class="btn btn-play-anthem" onclick="togglePlay()" id="btn-anthem"><svg class="ic" aria-hidden="true"><use href="#i-music"/></svg>Aihoy! Anthem</button>
-  </div>
-</section>
-
-<!-- ══════════ NEM AZÉRT KÉSZÜLT, HOGY PÖRGESD (2026-09-24) ══════════ -->
-<section class="putdown" id="elv">
-  <div class="putdown-inner">
-    <p class="section-tag" id="pd-tag">Less screen time</p>
-    <h2 class="section-title" id="pd-title">Not made to keep you scrolling</h2>
-    <p class="pd-p" id="pd-p1">Aihoy! won't pile on screen time, and it isn't an album of strangers nearby to flick through. If you'd like to scroll all day, dating apps and social feeds are there for that — we'd rather point you to the beach.</p>
-    <p class="pd-p" id="pd-p2">I'm building it to be as simple as possible, so it gives <strong>the most accurate match with the least use</strong>. Filter well, or post your travel window in time, and it finds who or what you're looking for straight away — and off you go.</p>
-    <p class="pd-p" id="pd-p3">No endless feed and no ads: what it shows you comes from your dates, your location and your filters. The more you tell it about your plans, the more accurate it gets.</p>
-    <p class="kicker" id="pd-kicker">A few taps, then go and live.<br><span>Look at the view, the sea. You can put the phone&nbsp;down.</span></p>
-  </div>
-</section>
-
-<!-- ══════════ MIT TUD AZ APP ══════════ -->
-<section class="cans" id="what">
-  <div class="cans-inner">
-    <p class="section-tag" id="can-tag">What the app does</p>
-    <h2 class="section-title" id="can-title">Not just boats, and not just for one day</h2>
-    <p class="section-lead" id="can-lead">A boat rental is one day out of eight. Aihoy! finds company for the rest too — anywhere, anytime. It searches in five ways — on water, on land and on snow.</p>
-    <div class="cans-grid">
-      <div class="can"><span class="f-ic"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></span><h3 id="can1-t">Trips near you</h3><p id="can1-d">Browse by date, price and seats left — you see what is actually reachable nearby, not an endless global catalogue.</p></div>
-      <div class="can"><span class="f-ic"><svg class="ic" aria-hidden="true"><use href="#i-sparkles"/></svg></span><h3 id="can2-t">Or by vibe</h3><p id="can2-d">The same list, filtered to what suits you: style, interests, age range, language. Not more results — better ones.</p></div>
-      <div class="can"><span class="f-ic"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg></span><h3 id="can3-t">Nothing posted? Post it yourself</h3><p id="can3-d">Spotted a six-seater down on the beach, or just got an idea? Put it up, and the people who want exactly that turn up.</p></div>
-      <div class="can"><span class="f-ic"><svg class="ic" aria-hidden="true"><use href="#i-calendar-range"/></svg></span><h3 id="can4-t">Travel window — instead of a Facebook post</h3><p id="can4-d">Enter when and where you'll be. Only people whose dates overlap yours and who match your filters see it — not a whole group, most of whom aren't even going then.</p></div>
-      <div class="can"><span class="f-ic"><svg class="ic" aria-hidden="true"><use href="#i-radar"/></svg></span><h3 id="can5-t">Radar — for the hours that open up</h3><p id="can5-d">Two free hours, on holiday or at home? A small boat going spare on the beach? See who's nearby in the same situation. I once arrived on Zakynthos three days early and wandered the town alone — that's what the Radar is for. And if it clicks, <a href="#aihoy">give them an Aihoy!</a> — the radar leads you there.</p></div>
-      <div class="can can-terra"><span class="f-ic"><svg class="ic" aria-hidden="true"><use href="#i-mountain"/></svg></span><h3 id="can6-t">TerrAihoy! — on land and snow</h3><p id="can6-d">4×4, motorbike, cycling, hiking and winter sports tours, with a radar tuned for dry land. One switch in the app — <a href="#terra">see what it does</a>.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ══════════ IDÉZET — egyedül a nyaraláson (2026-09-24) ══════════ -->
-<section class="quote-band">
-  <div class="sec-media" aria-hidden="true">
-    <picture>
-      <source media="(max-width: 700px)" type="image/webp" srcset="/img/bay-m-720.webp 720w, /img/bay-m-1080.webp 1080w" sizes="100vw">
-      <source media="(max-width: 700px)" srcset="/img/bay-m-1080.jpg">
-      <source type="image/webp" srcset="/img/bay-1280.webp 1280w, /img/bay-1920.webp 1920w, /img/bay-2560.webp 2560w" sizes="100vw">
-      <img src="/img/bay-1920.jpg" alt="" width="1920" height="1081" loading="lazy" decoding="async">
-    </picture>
-  </div>
-  <div class="quote">
-    <blockquote id="q-text"><p>“Sometimes a holiday is too hard to spend alone — and sometimes it's too good to enjoy alone.”</p></blockquote>
-    <p class="quote-cite" id="q-cite">Elizabeth Gilbert's line, translated into holiday</p>
-    <p class="quote-more" id="q-more">Your partner falls ill, or they're joining you a few days later — and there you are, on your own. And a good dive is too good not to share with someone who's on your wavelength anyway.</p>
-  </div>
-</section>
-
-<!-- ══════════ AIHOY! — a találkozás, új funkció (2026-09-24) ══════════ -->
-<section class="meet" id="aihoy">
-  <div class="meet-inner">
-    <div class="meet-media">
-      <picture>
-        <source type="image/webp" srcset="/img/megvagy-dial-720.webp">
-        <img src="/img/megvagy-dial-720.jpg" width="720" height="720" loading="lazy" alt="The Aihoy! dial at the moment you meet: both phones celebrate at once">
-      </picture>
-    </div>
-    <div class="meet-text">
-      <p class="section-tag" id="meet-tag">New</p>
-      <h2 class="section-title" id="meet-title">Give them an Aihoy!<span class="meet-sub">The radar leads you there.</span></h2>
-      <p class="section-lead" id="meet-lead">Matched with someone on the radar, and you're a few hundred metres apart? No dictating addresses or squinting at maps: the app shows you which way. (Ahoy! is how sailors hail each other.)</p>
-      <ul class="meet-points">
-        <li><span class="f-ic"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></span><div><h3 id="meet1-t">Only if you both say yes</h3><p id="meet1-d">One of you offers, the other accepts. It runs on a timer, and either of you can stop it.</p></div></li>
-        <li><span class="f-ic"><svg class="ic" aria-hidden="true"><use href="#i-compass"/></svg></span><div><h3 id="meet2-t">Compass and distance</h3><p id="meet2-d">The dial points to where the other person is and zooms in as you get closer — right down to 20 metres. The ping speeds up as you go.</p></div></li>
-        <li><span class="f-ic"><svg class="ic" aria-hidden="true"><use href="#i-music"/></svg></span><div><h3 id="meet3-t">Aihoy!</h3><p id="meet3-d">Once you can see each other, you both tap Aihoy!: the two phones count down together and the Aihoy! Anthem plays on both at once.</p></div></li>
-        <li><span class="f-ic"><svg class="ic" aria-hidden="true"><use href="#i-eye-off"/></svg></span><div><h3 id="meet4-t">Nobody sees coordinates</h3><p id="meet4-d">The other person only sees distance and direction, never your exact location. When the game ends, the location data is deleted.</p></div></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- ══════════ TERRAIHOY! — szárazföldi mód (2026-11-16) ══════════ -->
-<section class="terra" id="terra">
-  <div class="terra-inner">
-    <div class="terra-top">
-      <div class="terra-media">
-        <picture>
-          <source type="image/webp" srcset="/img/terra-emblem-720.webp">
-          <img src="/img/terra-emblem-720.jpg" width="720" height="720" loading="lazy" decoding="async" alt="TerrAihoy! emblem: mountains, pine forest and a mountain biker">
-        </picture>
+      <p><strong>Got an iPhone?</strong> The iOS version is almost ready. Leave your email and we'll let you know.</p>
+      <div class="ios-row">
+        <input type="email" class="ios-email" placeholder="email@example.com" autocomplete="email" aria-label="E-mail">
+        <button class="ios-submit" onclick="iosSignup(this)">Notify me</button>
       </div>
-      <div class="terra-text">
-        <p class="section-tag" id="terra-tag">New mode</p>
-        <h2 class="section-title" id="terra-title">TerrAihoy!<span class="terra-sub">The same app — on dry land.</span></h2>
-        <p class="section-lead" id="terra-lead">Not everyone is after the water, and even sailors come ashore. One tap in the header and the app turns olive green: instead of boats you get 4×4, motorbike, cycling, hiking and winter sports tours, and the radar shows whoever nearby is up for the same thing you are.</p>
-        <ul class="terra-types">
-          <li><svg class="ic" aria-hidden="true"><use href="#i-car"/></svg><div><b id="terra-t1">4×4 off-road tour</b><span id="terra-t1d">Overland, off-road, convoy</span></div></li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-motorbike"/></svg><div><b id="terra-t2">Motorbike tour</b><span id="terra-t2d">On tarmac or off it</span></div></li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-bike"/></svg><div><b id="terra-t3">Cycling tour</b><span id="terra-t3d">Road, gravel, bikepacking</span></div></li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-mountain"/></svg><div><b id="terra-t4">Hiking tour</b><span id="terra-t4d">Mountains, wild camping, canyons</span></div></li>
-          <li class="wide"><svg class="ic" aria-hidden="true"><use href="#i-snowflake"/></svg><div><b id="terra-t5">Winter sports tour</b><span id="terra-t5d">Ski, snowboard, ski touring, snowshoes, ski camps</span></div></li>
-        </ul>
-      </div>
+      <span class="ios-msg" role="status"></span>
     </div>
-
-    <div class="terra-snow">
-      <svg class="ic" aria-hidden="true"><use href="#i-snowflake"/></svg>
-      <div><h3 id="terra-snow-t">Snow days</h3><p id="terra-snow-d">A ski week with friends, a weekend on the slopes, a ski camp or a guided snowshoe hike — post it as a winter sports tour, or add your travel window with the “Winter sports” tag. Going with little kids? You can mark that on the window too.</p></div>
-    </div>
-
-    <div class="terra-points">
-      <div class="terra-point"><span class="f-ic"><svg class="ic" aria-hidden="true"><use href="#i-radar"/></svg></span><h3 id="terra1-t">Radar for wherever you are</h3><p id="terra1-d">You arrive somewhere and check who'd be up for a walk, a bike ride, a motorbike loop — or just a drink. Got something else in mind? Type it in: you can even look for a golf partner.</p></div>
-      <div class="terra-point"><span class="f-ic"><svg class="ic" aria-hidden="true"><use href="#i-car"/></svg></span><h3 id="terra2-t">Bring your vehicle, or take a seat</h3><p id="terra2-d">Join a convoy tour with your own vehicle, ask the organiser for a rental, or sign up without one for a free seat. The organiser sets how many vehicles fit and the minimum number of people.</p></div>
-      <div class="terra-point"><span class="f-ic"><svg class="ic" aria-hidden="true"><use href="#i-wallet"/></svg></span><h3 id="terra3-t">A price you can read</h3><p id="terra3-d">Per person, per vehicle or for the whole group — the price always says what it covers. No commission here either.</p></div>
-      <div class="terra-point"><span class="f-ic"><svg class="ic" aria-hidden="true"><use href="#i-calendar-range"/></svg></span><h3 id="terra4-t">Travel windows for land, too</h3><p id="terra4-d">Hiking, cycling, motorbiking, off-roading, winter sports, food: say when and where you'll be and what you fancy, and people whose dates overlap with yours will find you.</p></div>
-    </div>
-
-    <div class="terra-shots">
-      <figure class="shot">
-        <picture><source type="image/webp" srcset="/screen-terra-tura.webp"><img src="/screen-terra-tura.jpg" width="620" height="1209" alt="TerrAihoy! — creating a tour: mode switch and four tour types" loading="lazy"></picture>
-        <figcaption id="terra-shot1">One switch: Aihoy! on the water, TerrAihoy! on land. Post a tour by type — now as a winter sports tour, too.</figcaption>
-      </figure>
-      <figure class="shot">
-        <picture><source type="image/webp" srcset="/screen-terra-radar.webp"><img src="/screen-terra-radar.jpg" width="620" height="1023" alt="TerrAihoy! radar — people and organisers" loading="lazy"></picture>
-        <figcaption id="terra-shot2">The radar works the same — it just looks for organisers and travel mates instead of boat hosts.</figcaption>
-      </figure>
-      <figure class="shot">
-        <picture><source type="image/webp" srcset="/screen-terra-terv.webp"><img src="/screen-terra-terv.jpg" width="620" height="1227" alt="TerrAihoy! — travel plan by activity and mood" loading="lazy"></picture>
-        <figcaption id="terra-shot3">A travel plan by activity and mood. Pick several — hiking and food, say.</figcaption>
-      </figure>
-    </div>
-    <p class="terra-foot" id="terra-foot"><strong>Switch back any time.</strong> Your account, chats and settings stay the same — only the point of view changes.</p>
-  </div>
 </section>
+</main>
 
-<!-- ══════════ ÁRSZÁMTAN ══════════ -->
-<section class="math">
-  <h2 id="math-title">Same boat. Same day. Different price.</h2>
-  <p class="math-lead" id="math-lead">A boat costs roughly the same for four people as for two. The difference isn't in the boat — it's in how many of you share it.</p>
-  <div class="math-row">
-    <div class="math-card">
-      <div class="mc-label" id="mc1-l">Big boat</div>
-      <div class="mc-num" id="mc1-n">€25–50</div>
-      <div class="mc-unit" id="mc1-u">per person</div>
-      <div class="mc-note" id="mc1-note">Forty people on deck. “If you're lucky, you get to sit next to your own family.”</div>
-    </div>
-    <div class="math-card">
-      <div class="mc-label" id="mc2-l">Private, just the two of you</div>
-      <div class="mc-num" id="mc2-n">~€85</div>
-      <div class="mc-unit" id="mc2-u">per person</div>
-      <div class="mc-note" id="mc2-note">It would be lovely. You look at the price, and end up going nowhere.</div>
-    </div>
-    <div class="math-card win">
-      <div class="mc-label" id="mc3-l">Private, six or seven</div>
-      <div class="mc-num" id="mc3-n">~€25</div>
-      <div class="mc-unit" id="mc3-u">per person</div>
-      <div class="mc-note" id="mc3-note">The same as the crowded big boat. Except nobody's sitting on the roof.</div>
-    </div>
-  </div>
-  <p class="math-foot" id="math-foot">The only question left is where the other four come from. <strong>That's why I built Aihoy!</strong> Set where and when you'll be, and see who else will be there — and what they're after.<span class="math-src">Figures from a real private trip in Zadar: €170 total, up to 7 people.</span></p>
-</section>
-
-<!-- ══════════ HOGYAN MŰKÖDIK ══════════ -->
-<section class="how" id="how">
-  <div class="how-inner">
-    <p class="section-tag" id="how-tag">How it works</p>
-    <h2 class="section-title" id="how-title">You don't have to do the searching</h2>
-    <p class="section-lead" id="how-lead">It's not about how many results you get — it's whether the people you find suit you.</p>
-    <ol class="how-steps">
-    <li class="how-step"><span class="how-num">1</span><h3 id="how1-t">Say what you're after</h3><p id="how1-d">When and where you'll be, and what you'd like to do: sailing, diving, fishing, a beach day, a hike, a cycling or motorbike tour. Takes a couple of minutes.</p></li>
-    <li class="how-step"><span class="how-num">2</span><h3 id="how2-t">The app searches for you</h3><p id="how2-d">Out of the travellers and trips nearby, it shows the ones you fit with in style, language and interests. Not a hundred offers — the good ones.</p></li>
-    <li class="how-step"><span class="how-num">3</span><h3 id="how3-t">Team up and go</h3><p id="how3-d">Sort it out in the chat — it translates if needed — and off you go. For six, the private boat costs the same per head as the crowded big one.</p></li>
-    </ol>
-  </div>
-</section>
-
-<!-- ══════════ KÉPERNYŐKÉPEK ══════════ -->
-<section class="shots">
-  <h2 id="shots-title">What it looks like inside</h2>
-  <div class="shots-row">
-
-    <figure class="shot">
-      <img src="/screen-radar.jpg" width="620" height="1058" alt="Aihoy! Radar — filter by language, age, role and group size" loading="lazy">
-      <figcaption id="shot1-cap">Radar — filter by language, age, role and group size, from 100 metres to 150 km. (No one nearby? We've just launched — you could be the first in your area.)</figcaption>
-    </figure>
-
-    <figure class="shot">
-      <img src="/screen-megvagy.jpg" width="620" height="1116" alt="Aihoy! — the dial points to the other person, 5 metres away" loading="lazy">
-      <figcaption id="shot4-cap">Aihoy! — the dial points to the other person and zooms in as you close in. Five metres: time to say hi.</figcaption>
-    </figure>
-
-    <!-- HA KÉSZ A TOVÁBBI KÉT KÉP: töröld ezt a kommentnyitót és a lentebbi zárót
-    <figure class="shot">
-      <img src="/screen-tura.jpg" alt="Aihoy! — trip list with dates and free seats" loading="lazy">
-      <figcaption id="shot2-cap">Trips with dates, free seats and prices — all in one place.</figcaption>
-    </figure>
-
-    <figure class="shot">
-      <img src="/screen-chat.jpg" alt="Aihoy! — chat with automatic translation" loading="lazy">
-      <figcaption id="shot3-cap">Chat that translates. The local skipper writes in their language, you read it in yours.</figcaption>
-    </figure>
-    IDÁIG -->
-
-  </div>
-</section>
-
-<!-- ══════════ STATS ══════════ -->
-<div class="stats">
-  <div class="stats-inner">
-    <div><span class="stat-num">0€</span><span class="stat-label" id="stat1">Commission<br>Completely free</span></div>
-    <div><span class="stat-num">7</span><span class="stat-label" id="stat2">Languages<br>hu · en · de · it · el · hr · pl</span></div>
-    <div><span class="stat-num"><svg class="ic" aria-hidden="true"><use href="#i-anchor"/></svg></span><span class="stat-label" id="stat3">Play Store<br>Just launched</span></div>
-    <div><span class="stat-num">∞</span><span class="stat-label" id="stat4">Possibilities<br>Anywhere, anytime</span></div>
-  </div>
-</div>
-
-<!-- ══════════ UTAZÓKNAK ══════════ -->
-<section class="section" id="travelers">
-  <p class="section-tag" id="trav-tag">For travelers</p>
-  <h2 class="section-title" id="trav-title">You don't need a boat to set off</h2>
-  <p class="section-lead" id="trav-lead">Find something nearby, join someone else, or organise your own. All it takes is an idea and a date.</p>
-  <div class="feature-grid">
-    <div class="feature"><span class="f-ic"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></span><h3 id="tf4-t">Shared plans</h3><p id="tf4-d">Brought together by vibe, interests and language — with people you actually click with.</p></div>
-    <div class="feature"><span class="f-ic"><svg class="ic" aria-hidden="true"><use href="#i-languages"/></svg></span><h3 id="tf5-t">Chat with translation</h3><p id="tf5-d">They write in their language, you read it in yours. Language is no barrier.</p></div>
-    <div class="feature"><span class="f-ic"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></span><h3 id="tf6-t">A safe space</h3><p id="tf6-d">A friendly crowd with clear rules. Women-only trips, reporting, blocking, moderation, 18+.</p></div>
-    <div class="feature"><span class="f-ic"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg></span><h3 id="tf7-t">Share with one link</h3><p id="tf7-d">Send a trip or your travel window — with up to 5 photos — to anyone with a single link — WhatsApp, a Facebook group, wherever. Whoever opens it sees what matters without the app, and can join with one tap.</p></div>
-  </div>
-</section>
-
-<!-- ══════════ HAJÓSOKNAK ══════════ -->
-<section class="section alt" style="max-width:none;">
-  <div style="max-width:1000px;margin:0 auto;">
-    <p class="section-tag" id="host-tag">For sailors & hosts</p>
-    <h2 class="section-title" id="host-title">Set it up once, let it run</h2>
-    <p class="section-lead" id="host-lead">Charter, tour operator or boat rental? Post your trips and let the app handle bookings — with zero commission.</p>
-    <div class="feature-grid">
-      <div class="feature"><span class="f-ic"><svg class="ic" aria-hidden="true"><use href="#i-repeat"/></svg></span><h3 id="hf1-t">Recurring trips</h3><p id="hf1-d">14 days × 3 slots with one tap. No need to re-enter them every day.</p></div>
-      <div class="feature"><span class="f-ic"><svg class="ic" aria-hidden="true"><use href="#i-clipboard"/></svg></span><h3 id="hf2-t">Booking management</h3><p id="hf2-d">Requests, approvals, headcount, cancellations with a reason — all in one place, with notifications. A deleted tour can be re-posted with one tap for 180 days.</p></div>
-      <div class="feature"><span class="f-ic"><svg class="ic" aria-hidden="true"><use href="#i-images"/></svg></span><h3 id="hf3-t">Galleries with captions</h3><p id="hf3-d">Personal and boat or vehicle photos kept apart, each with a caption: model, berths, equipment. Pictures sell better than words.</p></div>
-      <div class="feature"><span class="f-ic"><svg class="ic" aria-hidden="true"><use href="#i-languages"/></svg></span><h3 id="hf4-t">Chat with translation</h3><p id="hf4-d">Your German or Polish guest writes in their language, you read it in yours.</p></div>
-      <div class="feature"><span class="f-ic"><svg class="ic" aria-hidden="true"><use href="#i-wheel"/></svg></span><h3 id="hf5-t">Captain pricing</h3><p id="hf5-d">The captain and crew aren't paying seats — so the per-person price is real.</p></div>
-      <div class="feature"><span class="f-ic"><svg class="ic" aria-hidden="true"><use href="#i-percent"/></svg></span><h3 id="hf6-t">Zero commission</h3><p id="hf6-d">What you use today stays free. We don't take a cut of your bookings.</p></div>
-      <div class="feature"><span class="f-ic"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg></span><h3 id="hf7-t">Every trip gets a link</h3><p id="hf7-d">Every trip gets its own shareable link — post it to a Facebook group or send it on WhatsApp. Whoever opens it sees the price, the date and the free seats right away, no app required.</p></div>
-      <div class="feature"><span class="f-ic"><svg class="ic" aria-hidden="true"><use href="#i-flag"/></svg></span><h3 id="hf8-t">On land and snow, too</h3><p id="hf8-d">4×4, motorbike, cycling, hiking or winter sports tours: priced per person or per group, with a minimum headcount; for 4×4 and motorbike tours also per vehicle, with a vehicle cap. <a href="#terra" style="color:var(--accent-ink);font-weight:600;text-decoration:none;">TerrAihoy!</a></p></div>
-      <div class="feature"><span class="f-ic"><svg class="ic" aria-hidden="true"><use href="#i-calendar-range"/></svg></span><h3 id="hf9-t">Flexible dates</h3><p id="hf9-d">Day not fixed yet? Give the period and the length of the tour; you settle the exact days with the applicants — it’s final once you approve.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ══════════ TÜRELEM ══════════ -->
-<section class="section patience" style="max-width:none;">
-  <div class="sec-media" aria-hidden="true">
-    <picture>
-      <source type="image/webp" srcset="/img/cove-960.webp 960w, /img/cove-1600.webp 1600w" sizes="(max-width: 700px) 170vw, 100vw">
-      <img src="/img/cove-1600.jpg" alt="" width="1600" height="901" loading="lazy" decoding="async">
-    </picture>
-  </div>
-  <div class="box">
-    <h2 id="pat-title">Just launched — be patient</h2>
-    <p id="pat-p1">In the first weeks the radar will be quiet. That's not a bug, it's the beginning. An app like this is like a new bar: <strong>it gets good once people start showing up.</strong></p>
-    <p id="pat-p2">If you like what you see: <strong>tell one person</strong> you'd happily go somewhere with. That's enough.</p>
-  </div>
-</section>
-
-<!-- ══════════ TÖRTÉNET ══════════ -->
-<section class="section">
-  <div class="story">
-    <h2 id="story-title">An old idea, a quarter century late</h2>
-    <p id="story-p1">Twenty-five years ago I built a hotel-booking system. It worked. I just never saw how big the opportunity was — years later it hit me that I'd once had Booking.com in my hands, and hadn't noticed.</p>
-    <p id="story-p2">It doesn't weigh on me. I've made peace with the fact that back then I couldn't see it — it was meant to be. But now that there's a second idea in front of me, I don't want to let go until I get to the point where it no longer depends on me alone.</p>
-    <p id="story-p3">There's one thing I want to find out: <strong>whether it works.</strong></p>
-    <p id="story-p4">I build Aihoy! alone, in the evenings, alongside work and a small child. No company, no investor, no marketing budget behind it — just one person looking for an answer.</p>
-  </div>
-</section>
-
-<!-- ══════════ TÁMOGATÁS ══════════ -->
-<section class="section support alt" style="max-width:none;">
-  <div class="box">
-    <h2 id="sup-title">If you'd like to see it continue</h2>
-    <p id="sup-p">Aihoy! is free, and what you use today stays free. If you feel like supporting the work, a coffee goes a long way — that's roughly what keeps it running each month.</p>
-    <a href="https://ko-fi.com/aihoy" target="_blank" rel="noopener" class="btn btn-kofi" id="btn-kofi"><svg class="ic" aria-hidden="true"><use href="#i-coffee"/></svg>Support — Ko-fi</a>
-    <p class="note" id="sup-note">Support is voluntary. It doesn't unlock any in-app paid feature or advantage.</p>
-  </div>
-</section>
-
-<!-- ══════════ PITCH KÁRTYÁK ══════════ -->
-<section class="section">
-  <p class="section-tag" id="pitch-tag">Go deeper</p>
-  <h2 class="section-title" id="pitch-title">See it from your side</h2>
-  <div class="cards" style="margin-top:40px;">
-    <a href="/pitch_user" class="card">
-      <span class="card-ic"><svg class="ic" aria-hidden="true"><use href="#i-luggage"/></svg></span>
-      <h3 class="card-title" id="card1-title">Travelers & Holidaymakers</h3>
-      <p class="card-desc" id="card1-desc">Looking for a trip, company, a shared plan? See how Aihoy! finds the right people for you.</p>
-      <span class="card-link" id="card1-link">Take a look →</span>
-    </a>
-    <a href="/pitch_business-2" class="card">
-      <span class="card-ic"><svg class="ic" aria-hidden="true"><use href="#i-sailboat"/></svg></span>
-      <h3 class="card-title" id="card2-title">Sailors & Providers</h3>
-      <p class="card-desc" id="card2-desc">Charter, tour operator or boat rental? See how Aihoy! helps you post your trips — commission-free.</p>
-      <span class="card-link" id="card2-link">Take a look →</span>
-    </a>
-  </div>
-</section>
-
-<!-- ══════════ DOWNLOAD CTA ══════════ -->
-<div class="download-cta">
-  <div class="sec-media" aria-hidden="true">
-    <picture>
-      <source type="image/webp" srcset="/img/boats-960.webp 960w, /img/boats-1600.webp 1600w" sizes="(max-width: 700px) 170vw, 100vw">
-      <img src="/img/boats-1600.jpg" alt="" width="1600" height="1181" loading="lazy" decoding="async">
-    </picture>
-  </div>
-  <h2 id="dl-title">Ready? Set sail — or hit the road!</h2>
-  <a href="https://play.google.com/store/apps/details?id=com.aihoy.app" target="_blank" rel="noopener" class="btn btn-primary" id="btn-download2" onclick="trackPlay('bottom')"><svg class="ic ic-solid" aria-hidden="true"><use href="#i-play"/></svg>Get it on Google Play</a>
-
-  <div class="ios-box" id="ios-box-2">
-    <p id="ios-text2"><strong>On iPhone?</strong> The iOS version is still in the works. Leave your email and I'll let you know when it's ready.</p>
-    <div class="ios-row">
-      <input type="email" class="ios-email" placeholder="email@example.com" autocomplete="email">
-      <button class="ios-submit" onclick="iosSignup(this)" id="ios-btn2">Notify me</button>
-    </div>
-    <span class="ios-msg"></span>
-  </div>
-</div>
-
-<!-- ══════════ FOOTER ══════════ -->
-<footer>
-  <div class="footer-logo">Aihoy!</div>
-  <p class="footer-sub">The Vibematcher · 2026</p>
-  <div class="footer-social">
-    <a href="https://x.com/aihoy_app" target="_blank" rel="noopener">@aihoy_app</a>
-    <a href="https://www.instagram.com/aihoy.app" target="_blank" rel="noopener">@aihoy.app</a>
-    <a href="https://www.facebook.com/profile.php?id=61589779041288" target="_blank" rel="noopener">Facebook</a>
-  </div>
-  <div class="footer-links">
-    <a href="/privacy">Privacy</a> ·
-    <a href="/child-safety">Child Safety</a> ·
-    <a href="/delete-account">Delete account</a>
-  </div>
-  <div class="footer-sister"><a href="/averagers"><img src="/averagers/icon-192.png" alt="" width="24" height="24" loading="lazy"><span>Also from us: <b>Averagers</b> — average speed helper</span></a></div>
-  <a href="mailto:aihoy.app@gmail.com" class="footer-mail">aihoy.app@gmail.com</a>
+<footer class="lablec">
+  <div class="lab-fo"><a href="/trips">Trips</a> · <a href="/safety">Safety</a> · <a href="/privacy">Privacy</a> · <a href="/child-safety">Child safety</a> · <a href="/terms">Terms of use</a> · <a href="/delete-account?lang=en">Delete account</a></div>
+  <div class="lab-kozos"><a href="https://www.instagram.com/aihoy.app" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/profile.php?id=61589779041288" rel="noopener">Facebook</a> · <a href="https://x.com/aihoy_app" rel="noopener">X</a> · <a href="mailto:aihoy.app@gmail.com">aihoy.app@gmail.com</a></div>
+  <div class="lab-mas"><a href="/averagers">Our other app: Averagers — average-speed helper</a></div>
+  <div class="lab-copy">Aihoy! · The Vibematcher · 2026</div>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-// ── iOS várólista ──
-const IOS_MSG = {
-  hu: { ok: 'Megvan — szólok, amint kész!', bad: 'Ez nem tűnik érvényes címnek.', err: 'Valami elakadt. Próbáld újra kicsit később.' },
-  en: { ok: 'Got it — I\'ll be in touch!', bad: 'That doesn\'t look like a valid address.', err: 'Something went wrong. Please try again later.' }
-};
+const SUPABASE_URL = 'https://seufpmzohygxjycpplli.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_0MFGdw6xXimkS9fgdWHXPQ_a3kXoGRx'; // publishable kulcs (2026-09-30 óta)
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 const CURRENT_LANG = 'en';
-
+const IOS_MSG = {
+  hu: { ok: 'Megvan — szólunk, amint kész!', bad: 'Ez nem tűnik érvényes címnek.', err: 'Valami elakadt. Próbáld újra kicsit később.' },
+  en: { ok: "Got it — we'll be in touch!", bad: "That doesn't look like a valid address.", err: 'Something went wrong. Please try again later.' }
+};
 async function iosSignup(btn) {
-  const box = btn.closest('.ios-box');
-  const input = box.querySelector('.ios-email');
-  const msg = box.querySelector('.ios-msg');
-  const m = IOS_MSG[CURRENT_LANG] || IOS_MSG.hu;
-  const email = input.value.trim();
-
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-    msg.textContent = m.bad; msg.classList.add('err'); return;
-  }
-
-  btn.disabled = true;
-  msg.classList.remove('err');
-  msg.textContent = '…';
-
+  const box = btn.closest('.ios-box'), input = box.querySelector('.ios-email'), msg = box.querySelector('.ios-msg');
+  const m = IOS_MSG[CURRENT_LANG] || IOS_MSG.en, email = input.value.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { msg.textContent = m.bad; msg.classList.add('err'); return; }
+  btn.disabled = true; msg.classList.remove('err'); msg.textContent = '…';
   try {
-    const { error } = await sb.from('ios_waitlist').insert({
-      email: email,
-      lang: CURRENT_LANG,
-      source: box.id
-    });
-    // 23505 = ez a cím már a listán van → ugyanaz a „megvan" üzenet (nem hiba, és így
-    // az sem derül ki idegennek, hogy egy cím fent van-e már).
+    const { error } = await sb.from('ios_waitlist').insert({ email: email, lang: CURRENT_LANG, source: box.id });
+    // 23505 = már a listán van → ugyanaz az üzenet (idegen ne tudja meg, fent van-e egy cím)
     if (error && error.code !== '23505') throw error;
-    msg.textContent = m.ok;
-    input.value = '';
-    if (!error) gtag('event', 'ios_signup', { source: box.id }); // az ismételt feliratkozást nem számoljuk
-  } catch (e) {
-    console.error(e);
-    msg.textContent = m.err;
-    msg.classList.add('err');
-  } finally {
-    btn.disabled = false;
-  }
+    msg.textContent = m.ok; input.value = '';
+    if (!error) gtag('event', 'ios_signup', { source: box.id });
+  } catch (e) { console.error(e); msg.textContent = m.err; msg.classList.add('err'); }
+  finally { btn.disabled = false; }
 }
+function trackPlay(where) { gtag('event', 'play_store_click', { source: where }); }
+if (document.documentElement.classList.contains('is-ios')) gtag('event', 'ios_visitor');
 
-function trackPlay(where) {
-  gtag('event', 'play_store_click', { source: where });
+// Mód-kapcsoló: az egész oldal átszíneződik; a választást megjegyezzük (ha lehet)
+function setMod(m) {
+  document.documentElement.setAttribute('data-mod', m);
+  try { localStorage.setItem('aihoy_mod', m); } catch (e) {}
+  document.querySelectorAll('.modkapcs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.set === m ? 'true' : 'false'));
+  gtag('event', 'mode_switch', { mode: m });
 }
+document.querySelectorAll('.modkapcs button').forEach(b => {
+  b.setAttribute('aria-pressed', b.dataset.set === document.documentElement.getAttribute('data-mod') ? 'true' : 'false');
+  b.addEventListener('click', () => setMod(b.dataset.set));
+});
+document.querySelectorAll('[data-toggle]').forEach(b => b.addEventListener('click', () => {
+  setMod(document.documentElement.getAttribute('data-mod') === 'fold' ? 'viz' : 'fold');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}));
 
-// iOS-eszköz felismerése — csak kiemeli a dobozt, nem rejt el semmit
-(function() {
-  const ua = navigator.userAgent || '';
-  const isIOS = /iPad|iPhone|iPod/.test(ua) ||
-                (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  if (isIOS) {
-    document.querySelectorAll('.ios-box').forEach(b => b.classList.add('is-ios'));
-    gtag('event', 'ios_visitor');
-  }
-})();
-
-
-// ── Anthem lejátszó ──
-const audio = document.getElementById('aihoy-audio');
-const player = document.getElementById('sticky-player');
-const spBtn = document.getElementById('sp-btn');
-const spFill = document.getElementById('sp-fill');
-
+// Aihoy! Anthem
+const audio = document.getElementById('aihoy-audio'), player = document.getElementById('sticky-player');
+const spBtn = document.getElementById('sp-btn'), spFill = document.getElementById('sp-fill');
 function togglePlay() {
   if (audio.paused) { audio.play(); player.classList.add('visible'); spBtn.classList.remove('is-paused'); }
   else { audio.pause(); spBtn.classList.add('is-paused'); }
 }
-function stopAnthem() { audio.pause(); audio.currentTime = 0; player.classList.remove('visible'); }
-function seek(e) {
-  const bar = document.getElementById('sp-bar');
-  const r = bar.getBoundingClientRect();
-  audio.currentTime = ((e.clientX - r.left) / r.width) * (audio.duration || 0);
-}
-audio.addEventListener('timeupdate', () => {
-  if (audio.duration) spFill.style.width = (audio.currentTime / audio.duration * 100) + '%';
-});
-audio.addEventListener('ended', () => { spBtn.classList.add('is-paused'); });
-
+function stopAnthem() { audio.pause(); audio.currentTime = 0; player.classList.remove('visible'); spBtn.classList.add('is-paused'); }
+function seek(e) { const r = document.getElementById('sp-bar').getBoundingClientRect(); audio.currentTime = ((e.clientX - r.left) / r.width) * (audio.duration || 0); }
+audio.addEventListener('timeupdate', () => { if (audio.duration) spFill.style.width = (audio.currentTime / audio.duration * 100) + '%'; });
 </script>
-
 </body>
 </html>

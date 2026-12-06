@@ -406,9 +406,9 @@ ${vanSzuro(b) ? '<meta name="robots" content="noindex,follow">' : ''}
 </main>
 <footer class="lab">
   <a href="${lang === 'hu' ? '/hu/' : '/'}">aihoy.app</a> ·
-  <a href="/privacy">${esc(sz.adatv)}</a> ·
+  <a href="${lang === 'hu' ? '/hu/privacy' : '/privacy'}">${esc(sz.adatv)}</a> ·
   <a href="${lang === 'hu' ? '/hu/terms' : '/terms'}">${esc(sz.feltetelek)}</a> ·
-  <a href="/child-safety">${esc(sz.gyermek)}</a> ·
+  <a href="${lang === 'hu' ? '/hu/child-safety' : '/child-safety'}">${esc(sz.gyermek)}</a> ·
   <a href="${lang === 'hu' ? '/biztonsag' : '/safety'}">${esc(sz.biztonsag)}</a>
 </footer>
 </body>
