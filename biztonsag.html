@@ -34,9 +34,17 @@ a{color:#3BAE9F}
 .fej{max-width:1100px;margin:0 auto;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .brand{display:flex;align-items:center;gap:10px;font-family:'Fraunces',Georgia,serif;font-weight:900;font-size:21px;color:#fff;text-decoration:none}
 .brand img{width:32px;height:32px;border-radius:9px;border:1px solid rgba(234,241,245,.18)}
-.fej nav{display:flex;gap:16px;font-size:14.5px}
-.fej nav a{text-decoration:none;color:#C9D5DE}
-.fej nav a:hover{color:#fff}
+.fej{flex-wrap:wrap}
+.fej nav{display:flex;align-items:center;gap:18px;font-size:14.5px}
+.fej nav a{text-decoration:none;color:#C9D5DE;white-space:nowrap}
+.fej nav a:hover,.fej nav a.akt{color:#fff}
+.fej nav a.akt{font-weight:600;box-shadow:inset 0 -2px 0 #3BAE9F}
+.fej nav a.nyelv{border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:3px 10px;font-size:13px;font-weight:600}
+@media (max-width:700px){
+  .fej{padding:12px 16px;row-gap:8px}
+  .fej nav{order:3;width:100%;gap:16px;font-size:14px;overflow-x:auto;scrollbar-width:none;padding-bottom:3px}
+  .fej nav::-webkit-scrollbar{display:none}
+}
 .fo{max-width:1100px;margin:0 auto;padding:18px 20px 40px}
 .hos{max-width:760px;margin-bottom:34px}
 .kicker{display:inline-flex;align-items:center;gap:8px;color:#3BAE9F;font-weight:600;font-size:14px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:10px}
@@ -87,7 +95,7 @@ h2{font-family:'Fraunces',Georgia,serif;font-size:24px;line-height:1.2;color:#ff
 <body>
 <header class="fej">
   <a class="brand" href="/hu/"><img src="/favicon-192.png" alt="" width="32" height="32"><span>Aihoy!</span></a>
-  <nav><a href="/hu/">Főoldal</a><a href="/safety" hreflang="en">English</a></nav>
+  <nav><a href="/turak">Túrák</a><a href="/biztonsag" class="akt" aria-current="page">Biztonság</a><a href="/hu/#szervezoknek">Szervezőknek</a><a href="/hu/#letoltes">Letöltés</a><a class="nyelv" href="/safety" hreflang="en">EN</a></nav>
 </header>
 <main class="fo">
   <div class="hos">

@@ -114,6 +114,11 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 16px}footer a{color:var(--textsec
 @media (max-width:860px){.extra{grid-template-columns:1fr}}
 @media (max-width:860px){.float{grid-template-columns:1fr;gap:24px}}
 @media (max-width:560px){.sister-card{flex-wrap:wrap;gap:14px}.sister-card .go{margin-left:0}.phones{height:350px}}
+.ctas{display:flex;flex-wrap:wrap;gap:10px}
+.cta.alt{background:#fff}
+.store-btn{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:12px;background:var(--accent);color:#111;font-weight:700;font-size:15px}
+.store-btn:hover{text-decoration:none;filter:brightness(1.05)}
+.store-btn svg{width:20px;height:20px}
 </style>
 </head>
 <body>
@@ -127,10 +132,12 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 16px}footer a{color:var(--textsec
       <span class="tag">Average speed helper for cars and motorbikes</span>
       <h1>Keep the average you set.</h1>
       <p class="lead">Set a target average and a distance. Averagers shows the average you’ll end up with if you carry on like this — green when you’re under, red when you’d go over.</p>
-      <a class="cta" href="https://play.google.com/store/apps/details?id=hu.averagers.averagers" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.6 2.2c-.3.3-.4.7-.4 1.2v17.2c0 .5.1.9.4 1.2l9.6-9.8-9.6-9.8Zm10.6 10.8 2.7 2.8-11.7 6.7c-.4.2-.8.3-1.1.2l10.1-9.7Zm0-2L4.1 1.3c.3-.1.7 0 1.1.2l11.7 6.7-2.7 2.8Zm3.7 3.8-3.1-3.2 3.1-3.1 3.6 2c1 .6 1 1.6 0 2.2l-3.6 2.1Z"/></svg>Get it on Google Play</a>
-      <p class="meta">Free · No account · No ads · 11 languages</p>
+      <div class="ctas">
+        <a class="cta" href="https://play.google.com/store/apps/details?id=hu.averagers.averagers" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.6 2.2c-.3.3-.4.7-.4 1.2v17.2c0 .5.1.9.4 1.2l9.6-9.8-9.6-9.8Zm10.6 10.8 2.7 2.8-11.7 6.7c-.4.2-.8.3-1.1.2l10.1-9.7Zm0-2L4.1 1.3c.3-.1.7 0 1.1.2l11.7 6.7-2.7 2.8Zm3.7 3.8-3.1-3.2 3.1-3.1 3.6 2c1 .6 1 1.6 0 2.2l-3.6 2.1Z"/></svg>Get it on Google Play</a>
+        <a class="cta alt" href="https://apps.apple.com/app/id6841638148" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><line x1="11" y1="18" x2="13" y2="18"/></svg>Download on the App Store</a>
+      </div>
+      <p class="meta">Android &amp; iPhone · Free · No account · No ads · 11 languages</p>
       <a class="ios-link guide-link" href="/averagers/guide">How to use it →</a>
-      <a class="ios-link" href="#ios">iPhone? Get notified when it’s ready ↓</a>
     </div>
     <div>
       <div class="phones">
@@ -160,19 +167,14 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 16px}footer a{color:var(--textsec
   <section class="extra" aria-label="iOS · Ko-fi">
     <div class="xcard" id="ios">
       <span class="kick">On iPhone?</span>
-      <h3>The iOS version is coming</h3>
-      <p>Averagers is Android-only for now. Leave your email and we’ll let you know when the iPhone version is out — nothing else, no newsletter.</p>
-      <form class="ios-form" id="ios-form" novalidate>
-        <input type="email" id="ios-email" name="email" placeholder="email@example.com" autocomplete="email" required maxlength="254" aria-label="Email">
-        <button type="submit" id="ios-btn">Notify me</button>
-      </form>
-      <span class="ios-msg" id="ios-msg" role="status" aria-live="polite"></span>
-      <small>Used only for this one notification. <a href="/averagers/privacy">Privacy Policy</a></small>
+      <h3>Now on the App Store</h3>
+      <p>Averagers is now available for iPhone too — the same simple tool: set a target average and a distance, and see where you’ll end up. Requires iOS 15 or later.</p>
+      <a class="store-btn" href="https://apps.apple.com/app/id6841638148" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><line x1="11" y1="18" x2="13" y2="18"/></svg>Download on the App Store</a>
     </div>
     <div class="xcard">
       <span class="kick">Support</span>
       <h3>Buy me a coffee</h3>
-      <p>Averagers is free, with no ads and no tracking. If it helps you, a coffee keeps the development going — and helps bring the iPhone version.</p>
+      <p>Averagers is free, with no ads and no tracking. If it helps you, a coffee keeps the development going.</p>
       <a class="kofi-btn" href="https://ko-fi.com/aihoy" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>Support on Ko-fi</a>
     </div>
   </section>
@@ -187,34 +189,8 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 16px}footer a{color:var(--textsec
   <nav><a href="/averagers/guide">User guide</a><a href="/averagers/terms">Terms of Use</a><a href="/averagers/privacy">Privacy Policy</a><a href="/averagers/delete-data">Delete your data</a><a href="mailto:aihoy.app@gmail.com">Contact</a></nav>
 </div></footer>
 <script>
-// iOS-várólista → Averagers Supabase, join_ios_waitlist (csak beírni tud, olvasni nem).
+// iPhone-on kiemeljük az App Store-kártyát.
 (function () {
-  var URL = 'https://nvogghjbjqnzsrfosnnz.supabase.co/rest/v1/rpc/join_ios_waitlist';
-  var KEY = 'sb_publishable_JpLOCY3aGJXjEqE4gWTewQ_dXgcNWgj';
-  var LANG = 'en';
-  var MSG = { ok: 'Got it — we’ll let you know!', bad: 'That doesn’t look like a valid address.', err: 'Something went wrong. Please try again later.' };
-  var form = document.getElementById('ios-form');
-  var input = document.getElementById('ios-email');
-  var btn = document.getElementById('ios-btn');
-  var msg = document.getElementById('ios-msg');
-  function show(text, isErr) { msg.textContent = text; msg.classList.toggle('err', !!isErr); }
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var email = input.value.trim();
-    if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { show(MSG.bad, true); return; }
-    btn.disabled = true; show('…');
-    fetch(URL, {
-      method: 'POST',
-      headers: { 'apikey': KEY, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ p_email: email, p_lang: LANG })
-    }).then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
-      .then(function (ok) {
-        if (ok === true) { show(MSG.ok); input.value = ''; } else { show(MSG.bad, true); }
-      })
-      .catch(function () { show(MSG.err, true); })
-      .then(function () { btn.disabled = false; });
-  });
-  // iPhone-on kiemeljük a várólistát
   var ua = navigator.userAgent || '';
   if (/iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
     document.getElementById('ios').classList.add('is-ios');

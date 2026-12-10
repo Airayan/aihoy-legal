@@ -29,7 +29,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;900&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" type="image/webp" imagesrcset="/img/hero-m-720.webp 720w, /img/hero-m-1080.webp 1080w" imagesizes="100vw" media="(max-width: 700px)" fetchpriority="high">
 <link rel="preload" as="image" type="image/webp" imagesrcset="/img/hero-1280.webp 1280w, /img/hero-1920.webp 1920w, /img/hero-2560.webp 2560w" imagesizes="100vw" media="(min-width: 701px)" fetchpriority="high">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Aihoy!","alternateName":"Aihoy! The Vibematcher","applicationCategory":"TravelApplication","operatingSystem":"Android","url":"https://aihoy.app/","downloadUrl":"https://play.google.com/store/apps/details?id=com.aihoy.app","inLanguage":["hu","en","de","it","el","hr","pl"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Aihoy!","alternateName":"Aihoy! The Vibematcher","applicationCategory":"TravelApplication","operatingSystem":"Android, iOS","url":"https://aihoy.app/","downloadUrl":"https://play.google.com/store/apps/details?id=com.aihoy.app","inLanguage":["hu","en","de","it","el","hr","pl"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
 <script>
 /* A mód (víz / szárazföld) a kirajzolás ELŐTT — hogy ne villanjon. ?mod=terra / #terra / mentett választás. */
 (function(){try{var q=location.search+location.hash,m=/(mod=(terra|fold|land)|#terra)/.test(q)?'fold':(localStorage.getItem('aihoy_mod')||'viz');
@@ -56,7 +56,7 @@ a{color:inherit}
 .brand{display:flex;align-items:center;gap:9px;font-family:'Fraunces',Georgia,serif;font-weight:900;font-size:21px;text-decoration:none;color:#fff}
 .brand img{border-radius:9px;border:1px solid rgba(255,255,255,.18)}
 .fomenu{display:flex;gap:18px;margin-left:8px;font-size:15px}
-.fomenu a{text-decoration:none;color:var(--halk)}
+.fomenu a{text-decoration:none;color:var(--halk);white-space:nowrap}
 .fomenu a:hover{color:#fff}
 .fej-jobb{margin-left:auto;display:flex;align-items:center;gap:10px}
 .modkapcs{display:flex;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:3px}
@@ -86,7 +86,7 @@ h1 em{font-style:normal;color:var(--acc)}
 .gomb.masod{background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.3);color:#fff}
 .gomb.masod:hover{background:rgba(255,255,255,.1)}
 html.is-ios .hos .g-play{order:2;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.3)}
-html.is-ios .hos .g-ios{order:1;background:var(--acc-eros);border-color:var(--acc-eros)}
+html.is-ios .hos .g-ios{order:-1;background:var(--acc-eros);border-color:var(--acc-eros)}
 html.is-android .hos .g-ios{display:none}
 .hos-tenyek{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;color:var(--halk);font-size:14px}
 .hos-tenyek span::before{content:'✓ ';color:var(--acc);font-weight:700}
@@ -199,7 +199,10 @@ html.is-ios .ios-box{box-shadow:0 0 0 2px var(--acc)}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 .lapoz-jel{display:none;color:var(--halkabb);font-size:13px;margin:-14px 0 10px}
 @media (max-width:1020px){
-  .fomenu{display:none}
+  /* 222: a menü megmarad — keskeny képernyőn a fejléc második sorában, oldalra húzható */
+  .fejlec{flex-wrap:wrap;row-gap:4px}
+  .fomenu{order:3;width:100%;margin:0;gap:18px;font-size:14.5px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;padding-bottom:3px}
+  .fomenu::-webkit-scrollbar{display:none}
   .bizalom-racs,.csempe-racs,.kis-racs{grid-template-columns:1fr 1fr}
   .mod-racs{grid-template-columns:1fr}
 }
@@ -270,7 +273,7 @@ html.is-ios .ios-box{box-shadow:0 0 0 2px var(--acc)}
     <p class="hos-p"><span class="v">Megmondod, mikor hol leszel és mihez lenne kedved: hajótúra, vitorlázás, merülés vagy csak egy szabad délután. Az app megtalálja, kivel jön össze. Aztán mehettek is.</span><span class="f">Megmondod, mikor hol leszel és mihez lenne kedved: terepjárós vagy motoros túra, bringa, gyalogtúra, síhét vagy csak egy szabad délután. Az app megtalálja, kivel jön össze. Aztán mehettek is.</span></p>
     <div class="hos-gombok">
       <a class="gomb g-play" href="https://play.google.com/store/apps/details?id=com.aihoy.app&amp;utm_source=web&amp;utm_medium=fooldal&amp;utm_campaign=hero" onclick="trackPlay('hero')">Letöltés — Google Play</a>
-      <a class="gomb masod g-ios" href="#letoltes"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.94c1.5 0 2.75 1.06 4 1.06 3 0 6-8 6-12.22A4.91 4.91 0 0 0 17 5c-2.22 0-4 1.44-5 2-1-.56-2.78-2-5-2a4.9 4.9 0 0 0-5 4.78C2 14 5 22 8 22c1.25 0 2.5-1.06 4-1.06Z"/><path d="M10 2c1 .5 2 2 2 5"/></svg>iPhone? Szólunk, ha kész</a>
+      <a class="gomb masod g-ios" href="https://apps.apple.com/hu/app/aihoy/id6840762280?l=hu" rel="noopener" onclick="trackAppStore('hero')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.94c1.5 0 2.75 1.06 4 1.06 3 0 6-8 6-12.22A4.91 4.91 0 0 0 17 5c-2.22 0-4 1.44-5 2-1-.56-2.78-2-5-2a4.9 4.9 0 0 0-5 4.78C2 14 5 22 8 22c1.25 0 2.5-1.06 4-1.06Z"/><path d="M10 2c1 .5 2 2 2 5"/></svg>Letöltés — App Store</a>
       <a class="gomb masod" href="/turak"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>Túrák a weben</a>
     </div>
     <div class="hos-tenyek"><span>Ingyenes</span><span>Nincs reklám</span><span>7 nyelv</span><span>Nulla jutalék</span></div>
@@ -411,19 +414,12 @@ html.is-ios .ios-box{box-shadow:0 0 0 2px var(--acc)}
 
 <section class="blokk letoltes" id="letoltes">
   <h2>Készen állsz? Vízre vagy útra!</h2>
-  <p>Ingyenes, reklám nélkül. Androidon már letölthető, iPhone-ra hamarosan.</p>
+  <p>Ingyenes, reklám nélkül. Androidon és iPhone-on is.</p>
   <div class="dl-gombok">
     <a class="gomb g-play" href="https://play.google.com/store/apps/details?id=com.aihoy.app&amp;utm_source=web&amp;utm_medium=fooldal&amp;utm_campaign=letoltes" onclick="trackPlay('letoltes')">Letöltés — Google Play</a>
+    <a class="gomb" href="https://apps.apple.com/hu/app/aihoy/id6840762280?l=hu" rel="noopener" onclick="trackAppStore('letoltes')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.94c1.5 0 2.75 1.06 4 1.06 3 0 6-8 6-12.22A4.91 4.91 0 0 0 17 5c-2.22 0-4 1.44-5 2-1-.56-2.78-2-5-2a4.9 4.9 0 0 0-5 4.78C2 14 5 22 8 22c1.25 0 2.5-1.06 4-1.06Z"/><path d="M10 2c1 .5 2 2 2 5"/></svg>Letöltés — App Store</a>
     <a class="gomb masod" href="/turak"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>Túrák a weben</a>
   </div>
-  <div class="ios-box" id="ios-box-1">
-      <p><strong>iPhone-od van?</strong> Az iOS-verzió hamarosan kész. Hagyd itt a címed, és szólunk.</p>
-      <div class="ios-row">
-        <input type="email" class="ios-email" placeholder="email@pelda.hu" autocomplete="email" aria-label="E-mail">
-        <button class="ios-submit" onclick="iosSignup(this)">Szólj, ha kész</button>
-      </div>
-      <span class="ios-msg" role="status"></span>
-    </div>
 </section>
 </main>
 
@@ -438,32 +434,25 @@ html.is-ios .ios-box{box-shadow:0 0 0 2px var(--acc)}
 <script>
 const SUPABASE_URL = 'https://seufpmzohygxjycpplli.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_0MFGdw6xXimkS9fgdWHXPQ_a3kXoGRx'; // publishable kulcs (2026-09-30 óta)
-const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+// 222: ha a supabase-js nem töltődik be, ne álljon le az egész szkript (mód-kapcsoló, lejátszó)
+const sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 const CURRENT_LANG = 'hu';
-const IOS_MSG = {
-  hu: { ok: 'Megvan — szólunk, amint kész!', bad: 'Ez nem tűnik érvényes címnek.', err: 'Valami elakadt. Próbáld újra kicsit később.' },
-  en: { ok: "Got it — we'll be in touch!", bad: "That doesn't look like a valid address.", err: 'Something went wrong. Please try again later.' }
-};
-async function iosSignup(btn) {
-  const box = btn.closest('.ios-box'), input = box.querySelector('.ios-email'), msg = box.querySelector('.ios-msg');
-  const m = IOS_MSG[CURRENT_LANG] || IOS_MSG.en, email = input.value.trim();
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { msg.textContent = m.bad; msg.classList.add('err'); return; }
-  btn.disabled = true; msg.classList.remove('err'); msg.textContent = '…';
-  try {
-    const { error } = await sb.from('ios_waitlist').insert({ email: email, lang: CURRENT_LANG, source: box.id });
-    // 23505 = már a listán van → ugyanaz az üzenet (idegen ne tudja meg, fent van-e egy cím)
-    if (error && error.code !== '23505') throw error;
-    msg.textContent = m.ok; input.value = '';
-    if (!error) gtag('event', 'ios_signup', { source: box.id });
-  } catch (e) { console.error(e); msg.textContent = m.err; msg.classList.add('err'); }
-  finally { btn.disabled = false; }
-}
+function trackAppStore(where) { gtag('event', 'app_store_click', { source: where }); }
 function trackPlay(where) { gtag('event', 'play_store_click', { source: where }); }
 if (document.documentElement.classList.contains('is-ios')) gtag('event', 'ios_visitor');
 
 // Mód-kapcsoló: az egész oldal átszíneződik; a választást megjegyezzük (ha lehet)
+// 222: szárazföldi módban a webes kereső is TerrAihoy-színekkel, szárazföldi túrákkal nyílik
+function keresoLinkek(m) {
+  document.querySelectorAll('a[href^="/turak"],a[href^="/trips"]').forEach(a => {
+    const alap = a.getAttribute('href').split('?')[0];
+    a.setAttribute('href', m === 'fold' ? alap + '?mod=fold' : alap);
+  });
+}
+keresoLinkek(document.documentElement.getAttribute('data-mod'));
 function setMod(m) {
   document.documentElement.setAttribute('data-mod', m);
+  keresoLinkek(m);
   try { localStorage.setItem('aihoy_mod', m); } catch (e) {}
   document.querySelectorAll('.modkapcs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.set === m ? 'true' : 'false'));
   gtag('event', 'mode_switch', { mode: m });

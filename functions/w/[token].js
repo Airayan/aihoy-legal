@@ -42,7 +42,7 @@ const MAX_PHOTOS = 5;
 // iPhone-on eddig is a Play-re vitt a gomb. Amíg az app nincs kint az App Store-ban, iPhone-on a
 // főoldal iOS-várólistájára visz; ha kint van, ide jön az App Store-link (és minden iPhone-os
 // látogató oda megy):
-const APP_STORE_URL = null; // pl. 'https://apps.apple.com/app/id6840762280'
+const APP_STORE_URL = 'https://apps.apple.com/app/id6840762280'; // 2026-12-10: kint van
 // Telepítés után a link NEM viszi tovább magát az appba (nincs „deferred deep link”) — ezért
 // megkérjük a látogatót, hogy telepítés után koppintson újra a linkre: az app (199-es kör óta)
 // egyből ezt az ablakot nyitja meg.
@@ -147,19 +147,19 @@ export async function onRequestGet({ params, env, request }) {
   const lang = pickLang(request);
   const token = String(params.token || '');
 
-  if (!TOKEN_RE.test(token)) return renderGone('window', lang);
+  if (!TOKEN_RE.test(token)) return renderGone('window', lang, request);
 
   let w;
   try {
     w = await callRpc(env, 'get_public_window', { p_token: token });
   } catch (e) {
     console.error('[window]', e.message);
-    return renderGone('window', lang);
+    return renderGone('window', lang, request);
   }
 
   // Üres = nincs ilyen token, visszavonták, kikapcsolták, vagy lejárt.
   // Szándékosan nem különböztetjük meg — kívülről mindegy.
-  if (!w) return renderGone('window', lang);
+  if (!w) return renderGone('window', lang, request);
 
   const from = fmtDate(w.date_from);
   const to = fmtDate(w.date_to);

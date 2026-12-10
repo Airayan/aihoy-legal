@@ -8,7 +8,7 @@
 // találkozási pont) marad úgy, ahogy beírták. Lásd _shared.js fejléc.
 
 import {
-  callRpc, esc, clip, fmtDateTime, renderPage, renderGone, PLAY_URL,
+  callRpc, esc, clip, fmtDateTime, renderPage, renderGone, storeUrl,
   pickLang, t, modeLabel, icon, plainLabel, isLandMode,
 } from '../_shared.js';
 
@@ -20,7 +20,7 @@ export async function onRequestGet({ params, env, request }) {
   const id = String(params.id || '');
 
   // Formai szűrés MÉG a DB előtt: értelmetlen kérésekkel ne terheljük.
-  if (!UUID_RE.test(id)) return renderGone('trip', lang);
+  if (!UUID_RE.test(id)) return renderGone('trip', lang, request);
 
   let tr;
   try {
@@ -28,11 +28,11 @@ export async function onRequestGet({ params, env, request }) {
   } catch (e) {
     // Ne bukjon némán, de a felhasználó se lásson technikai részletet.
     console.error('[trip]', e.message);
-    return renderGone('trip', lang);
+    return renderGone('trip', lang, request);
   }
 
   // Üres válasz = nincs ilyen túra, VAGY lejárt (end_date + 12 óra).
-  if (!tr) return renderGone('trip', lang);
+  if (!tr) return renderGone('trip', lang, request);
 
   const when = fmtDateTime(tr.start_date);
   const place = tr.port_name || tr.destination || '';
@@ -105,6 +105,13 @@ export async function onRequestGet({ params, env, request }) {
             ? `<div class="note">${esc(t(lang, 'tripPerPersonNoteLand', { price: tr.price_per_person, sign }))}</div>`
             : ''
         }
+      </div>`;
+  } else if (!tr.is_tiered && tr.price != null && Number(tr.price) <= 0) {
+    // 221: 0 €-s túra — csak útitársat keres, mindenki a saját költségeit fizeti
+    priceHtml = `
+      <div class="price">
+        <div class="big">${esc(t(lang, 'tripOwnCost'))}</div>
+        <div class="note">${esc(t(lang, 'tripOwnCostNote'))}</div>
       </div>`;
   } else if (tr.price > 0) {
     priceHtml = `
@@ -208,9 +215,9 @@ export async function onRequestGet({ params, env, request }) {
         }
         ${
           started
-            ? `<a class="cta" href="${PLAY_URL}">${esc(t(lang, 'tripCtaStarted'))}</a>
+            ? `<a class="cta" href="${storeUrl(request)}">${esc(t(lang, 'tripCtaStarted'))}</a>
         <div class="cta-note">${esc(t(lang, 'tripCtaStartedNote'))}</div>`
-            : `<a class="cta" href="${PLAY_URL}">${esc(t(lang, 'tripCtaOpen'))}</a>
+            : `<a class="cta" href="${storeUrl(request)}">${esc(t(lang, 'tripCtaOpen'))}</a>
         <div class="cta-note">${esc(t(lang, 'tripCtaOpenNote'))}</div>`
         }
       </div>

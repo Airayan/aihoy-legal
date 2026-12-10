@@ -15,9 +15,8 @@
 
 import { esc, clip, icon, activityLabel, modeLabel, plainLabel, PLAY_URL } from './_shared.js';
 
-// iPhone: a TestFlight nyilvános linkje. Amíg üres, a főoldal iOS-várólistájára visz.
-// ⚠️ Arany tölti ki, ha megvan a link (pl. 'https://testflight.apple.com/join/XXXXXXX').
-export const TESTFLIGHT_URL = '';
+// iPhone: az App Store-link (2026-12-10 óta kint van az iOS-app).
+export const APP_STORE_URL = 'https://apps.apple.com/app/id6840762280';
 
 const NYELVEK = ['HU', 'EN', 'DE', 'IT', 'EL', 'HR', 'PL'];
 const VIZ_TIPUSOK = ['skippered', 'bareboat', 'crew_finding', 'charter_host'];
@@ -44,15 +43,17 @@ const SZ = {
     szabadHely: (n) => `${n} szabad hely`, betelt: 'Betelt', elindult: 'Már elindult',
     rugalmas: (n) => `${n} napos, rugalmas időpont`, szervezo: 'Szervező',
     perHajo: '/ hajó', perFo: '/ fő', perJarmu: '/ jármű', perCsoport: 'a csoportnak',
+    sajatKoltseg: 'Saját költségen · útitársat keres',
     tol_: (x) => `${x}-tól / fő`, kb: (x) => `kb. ${x} / fő teli létszámnál`,
     tervekH: 'Hova terveznek mások',
     tervekLead: 'Az app utazási tervei, összesítve: hely, hónap és darabszám. Nevet, profilt és pontos dátumot nem mutatunk.',
     terv: (n) => `${n} terv`, tervekNincs: 'Ehhez a kereséshez most nincs összesíthető terv.',
     tervTipp: 'Ha ugyanoda készülsz, az appban az utazási terved alapján összeköthetünk azokkal, akikkel illetek egymáshoz. Csak ha mindketten igent mondtok.',
     ctaH: 'Csatlakoznál?', ctaP: 'A foglalás, az üzenetek és a párosítás az appban van. A regisztráció ingyenes, nincs reklám és nincs végtelen hírfolyam.',
-    android: 'Android — Google Play', iphone: 'iPhone — TestFlight', iphoneVaro: 'iPhone — szólunk, ha kész',
+    android: 'Android — Google Play', iphone: 'iPhone — App Store', iphoneVaro: 'iPhone — szólunk, ha kész',
     biztonsag: 'Biztonság és adatkezelés', adatv: 'Adatvédelem', feltetelek: 'Felhasználási feltételek',
     gyermek: 'Gyermekvédelem', fooldal: 'Főoldal',
+    menu: [['Túrák', '/turak', 1], ['Biztonság', '/biztonsag'], ['Szervezőknek', '/hu/#szervezoknek'], ['Letöltés', '/hu/#letoltes']],
     honapok: ['január', 'február', 'március', 'április', 'május', 'június', 'július', 'augusztus', 'szeptember', 'október', 'november', 'december'],
     honapFmt: (ev, nev) => `${ev}. ${nev}`,
     vizJel: 'Vízen', foldJel: 'Szárazföldön',
@@ -77,15 +78,17 @@ const SZ = {
     szabadHely: (n) => (n === 1 ? '1 seat left' : `${n} seats left`), betelt: 'Full', elindult: 'Already started',
     rugalmas: (n) => (n === 1 ? '1 day, flexible dates' : `${n} days, flexible dates`), szervezo: 'Host',
     perHajo: '/ boat', perFo: '/ person', perJarmu: '/ vehicle', perCsoport: 'for the group',
+    sajatKoltseg: 'Pay your own way · looking for companions',
     tol_: (x) => `from ${x} / person`, kb: (x) => `approx. ${x} / person when full`,
     tervekH: 'Where others are planning to go',
     tervekLead: 'Travel plans from the app, summarised: place, month and count. No names, profiles or exact dates.',
     terv: (n) => (n === 1 ? '1 plan' : `${n} plans`), tervekNincs: 'Nothing to summarise for this search yet.',
     tervTipp: "Heading the same way? In the app, your travel plan can connect you with people you'd get on with. Only if you both say yes.",
     ctaH: 'Want to join?', ctaP: 'Booking, messages and matching happen in the app. Signing up is free, with no ads and no endless feed.',
-    android: 'Android — Google Play', iphone: 'iPhone — TestFlight', iphoneVaro: 'iPhone — notify me',
+    android: 'Android — Google Play', iphone: 'iPhone — App Store', iphoneVaro: 'iPhone — notify me',
     biztonsag: 'Safety and data', adatv: 'Privacy', feltetelek: 'Terms of use',
     gyermek: 'Child safety', fooldal: 'Home',
+    menu: [['Trips', '/trips', 1], ['Safety', '/safety'], ['For organisers', '/#szervezoknek'], ['Download', '/#letoltes']],
     honapok: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
     honapFmt: (ev, nev) => `${nev} ${ev}`,
     vizJel: 'On the water', foldJel: 'On land',
@@ -193,6 +196,8 @@ function penz(x, cur) {
 
 function arSor(sz, tr) {
   const cur = tr.currency || 'EUR';
+  // 221: 0 €-s túra — nincs részvételi díj, mindenki a saját költségeit fizeti
+  if (!tr.is_tiered && tr.price != null && Number(tr.price) <= 0) return sz.sajatKoltseg;
   if (!(tr.price > 0) && !(tr.price_per_person > 0)) return '';
   if (tr.is_tiered && tr.price_per_person) return sz.tol_(penz(tr.price_per_person, cur));
   if (tr.domain === 'land') {
@@ -258,7 +263,7 @@ export async function kereso({ request, env }, lang) {
   const sz = SZ[lang];
   const url = new URL(request.url);
   const b = bemenet(url);
-  const iosHref = TESTFLIGHT_URL || (lang === 'hu' ? '/hu/#ios-box-1' : '/#ios-box-1');
+  const iosHref = APP_STORE_URL;
 
   let turak = null;
   let tervek = null;
@@ -357,7 +362,7 @@ export async function kereso({ request, env }, lang) {
       </section>`;
 
   const html = `<!DOCTYPE html>
-<html lang="${sz.htmlLang}">
+<html lang="${sz.htmlLang}" data-mod="${b.mod === 'fold' ? 'fold' : 'viz'}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -386,8 +391,9 @@ ${vanSzuro(b) ? '<meta name="robots" content="noindex,follow">' : ''}
 <body>
 <header class="fej">
   <a class="brand" href="${lang === 'hu' ? '/hu/' : '/'}"><img src="/favicon-192.png" alt="" width="32" height="32"><span>Aihoy!</span></a>
-  <nav><a href="${lang === 'hu' ? '/hu/' : '/'}">${esc(sz.fooldal)}</a><a href="${sz.masikPath}" hreflang="${lang === 'hu' ? 'en' : 'hu'}">${esc(sz.masikNyelv)}</a></nav>
+  <nav>${sz.menu.map(([n, u, akt]) => `<a href="${u}"${akt ? ' class="akt" aria-current="page"' : ''}>${esc(n)}</a>`).join('')}<a class="nyelv" href="${sz.masikPath}${b.mod ? '?mod=' + b.mod : ''}" hreflang="${lang === 'hu' ? 'en' : 'hu'}">${lang === 'hu' ? 'EN' : 'HU'}</a></nav>
 </header>
+${b.mod ? `<script>try{localStorage.setItem('aihoy_mod','${b.mod === 'fold' ? 'fold' : 'viz'}')}catch(e){}</script>` : ''}
 <main class="fo">
   <h1>${esc(sz.h1)}</h1>
   <p class="lead">${esc(sz.lead)}</p>
@@ -400,7 +406,7 @@ ${vanSzuro(b) ? '<meta name="robots" content="noindex,follow">' : ''}
     <p>${esc(sz.ctaP)}</p>
     <div class="cta-gombok">
       <a class="gomb" href="${PLAY_URL}&utm_source=web&utm_medium=kereso&utm_campaign=turak">${esc(sz.android)}</a>
-      <a class="gomb masod" href="${esc(iosHref)}">${esc(TESTFLIGHT_URL ? sz.iphone : sz.iphoneVaro)}</a>
+      <a class="gomb masod" href="${esc(iosHref)}">${esc(sz.iphone)}</a>
     </div>
   </section>
 </main>
@@ -425,104 +431,112 @@ ${vanSzuro(b) ? '<meta name="robots" content="noindex,follow">' : ''}
 }
 
 const CSS = `
+:root{--bg:#0A1628;--k:#13233A;--k2:#0E1C30;--acc:#3BAE9F;--acc-e:#147A71;--acc-h:#106B63;--tx:#EAF1F5;--h:#C9D5DE;--hh:#9BAFC0}
+html[data-mod="fold"]{--bg:#12160D;--k:#1E2416;--k2:#181D11;--acc:#B0C96C;--acc-e:#5E7A2E;--acc-h:#4F6826;--tx:#F0F2E8;--h:#D2D8C4;--hh:#A3AC93}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#0A1628;color:#EAF1F5;font-family:'Outfit',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+body{background:var(--bg);color:var(--tx);font-family:'Outfit',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
   -webkit-font-smoothing:antialiased;line-height:1.55;min-height:100vh;position:relative;isolation:isolate}
 body::before{content:'';position:absolute;left:0;right:0;top:0;height:340px;z-index:-1;
-  background:linear-gradient(180deg,rgba(6,14,26,.55) 0%,rgba(6,14,26,.75) 55%,#0A1628 100%),url('/img/hero-1280.webp') center 40%/cover no-repeat}
+  background:linear-gradient(180deg,rgba(6,14,26,.55) 0%,rgba(6,14,26,.75) 55%,var(--bg) 100%),url('/img/hero-1280.webp') center 40%/cover no-repeat}
 a{color:inherit}
 .fej{max-width:1100px;margin:0 auto;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .brand{display:flex;align-items:center;gap:10px;font-family:'Fraunces',Georgia,serif;font-weight:900;font-size:21px;color:#fff;text-decoration:none}
 .brand img{width:32px;height:32px;border-radius:9px;border:1px solid rgba(234,241,245,.18)}
-.fej nav{display:flex;gap:16px;font-size:14.5px}
-.fej nav a{text-decoration:none;color:#C9D5DE}
-.fej nav a:hover{color:#fff}
+.fej{flex-wrap:wrap}
+.fej nav{display:flex;align-items:center;gap:18px;font-size:14.5px}
+.fej nav a{text-decoration:none;color:var(--h);white-space:nowrap}
+.fej nav a:hover,.fej nav a.akt{color:#fff}
+.fej nav a.akt{font-weight:600;box-shadow:inset 0 -2px 0 var(--acc)}
+.fej nav a.nyelv{border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:3px 10px;font-size:13px;font-weight:600}
+html[data-mod="fold"] body::before{background:radial-gradient(ellipse at 85% 0%,rgba(176,201,108,.22),transparent 60%),linear-gradient(180deg,#1A2112 0%,#12160D 100%)}
 .fo{max-width:1100px;margin:0 auto;padding:10px 20px 40px}
 h1{font-family:'Fraunces',Georgia,serif;font-size:clamp(30px,5vw,44px);line-height:1.1;color:#fff;letter-spacing:-.01em}
-.lead{color:#C9D5DE;font-size:16.5px;max-width:640px;margin:10px 0 22px}
+.lead{color:var(--h);font-size:16.5px;max-width:640px;margin:10px 0 22px}
 h2{font-family:'Fraunces',Georgia,serif;font-size:24px;color:#fff;margin-bottom:6px}
-.halk{color:#9BAFC0;font-size:14.5px}
+.halk{color:var(--hh);font-size:14.5px}
 .fulek{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
-.ful{padding:8px 16px;border-radius:999px;border:1px solid rgba(234,241,245,.22);text-decoration:none;font-size:14.5px;color:#C9D5DE;background:rgba(10,22,40,.5)}
-.ful.on{background:#147A71;border-color:#147A71;color:#fff;font-weight:600}
-.urlap{background:#13233A;border:1px solid rgba(234,241,245,.09);border-radius:18px;padding:14px;margin-bottom:22px;box-shadow:0 14px 40px rgba(0,0,0,.3)}
+.ful{padding:8px 16px;border-radius:999px;border:1px solid rgba(234,241,245,.22);text-decoration:none;font-size:14.5px;color:var(--h);background:color-mix(in srgb,var(--k2) 60%,transparent)}
+.ful.on{background:var(--acc-e);border-color:var(--acc-e);color:#fff;font-weight:600}
+.urlap{background:var(--k);border:1px solid rgba(234,241,245,.09);border-radius:18px;padding:14px;margin-bottom:22px;box-shadow:0 14px 40px rgba(0,0,0,.3)}
 .sor1{display:grid;grid-template-columns:1fr 150px 150px auto;gap:10px;align-items:end}
 .sor2{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
 .sor3{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px}
-.mezo{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:#9BAFC0;position:relative}
-.mezo.nagy{flex-direction:row;align-items:center;gap:8px;background:#0E1C30;border:1px solid rgba(234,241,245,.12);border-radius:12px;padding:0 12px;color:#3BAE9F}
+.mezo{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--hh);position:relative}
+.mezo.nagy{flex-direction:row;align-items:center;gap:8px;background:var(--k2);border:1px solid rgba(234,241,245,.12);border-radius:12px;padding:0 12px;color:var(--acc)}
 .mezo.nagy input{border:0;background:transparent;padding:12px 0}
-.mezo input,.mezo select{width:100%;background:#0E1C30;border:1px solid rgba(234,241,245,.12);border-radius:10px;color:#EAF1F5;
+.mezo input,.mezo select{width:100%;background:var(--k2);border:1px solid rgba(234,241,245,.12);border-radius:10px;color:var(--tx);
   font:inherit;font-size:15px;padding:10px 11px;color-scheme:dark}
-.mezo input:focus,.mezo select:focus{outline:2px solid #3BAE9F;outline-offset:1px}
+.mezo input:focus,.mezo select:focus{outline:2px solid var(--acc);outline-offset:1px}
 .cimke{padding-left:2px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.gomb{display:inline-flex;align-items:center;justify-content:center;padding:12px 22px;border-radius:999px;background:#147A71;color:#fff;
+.gomb{display:inline-flex;align-items:center;justify-content:center;padding:12px 22px;border-radius:999px;background:var(--acc-e);color:#fff;
   border:0;font:inherit;font-weight:600;font-size:15.5px;text-decoration:none;cursor:pointer;white-space:nowrap}
-.gomb:hover{background:#106B63}
-.gomb.masod{background:transparent;border:1px solid rgba(234,241,245,.3);color:#EAF1F5}
+.gomb:hover{background:var(--acc-h)}
+.gomb.masod{background:transparent;border:1px solid rgba(234,241,245,.3);color:var(--tx)}
 .gomb.masod:hover{background:rgba(234,241,245,.08)}
 .tobb{margin-top:10px}
-.tobb summary{cursor:pointer;color:#3BAE9F;font-size:14.5px;font-weight:500;list-style:none}
+.tobb summary{cursor:pointer;color:var(--acc);font-size:14.5px;font-weight:500;list-style:none}
 .tobb summary::-webkit-details-marker{display:none}
 .tobb summary::before{content:'+ '}
 .tobb[open] summary::before{content:'– '}
-.chk{display:flex;align-items:center;gap:8px;font-size:14.5px;color:#C9D5DE;cursor:pointer}
-.chk input{width:18px;height:18px;accent-color:#147A71}
-.torol{display:inline-block;margin-top:10px;font-size:13.5px;color:#9BAFC0}
-.db{color:#9BAFC0;font-size:14px;margin-bottom:10px}
+.chk{display:flex;align-items:center;gap:8px;font-size:14.5px;color:var(--h);cursor:pointer}
+.chk input{width:18px;height:18px;accent-color:var(--acc-e)}
+.torol{display:inline-block;margin-top:10px;font-size:13.5px;color:var(--hh)}
+.db{color:var(--hh);font-size:14px;margin-bottom:10px}
 .racs{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
-.tk{display:flex;flex-direction:column;background:#13233A;border:1px solid rgba(234,241,245,.09);border-radius:18px;overflow:hidden;
+.tk{display:flex;flex-direction:column;background:var(--k);border:1px solid rgba(234,241,245,.09);border-radius:18px;overflow:hidden;
   text-decoration:none;transition:transform .15s,border-color .15s}
-.tk:hover{transform:translateY(-2px);border-color:rgba(59,174,159,.5)}
+.tk:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--acc) 50%,transparent)}
 .tk-land:hover{border-color:rgba(176,201,108,.55)}
-.tk-kep{position:relative;aspect-ratio:16/9;background:#0E1C30}
+.tk-kep{position:relative;aspect-ratio:16/9;background:var(--k2)}
 .tk-kep img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.tk-nokep{width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#3BAE9F;
-  background:radial-gradient(circle at 30% 30%,#173a4f,#0E1C30)}
+.tk-nokep{width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:var(--acc);
+  background:radial-gradient(circle at 30% 30%,#173a4f,var(--k2))}
 .tk-land .tk-nokep{color:#B0C96C;background:radial-gradient(circle at 30% 30%,#2c3a1e,#121a0e)}
 .tk-nokep .ic{width:40px;height:40px}
 .tk-mod{position:absolute;left:10px;top:10px;background:rgba(10,22,40,.8);border:1px solid rgba(234,241,245,.2);border-radius:999px;
-  padding:3px 10px;font-size:12px;color:#EAF1F5;backdrop-filter:blur(4px)}
+  padding:3px 10px;font-size:12px;color:var(--tx);backdrop-filter:blur(4px)}
 .tk-land .tk-mod{background:rgba(24,32,14,.85)}
 .tk-test{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
 .tk-test h3{font-family:'Fraunces',Georgia,serif;font-size:19px;line-height:1.25;color:#fff;margin-bottom:4px}
-.tk-sor{display:flex;gap:9px;align-items:flex-start;font-size:14px;color:#C9D5DE}
-.tk-sor .ic{color:#3BAE9F;width:16px;height:16px;margin-top:3px}
+.tk-sor{display:flex;gap:9px;align-items:flex-start;font-size:14px;color:var(--h)}
+.tk-sor .ic{color:var(--acc);width:16px;height:16px;margin-top:3px}
 .tk-land .tk-sor .ic{color:#B0C96C}
-.tk-ar{margin-top:auto;padding-top:8px;font-family:'Fraunces',Georgia,serif;font-size:20px;color:#3BAE9F;font-weight:700}
+.tk-ar{margin-top:auto;padding-top:8px;font-family:'Fraunces',Georgia,serif;font-size:20px;color:var(--acc);font-weight:700}
 .tk-land .tk-ar{color:#B0C96C}
-.tk-ar small{display:block;font-family:'Outfit',sans-serif;font-size:12.5px;color:#9BAFC0;font-weight:400}
+.tk-ar small{display:block;font-family:'Outfit',sans-serif;font-size:12.5px;color:var(--hh);font-weight:400}
 .tk-jelek{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.tk-jelek span{border:1px solid rgba(234,241,245,.18);border-radius:999px;padding:2px 9px;font-size:12px;color:#C9D5DE}
-.ures{background:#13233A;border:1px dashed rgba(234,241,245,.2);border-radius:18px;padding:32px 20px;text-align:center;color:#C9D5DE}
-.ures .ic{width:34px;height:34px;color:#3BAE9F;margin-bottom:8px}
-.ures p+p{margin-top:6px;color:#9BAFC0;font-size:14.5px}
-.lapozo{display:flex;justify-content:space-between;align-items:center;margin-top:18px;color:#9BAFC0;font-size:14.5px}
-.lapozo a{color:#3BAE9F;text-decoration:none}
+.tk-jelek span{border:1px solid rgba(234,241,245,.18);border-radius:999px;padding:2px 9px;font-size:12px;color:var(--h)}
+.ures{background:var(--k);border:1px dashed rgba(234,241,245,.2);border-radius:18px;padding:32px 20px;text-align:center;color:var(--h)}
+.ures .ic{width:34px;height:34px;color:var(--acc);margin-bottom:8px}
+.ures p+p{margin-top:6px;color:var(--hh);font-size:14.5px}
+.lapozo{display:flex;justify-content:space-between;align-items:center;margin-top:18px;color:var(--hh);font-size:14.5px}
+.lapozo a{color:var(--acc);text-decoration:none}
 .tervek{margin-top:42px}
 .terv-lista{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin:16px 0}
-.terv-lista li{background:#13233A;border:1px solid rgba(234,241,245,.09);border-radius:14px;padding:12px 14px}
+.terv-lista li{background:var(--k);border:1px solid rgba(234,241,245,.09);border-radius:14px;padding:12px 14px}
 .terv-fej{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
 .terv-fej strong{color:#fff;font-size:16px}
-.terv-fej span{color:#9BAFC0;font-size:14px}
-.terv-fej em{font-style:normal;margin-left:auto;color:#3BAE9F;font-weight:600;font-size:14px}
+.terv-fej span{color:var(--hh);font-size:14px}
+.terv-fej em{font-style:normal;margin-left:auto;color:var(--acc);font-weight:600;font-size:14px}
 .terv-tev{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.terv-tev span{font-size:12px;color:#C9D5DE;border:1px solid rgba(234,241,245,.15);border-radius:999px;padding:2px 9px}
-.tipp{color:#C9D5DE;font-size:14.5px;border-left:3px solid #147A71;padding-left:12px}
-.cta-dob{margin-top:42px;background:linear-gradient(135deg,#13233A,#0F2A33);border:1px solid rgba(59,174,159,.3);border-radius:20px;padding:26px 22px;text-align:center}
-.cta-dob p{color:#C9D5DE;max-width:560px;margin:6px auto 18px}
+.terv-tev span{font-size:12px;color:var(--h);border:1px solid rgba(234,241,245,.15);border-radius:999px;padding:2px 9px}
+.tipp{color:var(--h);font-size:14.5px;border-left:3px solid var(--acc-e);padding-left:12px}
+.cta-dob{margin-top:42px;background:linear-gradient(135deg,var(--k),var(--k2));border:1px solid color-mix(in srgb,var(--acc) 30%,transparent);border-radius:20px;padding:26px 22px;text-align:center}
+.cta-dob p{color:var(--h);max-width:560px;margin:6px auto 18px}
 .cta-gombok{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .lab{text-align:center;color:#6B8196;font-size:13px;padding:10px 20px 40px}
-.lab a{color:#9BAFC0;text-decoration:none}
-.lab a:hover{color:#EAF1F5}
-:focus-visible{outline:2px solid #3BAE9F;outline-offset:3px}
+.lab a{color:var(--hh);text-decoration:none}
+.lab a:hover{color:var(--tx)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 @media (max-width:760px){
   .sor1{grid-template-columns:1fr 1fr}
   .sor1 .mezo.nagy{grid-column:1/-1}
   .sor1 .gomb{grid-column:1/-1}
   .sor2{grid-template-columns:1fr 1fr}
-  .fej nav{gap:12px;font-size:14px}
+  .fej{padding:12px 16px;row-gap:8px}
+  .fej nav{order:3;width:100%;gap:16px;font-size:14px;overflow-x:auto;scrollbar-width:none;padding-bottom:3px}
+  .fej nav::-webkit-scrollbar{display:none}
 }
 `;

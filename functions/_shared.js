@@ -28,6 +28,15 @@
 const PLAY_URL =
   'https://play.google.com/store/apps/details?id=com.aihoy.app';
 
+// 2026-12-10: az iOS-app kint van az App Store-ban.
+const APP_STORE_URL = 'https://apps.apple.com/app/id6840762280';
+
+/** Áruház-link eszköz szerint: iPhone/iPad → App Store, minden más → Google Play. */
+function storeUrl(request) {
+  const ua = (request && request.headers.get('user-agent')) || '';
+  return /iPhone|iPad|iPod/i.test(ua) ? APP_STORE_URL : PLAY_URL;
+}
+
 // Ha egy túrának nincs fotója, ez az arculati kép megy az előnézetbe.
 // (A repó gyökerében már ott van.)
 const FALLBACK_OG = 'https://aihoy.app/og-image.jpg';
@@ -96,6 +105,8 @@ const DICT = {
     tripFull: 'Betelt',
     tripOrganizer: 'Szervező: {name}',
     tripPerBoat: '/ hajó',
+    tripOwnCost: "Saját költségen",
+    tripOwnCostNote: "Nincs részvételi díj — a szervező útitársat keres, mindenki a saját költségeit fizeti.",
     tripPerPersonNote: 'kb. {price} {sign}/fő teljes hajó esetén',
     tripPerPersonShort: 'kb. {price} {sign}/fő',
     tripCtaOpen: 'Megnyitás az Aihoy! appban',
@@ -154,6 +165,8 @@ const DICT = {
     tripFull: 'Fully booked',
     tripOrganizer: 'Organizer: {name}',
     tripPerBoat: '/ boat',
+    tripOwnCost: "Pay your own way",
+    tripOwnCostNote: "No fee — the organizer is looking for travel companions; everyone pays their own costs.",
     tripPerPersonNote: 'approx. {price} {sign}/person with a full boat',
     tripPerPersonShort: 'approx. {price} {sign}/person',
     tripCtaOpen: 'Open in the Aihoy! app',
@@ -212,6 +225,8 @@ const DICT = {
     tripFull: 'Popunjeno',
     tripOrganizer: 'Organizator: {name}',
     tripPerBoat: '/ brod',
+    tripOwnCost: "Svatko plaća svoje",
+    tripOwnCostNote: "Bez naknade — organizator traži suputnike, svatko plaća svoje troškove.",
     tripPerPersonNote: 'cca. {price} {sign}/osobi uz puni brod',
     tripPerPersonShort: 'cca. {price} {sign}/osobi',
     tripCtaOpen: 'Otvori u Aihoy! aplikaciji',
@@ -270,6 +285,8 @@ const DICT = {
     tripFull: 'Πλήρες',
     tripOrganizer: 'Διοργανωτής: {name}',
     tripPerBoat: '/ σκάφος',
+    tripOwnCost: "Ο καθένας πληρώνει τα δικά του",
+    tripOwnCostNote: "Χωρίς χρέωση — ο διοργανωτής αναζητά συνταξιδιώτες· ο καθένας πληρώνει τα δικά του έξοδα.",
     tripPerPersonNote: 'περίπου {price} {sign}/άτομο με πλήρες σκάφος',
     tripPerPersonShort: 'περίπου {price} {sign}/άτομο',
     tripCtaOpen: 'Άνοιγμα στην εφαρμογή Aihoy!',
@@ -328,6 +345,8 @@ const DICT = {
     tripFull: 'Komplet',
     tripOrganizer: 'Organizator: {name}',
     tripPerBoat: '/ łódź',
+    tripOwnCost: "Każdy płaci za siebie",
+    tripOwnCostNote: "Bez opłat — organizator szuka towarzyszy podróży, każdy płaci za siebie.",
     tripPerPersonNote: 'ok. {price} {sign}/os. przy pełnej łodzi',
     tripPerPersonShort: 'ok. {price} {sign}/os.',
     tripCtaOpen: 'Otwórz w aplikacji Aihoy!',
@@ -386,6 +405,8 @@ const DICT = {
     tripFull: 'Ausgebucht',
     tripOrganizer: 'Veranstalter: {name}',
     tripPerBoat: '/ Boot',
+    tripOwnCost: "Auf eigene Kosten",
+    tripOwnCostNote: "Keine Gebühr — der Organisator sucht Reisebegleitung, jeder zahlt seine eigenen Kosten.",
     tripPerPersonNote: 'ca. {price} {sign}/Person bei vollem Boot',
     tripPerPersonShort: 'ca. {price} {sign}/Person',
     tripCtaOpen: 'In der Aihoy!-App öffnen',
@@ -444,6 +465,8 @@ const DICT = {
     tripFull: 'Al completo',
     tripOrganizer: 'Organizzatore: {name}',
     tripPerBoat: '/ barca',
+    tripOwnCost: "Ognuno paga per sé",
+    tripOwnCostNote: "Nessuna quota — l'organizzatore cerca compagni di viaggio, ognuno paga le proprie spese.",
     tripPerPersonNote: 'circa {price} {sign}/persona a barca piena',
     tripPerPersonShort: 'circa {price} {sign}/persona',
     tripCtaOpen: "Apri nell'app Aihoy!",
@@ -808,7 +831,7 @@ export function renderPage(opts) {
  * és így nem lehet a linkek létezésére következtetni.
  * noindex: a keresők ne indexeljék a halott oldalakat.
  */
-export function renderGone(kind, lang) {
+export function renderGone(kind, lang, request) {
   const l = lang || DEFAULT_LANG;
   const isTrip = kind === 'trip';
   return renderPage({
@@ -824,10 +847,10 @@ export function renderGone(kind, lang) {
           <div class="em">${icon('anchor')}</div>
           <h1>${esc(t(l, isTrip ? 'goneTitleTrip' : 'goneTitleWindow'))}</h1>
           <p>${esc(t(l, 'goneBody'))}</p>
-          <a class="cta" href="${PLAY_URL}">${esc(t(l, 'goneCta'))}</a>
+          <a class="cta" href="${storeUrl(request)}">${esc(t(l, 'goneCta'))}</a>
         </div>
       </div>`,
   });
 }
 
-export { PLAY_URL, FALLBACK_OG, SUPPORTED_LANGS, DEFAULT_LANG };
+export { PLAY_URL, APP_STORE_URL, storeUrl, FALLBACK_OG, SUPPORTED_LANGS, DEFAULT_LANG };
