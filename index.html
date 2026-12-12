@@ -37,8 +37,10 @@
     if (location.pathname !== '/' && location.pathname !== '/index.html') return;
     var p = new URLSearchParams(location.search);
     if (p.get('lang') === 'en') { localStorage.setItem('aihoy_lang', 'en'); return; }
-    if (localStorage.getItem('aihoy_lang') === 'en') return;
-    if ((navigator.language || '').slice(0, 2).toLowerCase() === 'hu') location.replace('/hu/' + location.search + location.hash);
+    var v = localStorage.getItem('aihoy_lang');
+    if (v === 'en') return;
+    var b = ((navigator.languages && navigator.languages[0]) || navigator.language || '').slice(0, 2).toLowerCase();
+    if (v === 'hu' || b === 'hu') location.replace('/hu/' + location.search + location.hash);
   } catch (e) {}
 })();
 </script>
@@ -100,6 +102,15 @@ h1 em{font-style:normal;color:var(--acc)}
 html.is-ios .hos .g-play{order:2;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.3)}
 html.is-ios .hos .g-ios{order:-1;background:var(--acc-eros);border-color:var(--acc-eros)}
 html.is-android .hos .g-ios{display:none}
+/* 241: a hős egy fókusza — két gomb, túra nélküli üzenet */
+.hos h1{max-width:900px}
+.hos h1 em{display:block;margin-top:.18em;font-size:.7em;line-height:1.08}
+.hos-uzenet{max-width:640px;color:var(--halk);font-size:17px;margin-top:6px}
+.hos-uzenet strong{color:#fff;font-weight:600}
+.g2-a,.g2-i{display:none}
+html.is-android .g2-a,html.is-ios .g2-i{display:inline-flex}
+html.is-android .g2-d,html.is-ios .g2-d{display:none}
+.fej-mondat{color:#fff;font-weight:600;font-size:17px;margin-top:10px}
 .hos-tenyek{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;color:var(--halk);font-size:14px}
 .hos-tenyek span::before{content:'✓ ';color:var(--acc);font-weight:700}
 /* blokkok */
@@ -225,6 +236,12 @@ html.is-ios .ios-box{box-shadow:0 0 0 2px var(--acc)}
   .hos{min-height:auto;padding:48px 18px 34px}
   .hk-fold picture{right:-60px;top:auto;bottom:-40px;transform:none;width:240px;opacity:.35}
   .hos-gombok .gomb{flex:1 1 100%}
+  .hos{padding-top:30px}
+  .hos h1{font-size:34px}
+  .hos-sub{margin:12px 0 6px;font-size:18px}
+  .hos-uzenet{font-size:15.5px;line-height:1.5}
+  .hos-gombok{margin-top:18px}
+  .eyebrow{margin-bottom:10px;font-size:12.5px}
   main{padding:0 16px}
   .blokk{padding-top:42px}
   .lepesek{grid-template-columns:1fr}
@@ -264,7 +281,7 @@ html.is-ios .ios-box{box-shadow:0 0 0 2px var(--acc)}
       <button type="button" data-set="viz" aria-label="On the water"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22V8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/><circle cx="12" cy="5" r="3"/></svg><span>On the water</span></button>
       <button type="button" data-set="fold" aria-label="On land"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg><span>On land</span></button>
     </div>
-    <a class="nyelv" href="/hu/" hreflang="hu">HU</a>
+    <a class="nyelv" href="/hu/" hreflang="hu" onclick="try{localStorage.setItem('aihoy_lang','hu')}catch(e){}">HU</a>
   </div>
 </header>
 
@@ -280,13 +297,14 @@ html.is-ios .ios-box{box-shadow:0 0 0 2px var(--acc)}
   <div class="hos-kep hk-fold" aria-hidden="true"><picture><source type="image/webp" srcset="/img/terra-emblem-720.webp"><img src="/img/terra-emblem-720.jpg" alt="" width="720" height="720" loading="lazy"></picture></div>
   <div class="hos-belso">
     <p class="eyebrow"><span class="v">Aihoy! · on the water</span><span class="f">TerrAihoy! · on land and snow</span></p>
-    <h1>Everything&#x27;s easier<br><em>in good company.</em></h1>
-    <p class="hos-sub">Don&#x27;t scroll all day. A few minutes of Aihoy! is enough.</p>
-    <p class="hos-p"><span class="v">Say when and where you&#x27;ll be and what you&#x27;re up for: a boat trip, sailing, diving or just a free afternoon. The app finds who it works out with. Then off you go.</span><span class="f">Say when and where you&#x27;ll be and what you&#x27;re up for: a 4x4 or motorbike tour, cycling, hiking, a ski week or just a free afternoon. The app finds who it works out with. Then off you go.</span></p>
+    <h1>You&#x27;re not looking for a destination.<br><em>You&#x27;re looking for company and a free seat — there and then.</em></h1>
+    <p class="hos-sub">The app does the work, you take the holiday.</p>
+    <p class="hos-uzenet"><strong>No trip where you&#x27;re going?</strong> Use it anyway: say when and where you&#x27;ll be, and the app connects you with whoever will be there then. Or post your own idea, and people will come to it.</p>
     <div class="hos-gombok">
-      <a class="gomb g-play" href="https://play.google.com/store/apps/details?id=com.aihoy.app&amp;utm_source=web&amp;utm_medium=fooldal&amp;utm_campaign=hero" onclick="trackPlay('hero')">Get it on Google Play</a>
-      <a class="gomb masod g-ios" href="https://apps.apple.com/app/id6840762280" rel="noopener" onclick="trackAppStore('hero')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.94c1.5 0 2.75 1.06 4 1.06 3 0 6-8 6-12.22A4.91 4.91 0 0 0 17 5c-2.22 0-4 1.44-5 2-1-.56-2.78-2-5-2a4.9 4.9 0 0 0-5 4.78C2 14 5 22 8 22c1.25 0 2.5-1.06 4-1.06Z"/><path d="M10 2c1 .5 2 2 2 5"/></svg>Download on the App Store</a>
-      <a class="gomb masod" href="/trips"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>Trips on the web</a>
+      <a class="gomb" href="/trips" onclick="gtag('event','hero_turak')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>See where you can join</a>
+      <a class="gomb masod g2-d" href="#letoltes" onclick="gtag('event','hero_ablak')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="M12 14v4"/><path d="M10 16h4"/></svg>Say when and where you&#x27;ll be</a>
+      <a class="gomb masod g2-a" href="https://play.google.com/store/apps/details?id=com.aihoy.app&amp;utm_source=web&amp;utm_medium=fooldal&amp;utm_campaign=hero" onclick="trackPlay('hero')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="M12 14v4"/><path d="M10 16h4"/></svg>Say when and where you&#x27;ll be</a>
+      <a class="gomb masod g2-i" href="https://apps.apple.com/app/id6840762280" rel="noopener" onclick="trackAppStore('hero')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="M12 14v4"/><path d="M10 16h4"/></svg>Say when and where you&#x27;ll be</a>
     </div>
     <div class="hos-tenyek"><span>Free</span><span>No ads</span><span>7 languages</span><span>Zero commission</span></div>
   </div>
@@ -324,7 +342,7 @@ html.is-ios .ios-box{box-shadow:0 0 0 2px var(--acc)}
 </section>
 
 <section class="blokk" id="mit-tud">
-  <div class="blokk-fej"><h2>What the app does</h2><p><span class="v">A boat day is one day out of eight. Aihoy! finds you company for the rest too.</span><span class="f">A big tour is a day or two of your holiday. Aihoy! finds you company for the rest too.</span></p></div>
+  <div class="blokk-fej"><h2>What the app does</h2><p class="fej-mondat">Everything&#x27;s easier in good company. Don&#x27;t scroll all day — a few minutes of Aihoy! is enough.</p><p><span class="v">A boat day is one day out of eight. Aihoy! finds you company for the rest too.</span><span class="f">A big tour is a day or two of your holiday. Aihoy! finds you company for the rest too.</span></p></div>
   <p class="lapoz-jel">Swipe for more →</p>
   <div class="csempe-racs">
       <div class="csempe">

@@ -13,7 +13,7 @@
 // Minden felhasználói szöveg az esc()-en megy át.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { esc, clip, icon, activityLabel, modeLabel, plainLabel, PLAY_URL } from './_shared.js';
+import { esc, clip, icon, activityLabel, modeLabel, plainLabel, mapUrl, PLAY_URL } from './_shared.js';
 
 // iPhone: az App Store-link (2026-12-10 óta kint van az iOS-app).
 export const APP_STORE_URL = 'https://apps.apple.com/app/id6840762280';
@@ -41,6 +41,7 @@ const SZ = {
     hiba: 'Most nem érjük el a listát. Próbáld újra pár perc múlva.',
     elozo: '← Előző', kovetkezo: 'Következő →',
     szabadHely: (n) => `${n} szabad hely`, betelt: 'Betelt', elindult: 'Már elindult',
+    megy: (g, f) => `${g} fő már megy · ${f} szabad hely`, terkep: 'Megnyitás térképen',
     rugalmas: (n) => `${n} napos, rugalmas időpont`, szervezo: 'Szervező',
     perHajo: '/ hajó', perFo: '/ fő', perJarmu: '/ jármű', perCsoport: 'a csoportnak',
     sajatKoltseg: 'Saját költségen · útitársat keres',
@@ -76,6 +77,7 @@ const SZ = {
     hiba: "We can't reach the list right now. Please try again in a few minutes.",
     elozo: '← Previous', kovetkezo: 'Next →',
     szabadHely: (n) => (n === 1 ? '1 seat left' : `${n} seats left`), betelt: 'Full', elindult: 'Already started',
+    megy: (g, f) => `${g} already going · ${f === 1 ? '1 seat left' : `${f} seats left`}`, terkep: 'Open on the map',
     rugalmas: (n) => (n === 1 ? '1 day, flexible dates' : `${n} days, flexible dates`), szervezo: 'Host',
     perHajo: '/ boat', perFo: '/ person', perJarmu: '/ vehicle', perCsoport: 'for the group',
     sajatKoltseg: 'Pay your own way · looking for companions',
@@ -222,7 +224,16 @@ function kartya(sz, lang, tr) {
   // rugalmas időpontnál a start_date csak a legkorábbi indulás — ott nem „elindult”
   const elindult = !tr.rugalmas_napok && tr.start_date ? Date.parse(tr.start_date) < Date.now() : false;
   const tipus = modeLabel(lang, tr.trip_mode);
-  const hely = tr.destination || tr.indulas_nev || '';
+  // 241: indulás → cél külön; a cél neve térképlink (a cél a túra helye, nem az indulás)
+  const cel = String(tr.destination || '').trim();
+  // a kártyán az indulásból csak a település (a „Szeged, Mars tér” / „Szeged, Magyarország” első része)
+  const ind = String(tr.indulas_nev || '').split(',')[0].trim();
+  const celLink = cel
+    ? `<a class="tk-terkep" href="${esc(mapUrl(cel))}" target="_blank" rel="noopener" title="${esc(sz.terkep)}">${esc(clip(cel, 50))}</a>`
+    : '';
+  const helyHtml = cel && ind && ind.toLowerCase() !== cel.toLowerCase()
+    ? `${esc(clip(ind, 40))} → ${celLink}`
+    : cel ? celLink : esc(clip(ind, 60));
   const ar = arSor(sz, tr);
   const megj = arMegj(sz, tr);
   const jelek = [];
@@ -231,14 +242,18 @@ function kartya(sz, lang, tr) {
   if (tr.csak_nok) jelek.push(sz.nok);
   if (tr.license_required) jelek.push(sz.jelLic);
   if (Array.isArray(tr.languages) && tr.languages.length) jelek.push(tr.languages.join(' · '));
+  // 241: már menők = létszám − szabad hely (a szerver ugyanígy számol: elfogadott foglalások +
+  // külsősök + a szervező és a vele utazók). 0-nál nem írunk számot, csak a szabad helyet.
+  const megy = typeof tr.capacity === 'number' && typeof tr.free_seats === 'number'
+    ? Math.max(tr.capacity - tr.free_seats, 0) : 0;
   const hely_ = elindult
     ? sz.elindult
     : typeof tr.free_seats === 'number'
-      ? (tr.free_seats > 0 ? sz.szabadHely(tr.free_seats) : sz.betelt)
+      ? (tr.free_seats > 0 ? (megy > 0 ? sz.megy(megy, tr.free_seats) : sz.szabadHely(tr.free_seats)) : sz.betelt)
       : '';
   const ki = [tr.company_name, tr.organizer_name].filter(Boolean).map((x) => clip(x, 40)).join(' · ');
   return `
-  <a class="tk ${land ? 'tk-land' : ''}" href="/trip/${esc(tr.id)}">
+  <div class="tk ${land ? 'tk-land' : ''}">
     <div class="tk-kep">
       <div class="tk-nokep">${icon(land ? 'route' : 'anchor')}</div>
       ${tr.image_url
@@ -247,15 +262,15 @@ function kartya(sz, lang, tr) {
       <span class="tk-mod">${esc(land ? sz.foldJel : sz.vizJel)}${tipus ? ` · ${esc(tipus)}` : ''}</span>
     </div>
     <div class="tk-test">
-      <h3>${esc(clip(tr.title, 80))}</h3>
+      <h3><a class="tk-nyit" href="/trip/${esc(tr.id)}">${esc(clip(tr.title, 80))}</a></h3>
       <div class="tk-sor">${icon('calendar')}<span>${esc(idoszak(tr.start_date, tr.end_date))}${tr.rugalmas_napok ? ` · ${esc(sz.rugalmas(tr.rugalmas_napok))}` : ''}</span></div>
-      ${hely ? `<div class="tk-sor">${icon('pin')}<span>${esc(clip(hely, 60))}</span></div>` : ''}
+      ${helyHtml ? `<div class="tk-sor">${icon(cel && ind ? 'route' : 'pin')}<span>${helyHtml}</span></div>` : ''}
       ${hely_ ? `<div class="tk-sor">${icon('users')}<span>${esc(hely_)}</span></div>` : ''}
       ${ki ? `<div class="tk-sor">${icon(tr.company_name ? 'building' : 'user')}<span>${esc(ki)}</span></div>` : ''}
       ${ar ? `<div class="tk-ar">${esc(ar)}${megj ? `<small>${esc(megj)}</small>` : ''}</div>` : ''}
       ${jelek.length ? `<div class="tk-jelek">${jelek.map((j) => `<span>${esc(j)}</span>`).join('')}</div>` : ''}
     </div>
-  </a>`;
+  </div>`;
 }
 
 // ── Oldal ────────────────────────────────────────────────────────────────────
@@ -488,6 +503,12 @@ h2{font-family:'Fraunces',Georgia,serif;font-size:24px;color:#fff;margin-bottom:
 .tk{display:flex;flex-direction:column;background:var(--k);border:1px solid rgba(234,241,245,.09);border-radius:18px;overflow:hidden;
   text-decoration:none;transition:transform .15s,border-color .15s}
 .tk:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--acc) 50%,transparent)}
+.tk{position:relative}
+.tk-nyit{color:inherit;text-decoration:none}
+.tk-nyit::after{content:'';position:absolute;inset:0;z-index:1;border-radius:18px}
+.tk-nyit:focus-visible{outline:none}.tk:focus-within{border-color:var(--acc)}
+.tk-terkep{position:relative;z-index:2;color:inherit;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}
+.tk-terkep:hover{color:var(--acc)}
 .tk-land:hover{border-color:rgba(176,201,108,.55)}
 .tk-kep{position:relative;aspect-ratio:16/9;background:var(--k2)}
 .tk-kep img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}

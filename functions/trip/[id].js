@@ -9,7 +9,7 @@
 
 import {
   callRpc, esc, clip, fmtDateTime, renderPage, renderGone, storeUrl,
-  pickLang, t, modeLabel, icon, plainLabel, isLandMode,
+  pickLang, t, modeLabel, icon, plainLabel, isLandMode, fmtDate, mapUrl, leirasHtml,
 } from '../_shared.js';
 
 const UUID_RE =
@@ -34,7 +34,11 @@ export async function onRequestGet({ params, env, request }) {
   // Üres válasz = nincs ilyen túra, VAGY lejárt (end_date + 12 óra).
   if (!tr) return renderGone('trip', lang, request);
 
-  const when = fmtDateTime(tr.start_date);
+  // 241: rugalmas időpontnál a teljes ablak + a túra hossza (nem csak a legkorábbi indulás)
+  const flex = tr.rugalmas_napok && tr.end_date;
+  const when = flex
+    ? `${fmtDate(tr.start_date)} – ${fmtDate(tr.end_date)} · ${t(lang, 'tripFlexDays', { days: tr.rugalmas_napok })}`
+    : fmtDateTime(tr.start_date);
   const place = tr.port_name || tr.destination || '';
   const mode = modeLabel(lang, tr.trip_mode);
 
@@ -52,7 +56,8 @@ export async function onRequestGet({ params, env, request }) {
   // Az időzóna-pontatlanságot (a start_date a helyszín faliórája UTC-nek
   // álcázva) NEM javítjuk ki itt: ha a weboldal más eredményre jutna, mint az
   // app, az rosszabb lenne, mint maga a pontatlanság.
-  const started = tr.start_date
+  // 241: rugalmas időpontnál a start_date csak a legkorábbi indulás — ott nem „elindult”
+  const started = tr.start_date && !flex
     ? Date.parse(tr.start_date) < Date.now()
     : false;
 
@@ -144,15 +149,31 @@ export async function onRequestGet({ params, env, request }) {
     tags.push({ ico: 'languages', text: tr.languages.join(', ') });
   }
 
+  // A sor értéke sima szöveg (esc-en megy át), vagy { html } — csak az itt összerakott, már
+  // escape-elt jelöléshez (241: térképlink).
   const rows = [];
   if (when) rows.push(['calendar', when]);
-  // 164 (98): közös indulás — ha a túra nem a kezdőpontból indul (pl. „Szeged, Mars tér”)
-  if (tr.indulas_nev) {
-    rows.push(['route', `${t(lang, 'tripRouteDeparture')}: ${clip(tr.indulas_nev, 80)}`]);
+  // 241: indulás → cél, a cél neve térképlink. A cél a túra célpontja (destination), nem az indulás.
+  const cel = String(tr.destination || '').trim();
+  const ind = String(tr.indulas_nev || '').trim();
+  const celLink = cel
+    ? `<a class="map" href="${esc(mapUrl(cel))}" target="_blank" rel="noopener" title="${esc(t(lang, 'tripOnMap'))}">${esc(clip(cel, 80))}</a>`
+    : '';
+  if (cel && ind && ind.toLowerCase() !== cel.toLowerCase()) {
+    rows.push(['route', { html: `${esc(clip(ind, 80))} → ${celLink}` }]);
+  } else if (ind) {
+    // 164 (98): közös indulás — ha a túra nem a kezdőpontból indul (pl. „Szeged, Mars tér”)
+    rows.push(['route', `${t(lang, 'tripRouteDeparture')}: ${clip(ind, 80)}`]);
   }
-  // A port_name szabad szöveg, néha nagyon hosszú — a kártyán rövidítjük,
-  // a teljes szöveg úgyis ott van a leírásban.
-  if (place) rows.push(['compass', clip(place, 90)]);
+  if (cel && !ind) rows.push(['pin', { html: celLink }]);
+  // A port_name (találkozási pont) szabad szöveg, néha nagyon hosszú — rövidítjük, a teljes
+  // szöveg úgyis ott van a leírásban. Ha ugyanaz, mint a cél vagy az indulás, nem ismételjük.
+  const pont = String(tr.port_name || '').trim();
+  if (pont && ![cel, ind].some((x) => x && x.toLowerCase() === pont.toLowerCase())) {
+    rows.push(['compass', clip(pont, 90)]);
+  } else if (!pont && !cel && place) {
+    rows.push(['compass', clip(place, 90)]);
+  }
   // 164 (98): végpont — ha a túra máshol ér véget
   if (tr.vegpont_nev) {
     rows.push(['flag', `${t(lang, 'tripEndPoint')}: ${clip(tr.vegpont_nev, 80)}`]);
@@ -162,10 +183,15 @@ export async function onRequestGet({ params, env, request }) {
     // enged rá foglalni (blocked = isPast || isFull).
     rows.push(['flag', t(lang, 'tripStarted')]);
   } else if (typeof tr.free_seats === 'number') {
+    // 241: már menők = létszám − szabad hely (elfogadott foglalások + külsősök + a szervező és a
+    // vele utazók). Ha 0, nem írunk számot: marad a „N szabad hely a M főből”.
+    const megy = typeof tr.capacity === 'number' ? Math.max(tr.capacity - tr.free_seats, 0) : 0;
     rows.push([
       'users',
       tr.free_seats > 0
-        ? t(lang, 'tripFreeSeats', { free: tr.free_seats, cap: tr.capacity ?? '?' })
+        ? megy > 0
+          ? t(lang, 'tripGoingFree', { going: megy, free: tr.free_seats })
+          : t(lang, 'tripFreeSeats', { free: tr.free_seats, cap: tr.capacity ?? '?' })
         : t(lang, 'tripFull'),
     ]);
   }
@@ -195,7 +221,7 @@ export async function onRequestGet({ params, env, request }) {
           ${rows
             .map(
               ([ico, val]) =>
-                `<div class="row"><span class="ico">${icon(ico)}</span><span class="val">${esc(val)}</span></div>`
+                `<div class="row"><span class="ico">${icon(ico)}</span><span class="val">${typeof val === 'object' && val ? val.html : esc(val)}</span></div>`
             )
             .join('')}
         </div>
@@ -205,7 +231,7 @@ export async function onRequestGet({ params, env, request }) {
             ? `<div class="desc"><strong>${esc(t(lang, 'tripRouteTravel'))}:</strong> ${esc(tr.utazas_leiras)}</div>`
             : ''
         }
-        ${tr.description ? `<div class="desc">${esc(tr.description)}</div>` : ''}
+        ${tr.description ? `<div class="desc fmt">${leirasHtml(tr.description)}</div>` : ''}
         ${
           tags.length
             ? `<div class="tags">${tags.map((x) => typeof x === 'string'

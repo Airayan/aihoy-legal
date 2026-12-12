@@ -102,6 +102,8 @@ const DICT = {
     tripStartedShort: 'Már elindult',
     tripFreeSeats: '{free} szabad hely a {cap} főből',
     tripFreeSeatsShort: '{free} szabad hely',
+    // 241: már menők, rugalmas ablak, térkép
+    tripGoingFree: '{going} fő már megy · {free} szabad hely', tripFlexDays: '{days} napos, rugalmas időpont', tripOnMap: 'Megnyitás térképen',
     tripFull: 'Betelt',
     tripOrganizer: 'Szervező: {name}',
     tripPerBoat: '/ hajó',
@@ -162,6 +164,8 @@ const DICT = {
     tripStartedShort: 'Already departed',
     tripFreeSeats: '{free} seats left of {cap}',
     tripFreeSeatsShort: '{free} seats left',
+    // 241: már menők, rugalmas ablak, térkép
+    tripGoingFree: '{going} already going · {free} seats left', tripFlexDays: '{days} days, flexible dates', tripOnMap: 'Open on the map',
     tripFull: 'Fully booked',
     tripOrganizer: 'Organizer: {name}',
     tripPerBoat: '/ boat',
@@ -222,6 +226,8 @@ const DICT = {
     tripStartedShort: 'Već krenuo',
     tripFreeSeats: '{free} slobodnih mjesta od {cap}',
     tripFreeSeatsShort: '{free} slobodnih mjesta',
+    // 241: már menők, rugalmas ablak, térkép
+    tripGoingFree: 'Već idu: {going} · {free} slobodnih mjesta', tripFlexDays: '{days} dana, fleksibilan termin', tripOnMap: 'Otvori na karti',
     tripFull: 'Popunjeno',
     tripOrganizer: 'Organizator: {name}',
     tripPerBoat: '/ brod',
@@ -282,6 +288,8 @@ const DICT = {
     tripStartedShort: 'Έχει ήδη ξεκινήσει',
     tripFreeSeats: '{free} ελεύθερες θέσεις από {cap}',
     tripFreeSeatsShort: '{free} ελεύθερες θέσεις',
+    // 241: már menők, rugalmas ablak, térkép
+    tripGoingFree: 'Ήδη πηγαίνουν: {going} · {free} ελεύθερες θέσεις', tripFlexDays: '{days} ημέρες, ευέλικτες ημερομηνίες', tripOnMap: 'Άνοιγμα στον χάρτη',
     tripFull: 'Πλήρες',
     tripOrganizer: 'Διοργανωτής: {name}',
     tripPerBoat: '/ σκάφος',
@@ -342,6 +350,8 @@ const DICT = {
     tripStartedShort: 'Już wypłynął',
     tripFreeSeats: '{free} wolnych miejsc z {cap}',
     tripFreeSeatsShort: '{free} wolnych miejsc',
+    // 241: már menők, rugalmas ablak, térkép
+    tripGoingFree: 'Już jadą: {going} · {free} wolnych miejsc', tripFlexDays: '{days} dni, elastyczny termin', tripOnMap: 'Otwórz na mapie',
     tripFull: 'Komplet',
     tripOrganizer: 'Organizator: {name}',
     tripPerBoat: '/ łódź',
@@ -402,6 +412,8 @@ const DICT = {
     tripStartedShort: 'Bereits gestartet',
     tripFreeSeats: '{free} freie Plätze von {cap}',
     tripFreeSeatsShort: '{free} freie Plätze',
+    // 241: már menők, rugalmas ablak, térkép
+    tripGoingFree: 'Schon dabei: {going} · {free} freie Plätze', tripFlexDays: '{days} Tage, flexibler Termin', tripOnMap: 'Auf der Karte öffnen',
     tripFull: 'Ausgebucht',
     tripOrganizer: 'Veranstalter: {name}',
     tripPerBoat: '/ Boot',
@@ -462,6 +474,8 @@ const DICT = {
     tripStartedShort: 'Già partita',
     tripFreeSeats: '{free} posti liberi su {cap}',
     tripFreeSeatsShort: '{free} posti liberi',
+    // 241: már menők, rugalmas ablak, térkép
+    tripGoingFree: 'Già iscritti: {going} · {free} posti liberi', tripFlexDays: '{days} giorni, date flessibili', tripOnMap: 'Apri sulla mappa',
     tripFull: 'Al completo',
     tripOrganizer: 'Organizzatore: {name}',
     tripPerBoat: '/ barca',
@@ -606,6 +620,34 @@ export function esc(s) {
     .replace(/'/g, '&#39;');
 }
 
+/**
+ * 241: a túraleírás KÖNNYŰ formázása — ugyanaz a jelölés, mint az appban (leiras_formazas.dart):
+ *   „# ” sor elején = nagy cím · „## ” = kisebb cím · „- ” vagy „• ” = felsorolás · **szöveg** = félkövér.
+ * Előbb MINDENT escape-elünk, és csak utána rakjuk rá a saját, fix jelöléseinket — a szervező szövegéből
+ * így semmilyen HTML nem juthat át. Ami nem jelölés, az sima szöveg marad (a régi leírások változatlanok).
+ */
+export function leirasHtml(text) {
+  const sorok = String(text || '').replace(/\r\n?/g, '\n').split('\n');
+  const kiemel = (x) => esc(x).replace(/\*\*(\S(?:[^*]*?\S)?)\*\*/g, '<strong>$1</strong>');
+  const ki = [];
+  let bek = [];
+  let lista = [];
+  const zarBek = () => { if (bek.length) { ki.push(`<p>${bek.join('<br>')}</p>`); bek = []; } };
+  const zarLista = () => { if (lista.length) { ki.push(`<ul>${lista.map((l) => `<li>${l}</li>`).join('')}</ul>`); lista = []; } };
+  for (const nyers of sorok) {
+    const sor = nyers.replace(/\s+$/, '');
+    let m;
+    if (!sor.trim()) { zarBek(); zarLista(); continue; }
+    if ((m = sor.match(/^##\s+(.+)$/))) { zarBek(); zarLista(); ki.push(`<div class="d-h2">${kiemel(m[1])}</div>`); continue; }
+    if ((m = sor.match(/^#\s+(.+)$/))) { zarBek(); zarLista(); ki.push(`<div class="d-h1">${kiemel(m[1])}</div>`); continue; }
+    if ((m = sor.match(/^\s*[-•]\s+(.+)$/))) { zarBek(); lista.push(kiemel(m[1])); continue; }
+    zarLista();
+    bek.push(kiemel(sor));
+  }
+  zarBek(); zarLista();
+  return ki.join('');
+}
+
 /** Szöveg rövidítése szóhatáron — OG-leíráshoz és alcímhez. */
 export function clip(s, max) {
   if (!s) return '';
@@ -660,6 +702,14 @@ const ICONS = {
   route: '<circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/>',
   anchor: '<path d="M12 22V8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/><circle cx="12" cy="5" r="3"/>',
 };
+
+/**
+ * 241: térkép-link egy HELYNÉVRE (nem koordinátára — a koordináta a weben nem megy ki).
+ * A Google Térkép keresője nyílik a névvel; a felhasználó szövege URL-kódolva megy.
+ */
+export function mapUrl(place) {
+  return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(String(place || '').trim());
+}
 
 /** Ikon inline SVG-ként. Ismeretlen név → üres string. */
 export function icon(name) {
@@ -719,6 +769,8 @@ const CSS = `
   .row{display:flex;gap:12px;font-size:15px;align-items:flex-start}
   .row .ico{width:20px;height:22px;flex:none;display:flex;align-items:center;justify-content:center;color:#3BAE9F}
   .row .val{flex:1}
+  .row .val a.map{color:inherit;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}
+  .row .val a.map:hover{color:#3BAE9F}
   .ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
   .price{
     background:#0E1C30;border:1px solid rgba(234,241,245,.09);border-radius:14px;
@@ -730,6 +782,14 @@ const CSS = `
     color:rgba(234,241,245,.82);font-size:14.5px;white-space:pre-wrap;
     border-top:1px solid rgba(234,241,245,.09);padding-top:16px;margin-bottom:4px;
   }
+  /* 241: formázott leírás */
+  .desc.fmt{white-space:normal}
+  .desc.fmt p{margin:0 0 10px}
+  .desc.fmt strong{color:#fff;font-weight:600}
+  .desc.fmt .d-h1{font-family:'Fraunces',Georgia,serif;font-size:20px;font-weight:700;color:#fff;line-height:1.25;margin:6px 0 8px}
+  .desc.fmt .d-h2{font-size:16px;font-weight:600;color:#fff;margin:4px 0 6px}
+  .desc.fmt ul{margin:0 0 10px 20px}
+  .desc.fmt li{margin:2px 0}
   .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
   .tag{
     display:inline-flex;align-items:center;gap:6px;
