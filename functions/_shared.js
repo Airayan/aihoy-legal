@@ -88,12 +88,12 @@ const DICT = {
     goneTitleWindow: 'Ez a megosztás már nem elérhető',
     goneBody: 'Lehet, hogy lezajlott, vagy a megosztást visszavonták. Az aktuális programokat az appban találod.',
     goneCta: 'Aihoy! letöltése',
-    gonePageTitle: 'Már nem elérhető — Aihoy!',
+    gonePageTitle: 'Már nem elérhető | Aihoy!',
     brandTagline: 'Vitorlázás, legénység, útitársak a Mediterráneumban és az Adrián.',
     // ── utazási ablak ──
     windowWho: '{name} utazása',
     windowWhoFallback: 'Utazás',
-    windowSub: 'Utazási ablak — ki lesz ott ugyanakkor?',
+    windowSub: 'Utazási ablak: ki lesz ott ugyanakkor?',
     windowCta: 'Csatlakozom az Aihoy!-hoz',
     windowCtaNote: 'Az appban látod, ki lesz még ott ugyanekkor.',
     windowOgFallback: 'Nézd meg az Aihoy!-ban.',
@@ -108,7 +108,7 @@ const DICT = {
     tripOrganizer: 'Szervező: {name}',
     tripPerBoat: '/ hajó',
     tripOwnCost: "Saját költségen",
-    tripOwnCostNote: "Nincs részvételi díj — a szervező útitársat keres, mindenki a saját költségeit fizeti.",
+    tripOwnCostNote: "Nincs részvételi díj: a szervező útitársat keres, mindenki a saját költségeit fizeti.",
     tripPerPersonNote: 'kb. {price} {sign}/fő teljes hajó esetén',
     tripPerPersonShort: 'kb. {price} {sign}/fő',
     tripCtaOpen: 'Megnyitás az Aihoy! appban',
@@ -117,10 +117,10 @@ const DICT = {
     tripCtaStartedNote: 'Erre a túrára már nem lehet jelentkezni.',
     tripFromPerPerson: '{price} {sign}/fő-től',
     tripFromPerPersonShort: '{price} {sign}/fő-től',
-    tripTieredNote: 'A hajó díja a létszámtól függ — ez a legkedvezőbb, teli hajós ár.',
+    tripTieredNote: 'A hajó díja a létszámtól függ: ez a legkedvezőbb, teli hajós ár.',
     tripPerVehicle: '/ jármű', tripPerPersonUnit: '/ fő', tripPerGroup: '/ csoport',
     tripPerPersonNoteLand: 'kb. {price} {sign}/fő teljes létszámnál',
-    tripTieredNoteLand: 'Az ár a létszámtól függ — ez a legkedvezőbb, teljes létszámos ár.',
+    tripTieredNoteLand: 'Az ár a létszámtól függ: ez a legkedvezőbb, teljes létszámos ár.',
     // 164 (98): jármű-keret, minimumlétszám, útvonal — az app szövegeivel egyezően
     tripMaxVehicles: 'legfeljebb {count} jármű', tripStartsFrom: 'indul {count} főtől',
     tripRouteDeparture: 'Közös indulás', tripEndPoint: 'Végpont', tripRouteTravel: 'Odaút / hazaút',
@@ -152,11 +152,11 @@ const DICT = {
     goneTitleWindow: 'This share is no longer available',
     goneBody: 'It may have already taken place, or the share was revoked. You can find current plans in the app.',
     goneCta: 'Download Aihoy!',
-    gonePageTitle: 'No longer available — Aihoy!',
+    gonePageTitle: 'No longer available | Aihoy!',
     brandTagline: 'Sailing, crew and travel companions across the Mediterranean and the Adriatic.',
     windowWho: "{name}'s trip",
     windowWhoFallback: 'Travel plan',
-    windowSub: 'Travel window — who else will be there?',
+    windowSub: 'Travel window: who else will be there?',
     windowCta: 'Join Aihoy!',
     windowCtaNote: 'See in the app who else will be around at the same time.',
     windowOgFallback: 'Take a look on Aihoy!',
@@ -170,7 +170,7 @@ const DICT = {
     tripOrganizer: 'Organizer: {name}',
     tripPerBoat: '/ boat',
     tripOwnCost: "Pay your own way",
-    tripOwnCostNote: "No fee — the organizer is looking for travel companions; everyone pays their own costs.",
+    tripOwnCostNote: "No fee: the organizer is looking for travel companions; everyone pays their own costs.",
     tripPerPersonNote: 'approx. {price} {sign}/person with a full boat',
     tripPerPersonShort: 'approx. {price} {sign}/person',
     tripCtaOpen: 'Open in the Aihoy! app',
@@ -179,10 +179,10 @@ const DICT = {
     tripCtaStartedNote: 'This trip can no longer be booked.',
     tripFromPerPerson: 'from {price} {sign}/person',
     tripFromPerPersonShort: 'from {price} {sign}/person',
-    tripTieredNote: 'The boat fee depends on how many of you there are — this is the best case, with a full boat.',
+    tripTieredNote: 'The boat fee depends on how many of you there are: this is the best case, with a full boat.',
     tripPerVehicle: '/ vehicle', tripPerPersonUnit: '/ person', tripPerGroup: '/ group',
     tripPerPersonNoteLand: 'approx. {price} {sign}/person with a full group',
-    tripTieredNoteLand: 'The price depends on group size — this is the best rate, with a full group.',
+    tripTieredNoteLand: 'The price depends on group size: this is the best rate, with a full group.',
     // 164 (98): jármű-keret, minimumlétszám, útvonal — az app szövegeivel egyezően
     tripMaxVehicles: 'vehicles: max. {count}', tripStartsFrom: 'min. group: {count}',
     tripRouteDeparture: 'Setting off together', tripEndPoint: 'End point', tripRouteTravel: 'Getting there / back',
@@ -214,11 +214,11 @@ const DICT = {
     goneTitleWindow: 'Ovo dijeljenje više nije dostupno',
     goneBody: 'Možda je već prošao ili je dijeljenje povučeno. Aktualne planove pronađi u aplikaciji.',
     goneCta: 'Preuzmi Aihoy!',
-    gonePageTitle: 'Više nije dostupno — Aihoy!',
+    gonePageTitle: 'Više nije dostupno | Aihoy!',
     brandTagline: 'Jedrenje, posada i suputnici na Mediteranu i Jadranu.',
-    windowWho: 'Putovanje — {name}',
+    windowWho: 'Putovanje · {name}',
     windowWhoFallback: 'Putovanje',
-    windowSub: 'Putni prozor — tko će još biti ondje?',
+    windowSub: 'Putni prozor: tko će još biti ondje?',
     windowCta: 'Pridružujem se Aihoy!',
     windowCtaNote: 'U aplikaciji vidiš tko će još biti ondje u isto vrijeme.',
     windowOgFallback: 'Pogledaj na Aihoy!',
@@ -232,7 +232,7 @@ const DICT = {
     tripOrganizer: 'Organizator: {name}',
     tripPerBoat: '/ brod',
     tripOwnCost: "Svatko plaća svoje",
-    tripOwnCostNote: "Bez naknade — organizator traži suputnike, svatko plaća svoje troškove.",
+    tripOwnCostNote: "Bez naknade: organizator traži suputnike, svatko plaća svoje troškove.",
     tripPerPersonNote: 'cca. {price} {sign}/osobi uz puni brod',
     tripPerPersonShort: 'cca. {price} {sign}/osobi',
     tripCtaOpen: 'Otvori u Aihoy! aplikaciji',
@@ -241,10 +241,10 @@ const DICT = {
     tripCtaStartedNote: 'Na ovaj izlet više se nije moguće prijaviti.',
     tripFromPerPerson: 'od {price} {sign}/os.',
     tripFromPerPersonShort: 'od {price} {sign}/os.',
-    tripTieredNote: 'Cijena broda ovisi o broju putnika — ovo je najpovoljnija cijena, uz pun brod.',
+    tripTieredNote: 'Cijena broda ovisi o broju putnika: ovo je najpovoljnija cijena, uz pun brod.',
     tripPerVehicle: '/ vozilo', tripPerPersonUnit: '/ osoba', tripPerGroup: '/ grupa',
     tripPerPersonNoteLand: 'cca. {price} {sign}/osobi uz punu grupu',
-    tripTieredNoteLand: 'Cijena ovisi o broju osoba — ovo je najpovoljnija cijena, uz punu grupu.',
+    tripTieredNoteLand: 'Cijena ovisi o broju osoba: ovo je najpovoljnija cijena, uz punu grupu.',
     // 164 (98): jármű-keret, minimumlétszám, útvonal — az app szövegeivel egyezően
     tripMaxVehicles: 'vozila: najviše {count}', tripStartsFrom: 'najmanje sudionika: {count}',
     tripRouteDeparture: 'Zajednički polazak', tripEndPoint: 'Završna točka', tripRouteTravel: 'Put tamo / natrag',
@@ -276,11 +276,11 @@ const DICT = {
     goneTitleWindow: 'Αυτή η κοινοποίηση δεν είναι πλέον διαθέσιμη',
     goneBody: 'Μπορεί να έχει ήδη πραγματοποιηθεί ή η κοινοποίηση να ανακλήθηκε. Θα βρεις τα τρέχοντα προγράμματα στην εφαρμογή.',
     goneCta: 'Κατέβασε το Aihoy!',
-    gonePageTitle: 'Μη διαθέσιμο πλέον — Aihoy!',
+    gonePageTitle: 'Μη διαθέσιμο πλέον | Aihoy!',
     brandTagline: 'Ιστιοπλοΐα, πλήρωμα και συνταξιδιώτες στη Μεσόγειο και την Αδριατική.',
     windowWho: 'Το ταξίδι του/της {name}',
     windowWhoFallback: 'Ταξίδι',
-    windowSub: 'Ταξιδιωτικό παράθυρο — ποιος άλλος θα είναι εκεί;',
+    windowSub: 'Ταξιδιωτικό παράθυρο: ποιος άλλος θα είναι εκεί;',
     windowCta: 'Μπαίνω στο Aihoy!',
     windowCtaNote: 'Στην εφαρμογή βλέπεις ποιος άλλος θα βρίσκεται εκεί την ίδια περίοδο.',
     windowOgFallback: 'Ρίξε μια ματιά στο Aihoy!',
@@ -294,7 +294,7 @@ const DICT = {
     tripOrganizer: 'Διοργανωτής: {name}',
     tripPerBoat: '/ σκάφος',
     tripOwnCost: "Ο καθένας πληρώνει τα δικά του",
-    tripOwnCostNote: "Χωρίς χρέωση — ο διοργανωτής αναζητά συνταξιδιώτες· ο καθένας πληρώνει τα δικά του έξοδα.",
+    tripOwnCostNote: "Χωρίς χρέωση: ο διοργανωτής αναζητά συνταξιδιώτες· ο καθένας πληρώνει τα δικά του έξοδα.",
     tripPerPersonNote: 'περίπου {price} {sign}/άτομο με πλήρες σκάφος',
     tripPerPersonShort: 'περίπου {price} {sign}/άτομο',
     tripCtaOpen: 'Άνοιγμα στην εφαρμογή Aihoy!',
@@ -303,10 +303,10 @@ const DICT = {
     tripCtaStartedNote: 'Δεν είναι πλέον δυνατή η κράτηση σε αυτή την εκδρομή.',
     tripFromPerPerson: 'από {price} {sign}/άτομο',
     tripFromPerPersonShort: 'από {price} {sign}/άτομο',
-    tripTieredNote: 'Η τιμή του σκάφους εξαρτάται από τον αριθμό των ατόμων — αυτή είναι η καλύτερη τιμή, με πλήρες σκάφος.',
+    tripTieredNote: 'Η τιμή του σκάφους εξαρτάται από τον αριθμό των ατόμων: αυτή είναι η καλύτερη τιμή, με πλήρες σκάφος.',
     tripPerVehicle: '/ όχημα', tripPerPersonUnit: '/ άτομο', tripPerGroup: '/ ομάδα',
     tripPerPersonNoteLand: 'περίπου {price} {sign}/άτομο με πλήρη ομάδα',
-    tripTieredNoteLand: 'Η τιμή εξαρτάται από τον αριθμό των ατόμων — αυτή είναι η καλύτερη τιμή, με πλήρη ομάδα.',
+    tripTieredNoteLand: 'Η τιμή εξαρτάται από τον αριθμό των ατόμων: αυτή είναι η καλύτερη τιμή, με πλήρη ομάδα.',
     // 164 (98): jármű-keret, minimumlétszám, útvonal — az app szövegeivel egyezően
     tripMaxVehicles: 'οχήματα: έως {count}', tripStartsFrom: 'ελάχιστη συμμετοχή: {count}',
     tripRouteDeparture: 'Κοινή αναχώρηση', tripEndPoint: 'Σημείο λήξης', tripRouteTravel: 'Μετάβαση / επιστροφή',
@@ -338,11 +338,11 @@ const DICT = {
     goneTitleWindow: 'To udostępnienie nie jest już dostępne',
     goneBody: 'Mógł się już odbyć albo udostępnienie zostało wycofane. Aktualne plany znajdziesz w aplikacji.',
     goneCta: 'Pobierz Aihoy!',
-    gonePageTitle: 'Już niedostępne — Aihoy!',
+    gonePageTitle: 'Już niedostępne | Aihoy!',
     brandTagline: 'Żeglarstwo, załoga i towarzysze podróży na Morzu Śródziemnym i Adriatyku.',
-    windowWho: 'Podróż — {name}',
+    windowWho: 'Podróż · {name}',
     windowWhoFallback: 'Podróż',
-    windowSub: 'Okno podróży — kto jeszcze tam będzie?',
+    windowSub: 'Okno podróży: kto jeszcze tam będzie?',
     windowCta: 'Dołączam do Aihoy!',
     windowCtaNote: 'W aplikacji zobaczysz, kto jeszcze będzie tam w tym samym czasie.',
     windowOgFallback: 'Zobacz w Aihoy!',
@@ -356,7 +356,7 @@ const DICT = {
     tripOrganizer: 'Organizator: {name}',
     tripPerBoat: '/ łódź',
     tripOwnCost: "Każdy płaci za siebie",
-    tripOwnCostNote: "Bez opłat — organizator szuka towarzyszy podróży, każdy płaci za siebie.",
+    tripOwnCostNote: "Bez opłat: organizator szuka towarzyszy podróży, każdy płaci za siebie.",
     tripPerPersonNote: 'ok. {price} {sign}/os. przy pełnej łodzi',
     tripPerPersonShort: 'ok. {price} {sign}/os.',
     tripCtaOpen: 'Otwórz w aplikacji Aihoy!',
@@ -365,10 +365,10 @@ const DICT = {
     tripCtaStartedNote: 'Na ten rejs nie można się już zapisać.',
     tripFromPerPerson: 'od {price} {sign}/os.',
     tripFromPerPersonShort: 'od {price} {sign}/os.',
-    tripTieredNote: 'Cena łodzi zależy od liczby osób — to najkorzystniejsza cena, przy pełnej łodzi.',
+    tripTieredNote: 'Cena łodzi zależy od liczby osób: to najkorzystniejsza cena, przy pełnej łodzi.',
     tripPerVehicle: '/ pojazd', tripPerPersonUnit: '/ osoba', tripPerGroup: '/ grupa',
     tripPerPersonNoteLand: 'ok. {price} {sign}/os. przy pełnej grupie',
-    tripTieredNoteLand: 'Cena zależy od liczby osób — to najkorzystniejsza stawka, przy pełnej grupie.',
+    tripTieredNoteLand: 'Cena zależy od liczby osób: to najkorzystniejsza stawka, przy pełnej grupie.',
     // 164 (98): jármű-keret, minimumlétszám, útvonal — az app szövegeivel egyezően
     tripMaxVehicles: 'pojazdy: maks. {count}', tripStartsFrom: 'min. uczestników: {count}',
     tripRouteDeparture: 'Wspólny wyjazd', tripEndPoint: 'Punkt końcowy', tripRouteTravel: 'Dojazd / powrót',
@@ -400,11 +400,11 @@ const DICT = {
     goneTitleWindow: 'Diese Freigabe ist nicht mehr verfügbar',
     goneBody: 'Sie hat vielleicht schon stattgefunden, oder die Freigabe wurde zurückgezogen. Aktuelle Programme findest du in der App.',
     goneCta: 'Aihoy! herunterladen',
-    gonePageTitle: 'Nicht mehr verfügbar — Aihoy!',
+    gonePageTitle: 'Nicht mehr verfügbar | Aihoy!',
     brandTagline: 'Segeln, Crew und Reisebegleitung im Mittelmeer und in der Adria.',
     windowWho: 'Reise von {name}',
     windowWhoFallback: 'Reise',
-    windowSub: 'Reisefenster — wer ist zur gleichen Zeit dort?',
+    windowSub: 'Reisefenster: wer ist zur gleichen Zeit dort?',
     windowCta: 'Ich mache bei Aihoy! mit',
     windowCtaNote: 'In der App siehst du, wer sonst noch zur gleichen Zeit dort ist.',
     windowOgFallback: 'Schau es dir auf Aihoy! an.',
@@ -418,7 +418,7 @@ const DICT = {
     tripOrganizer: 'Veranstalter: {name}',
     tripPerBoat: '/ Boot',
     tripOwnCost: "Auf eigene Kosten",
-    tripOwnCostNote: "Keine Gebühr — der Organisator sucht Reisebegleitung, jeder zahlt seine eigenen Kosten.",
+    tripOwnCostNote: "Keine Gebühr: der Organisator sucht Reisebegleitung, jeder zahlt seine eigenen Kosten.",
     tripPerPersonNote: 'ca. {price} {sign}/Person bei vollem Boot',
     tripPerPersonShort: 'ca. {price} {sign}/Person',
     tripCtaOpen: 'In der Aihoy!-App öffnen',
@@ -427,10 +427,10 @@ const DICT = {
     tripCtaStartedNote: 'Für diese Tour ist keine Anmeldung mehr möglich.',
     tripFromPerPerson: 'ab {price} {sign}/Person',
     tripFromPerPersonShort: 'ab {price} {sign}/Person',
-    tripTieredNote: 'Der Bootspreis hängt von der Personenzahl ab — das ist der günstigste Fall, bei vollem Boot.',
+    tripTieredNote: 'Der Bootspreis hängt von der Personenzahl ab: das ist der günstigste Fall, bei vollem Boot.',
     tripPerVehicle: '/ Fahrzeug', tripPerPersonUnit: '/ Person', tripPerGroup: '/ Gruppe',
     tripPerPersonNoteLand: 'ca. {price} {sign}/Person bei voller Gruppe',
-    tripTieredNoteLand: 'Der Preis hängt von der Gruppengröße ab — dies ist der günstigste Preis bei voller Gruppe.',
+    tripTieredNoteLand: 'Der Preis hängt von der Gruppengröße ab: dies ist der günstigste Preis bei voller Gruppe.',
     // 164 (98): jármű-keret, minimumlétszám, útvonal — az app szövegeivel egyezően
     tripMaxVehicles: 'Fahrzeuge: max. {count}', tripStartsFrom: 'Mindestteilnehmer: {count}',
     tripRouteDeparture: 'Gemeinsamer Start', tripEndPoint: 'Endpunkt', tripRouteTravel: 'Hin- / Rückreise',
@@ -462,11 +462,11 @@ const DICT = {
     goneTitleWindow: 'Questa condivisione non è più disponibile',
     goneBody: 'Potrebbe essersi già svolta, oppure la condivisione è stata revocata. Trovi i programmi attuali nell\'app.',
     goneCta: 'Scarica Aihoy!',
-    gonePageTitle: 'Non più disponibile — Aihoy!',
+    gonePageTitle: 'Non più disponibile | Aihoy!',
     brandTagline: 'Vela, equipaggio e compagni di viaggio nel Mediterraneo e nell\'Adriatico.',
     windowWho: 'Il viaggio di {name}',
     windowWhoFallback: 'Viaggio',
-    windowSub: 'Finestra di viaggio — chi altro ci sarà?',
+    windowSub: 'Finestra di viaggio: chi altro ci sarà?',
     windowCta: 'Mi unisco ad Aihoy!',
     windowCtaNote: "Nell'app vedi chi altro ci sarà nello stesso periodo.",
     windowOgFallback: 'Dai un\'occhiata su Aihoy!',
@@ -480,7 +480,7 @@ const DICT = {
     tripOrganizer: 'Organizzatore: {name}',
     tripPerBoat: '/ barca',
     tripOwnCost: "Ognuno paga per sé",
-    tripOwnCostNote: "Nessuna quota — l'organizzatore cerca compagni di viaggio, ognuno paga le proprie spese.",
+    tripOwnCostNote: "Nessuna quota: l'organizzatore cerca compagni di viaggio, ognuno paga le proprie spese.",
     tripPerPersonNote: 'circa {price} {sign}/persona a barca piena',
     tripPerPersonShort: 'circa {price} {sign}/persona',
     tripCtaOpen: "Apri nell'app Aihoy!",
@@ -489,10 +489,10 @@ const DICT = {
     tripCtaStartedNote: 'Non è più possibile iscriversi a questa gita.',
     tripFromPerPerson: 'da {price} {sign}/persona',
     tripFromPerPersonShort: 'da {price} {sign}/persona',
-    tripTieredNote: 'Il prezzo della barca dipende dal numero di persone — questo è il caso migliore, a barca piena.',
+    tripTieredNote: 'Il prezzo della barca dipende dal numero di persone: questo è il caso migliore, a barca piena.',
     tripPerVehicle: '/ veicolo', tripPerPersonUnit: '/ persona', tripPerGroup: '/ gruppo',
     tripPerPersonNoteLand: 'circa {price} {sign}/persona a gruppo completo',
-    tripTieredNoteLand: 'Il prezzo dipende dal numero di persone — questa è la tariffa migliore, a gruppo completo.',
+    tripTieredNoteLand: 'Il prezzo dipende dal numero di persone: questa è la tariffa migliore, a gruppo completo.',
     // 164 (98): jármű-keret, minimumlétszám, útvonal — az app szövegeivel egyezően
     tripMaxVehicles: 'veicoli: max. {count}', tripStartsFrom: 'minimo partecipanti: {count}',
     tripRouteDeparture: 'Partenza insieme', tripEndPoint: 'Punto di arrivo', tripRouteTravel: 'Andata / ritorno',
@@ -736,7 +736,7 @@ const CSS = `
     -webkit-font-smoothing:antialiased;
     line-height:1.55;min-height:100vh;
     display:flex;flex-direction:column;align-items:center;
-    padding:24px 16px 48px;position:relative;isolation:isolate;
+    padding:0 0 48px;position:relative;isolation:isolate;
   }
   /* Arculati fotósáv a lap tetején, lefelé a háttérbe olvad. */
   body::before{
@@ -745,25 +745,41 @@ const CSS = `
       linear-gradient(180deg,rgba(6,14,26,.55) 0%,rgba(6,14,26,.7) 55%,#0A1628 100%),
       url('/img/hero-1280.webp') center 40%/cover no-repeat;
   }
-  .wrap{width:100%;max-width:560px}
-  .brand{
-    display:flex;align-items:center;gap:10px;
-    font-family:'Fraunces',Georgia,serif;font-weight:900;font-size:22px;
-    letter-spacing:-.01em;color:#fff;
-    margin-bottom:22px;text-decoration:none;
-  }
-  .brand img{
-    width:34px;height:34px;border-radius:9px;display:block;flex:none;
-    border:1px solid rgba(234,241,245,.18);
-  }
-  .brand:hover span{text-decoration:underline}
+  .wrap{width:100%;max-width:592px;padding:24px 16px 0}
+  .fejlec{align-self:stretch}
+  /* 245: egységes fejléc, ugyanaz, mint a főoldalon */
+  html{--logo:url(/img/logo-fo-256.webp);--logo512:url(/img/logo-fo-512.webp);--nagylogo:url(/img/evszak-nyar-512.webp)}
+  html[data-evszak="tavasz"]{--nagylogo:url(/img/evszak-tavasz-512.webp)}
+  html[data-evszak="nyar"]{--nagylogo:url(/img/evszak-nyar-512.webp)}
+  html[data-evszak="osz"]{--nagylogo:url(/img/evszak-osz-512.webp)}
+  html[data-evszak="tel"]{--nagylogo:url(/img/evszak-tel-512.webp)}
+  html[data-mod="fold"]{--logo:var(--nagylogo);--logo512:var(--nagylogo)}
+  .fejlec{top:0;z-index:20;display:flex;align-items:center;gap:18px;padding:10px 22px;background:color-mix(in srgb,var(--bg,#0A1628) 86%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.07);font-family:'Outfit',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;line-height:1.6}
+  .brand{display:flex;align-items:center;gap:13px;font-family:'Archivo',system-ui,sans-serif;font-weight:800;font-size:23px;letter-spacing:-.02em;text-decoration:none;color:#fff;margin:0}
+  .brand-logo{width:68px;height:68px;flex:none;border-radius:17px;background:var(--logo) center/cover;transform:rotate(-4deg);border:2px solid rgba(255,255,255,.9);box-shadow:0 8px 22px rgba(0,0,0,.45);margin:-5px 0 -25px;transition:transform .25s}
+  .brand:hover .brand-logo{transform:rotate(0) scale(1.04)}
+  .fomenu{display:flex;gap:18px;margin-left:8px;font-size:15px}
+  .fomenu a{text-decoration:none;color:#C9D5DE;white-space:nowrap}
+  .fomenu a:hover,.fomenu a.akt{color:#fff}
+  .fomenu a.akt{font-weight:600;box-shadow:inset 0 -2px 0 var(--acc,#3BAE9F)}
+  .fej-jobb{margin-left:auto;display:flex;align-items:center;gap:10px}
+  .fej-jobb .nyelv{font-size:13.5px;font-weight:700;text-decoration:none;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 11px;color:#C9D5DE}
+  .fej-jobb .nyelv:hover{color:#fff}
+  @media (max-width:1020px){.fejlec{flex-wrap:wrap;row-gap:4px}.fomenu{order:3;width:100%;margin:0;gap:18px;font-size:14.5px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;padding-bottom:3px}.fomenu::-webkit-scrollbar{display:none}}
+  @media (max-width:700px){.fejlec{padding:9px 14px;gap:10px}.brand-logo{width:54px;height:54px;border-radius:14px;margin:-4px 0 -10px}}
+  .fejlec{position:sticky}
+  .logo-nagy{position:absolute;left:14px;top:calc(100% + 14px);width:300px;height:300px;border-radius:32px;background:#0A1628 var(--logo512) center/cover;border:3px solid #fff;box-shadow:0 30px 80px rgba(0,0,0,.6);opacity:0;visibility:hidden;transform:scale(.22) rotate(-4deg);transform-origin:40px -50px;transition:opacity .2s,transform .3s cubic-bezier(.2,.8,.2,1),visibility .3s;pointer-events:none;z-index:40}
+  @media (hover:hover){.fejlec:has(.brand-logo:hover) .logo-nagy{opacity:1;visibility:visible;transform:none}}
+  .fejlec.nyitva .logo-nagy{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+  .brand-logo{cursor:zoom-in}
+  @media (max-width:700px){.logo-nagy{left:10px;width:min(280px,78vw);height:min(280px,78vw)}}
   .card{
     background:#13233A;border:1px solid rgba(234,241,245,.09);border-radius:20px;
     overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.35);
   }
   .hero{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#0E1C30}
   .body{padding:22px}
-  h1{font-family:'Fraunces',Georgia,serif;font-size:25px;font-weight:700;line-height:1.2;letter-spacing:-.01em;margin-bottom:6px;color:#fff}
+  h1{font-family:'Archivo',system-ui,sans-serif;font-size:25px;font-weight:700;line-height:1.2;letter-spacing:-.01em;margin-bottom:6px;color:#fff}
   .sub{color:#9BAFC0;font-size:13.5px;margin-bottom:18px}
   .rows{display:flex;flex-direction:column;gap:11px;margin-bottom:18px}
   .row{display:flex;gap:12px;font-size:15px;align-items:flex-start}
@@ -776,7 +792,7 @@ const CSS = `
     background:#0E1C30;border:1px solid rgba(234,241,245,.09);border-radius:14px;
     padding:13px 16px;margin-bottom:18px;
   }
-  .price .big{font-family:'Fraunces',Georgia,serif;font-size:24px;font-weight:700;color:#3BAE9F}
+  .price .big{font-family:'Archivo',system-ui,sans-serif;font-size:24px;font-weight:700;color:#3BAE9F}
   .price .note{font-size:12.5px;color:#9BAFC0;margin-top:2px}
   .desc{
     color:rgba(234,241,245,.82);font-size:14.5px;white-space:pre-wrap;
@@ -786,7 +802,7 @@ const CSS = `
   .desc.fmt{white-space:normal}
   .desc.fmt p{margin:0 0 10px}
   .desc.fmt strong{color:#fff;font-weight:600}
-  .desc.fmt .d-h1{font-family:'Fraunces',Georgia,serif;font-size:20px;font-weight:700;color:#fff;line-height:1.25;margin:6px 0 8px}
+  .desc.fmt .d-h1{font-family:'Archivo',system-ui,sans-serif;font-size:20px;font-weight:700;color:#fff;line-height:1.25;margin:6px 0 8px}
   .desc.fmt .d-h2{font-size:16px;font-weight:600;color:#fff;margin:4px 0 6px}
   .desc.fmt ul{margin:0 0 10px 20px}
   .desc.fmt li{margin:2px 0}
@@ -853,12 +869,17 @@ ${ogUrl ? `<meta property="og:url" content="${esc(ogUrl)}">` : ''}
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0A1628">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;900&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<script>(function(){try{var d=document.documentElement;var mh=+new Intl.DateTimeFormat('en',{timeZone:'Europe/Budapest',month:'numeric'}).format(new Date()),ev=(location.search.match(/evszak=(tavasz|nyar|osz|tel)/)||[])[1]||(mh>=3&&mh<=5?'tavasz':mh>=6&&mh<=8?'nyar':mh>=9&&mh<=11?'osz':'tel');d.setAttribute('data-evszak',ev);if(!d.hasAttribute('data-mod'))d.setAttribute('data-mod',localStorage.getItem('aihoy_mod')==='fold'?'fold':'viz');}catch(e){}})();</script>
 <style>${CSS}</style>
 </head>
 <body>
+<header class="fejlec">
+  <a class="brand" href="${l === 'hu' ? '/hu/' : '/'}"><span class="brand-logo" aria-hidden="true"></span><span>Aihoy!</span></a>
+  <span class="logo-nagy" aria-hidden="true"></span>
+  <nav class="fomenu">${(l === 'hu' ? [['Túrák', '/turak'], ['Biztonság', '/biztonsag'], ['Szervezőknek', '/hu/#szervezoknek'], ['Letöltés', '/hu/#letoltes']] : [['Trips', '/trips'], ['Safety', '/safety'], ['For organisers', '/#szervezoknek'], ['Download', '/#letoltes']]).map(([n, u]) => `<a href="${u}">${n}</a>`).join('')}</nav>
+</header>
 <div class="wrap">
-  <a class="brand" href="/"><img src="/favicon-192.png" alt="" width="34" height="34"><span>Aihoy!</span></a>
   ${inner}
   <a class="learn" href="/">${esc(t(l, 'learnMore'))}</a>
   <footer>
@@ -866,6 +887,7 @@ ${ogUrl ? `<meta property="og:url" content="${esc(ogUrl)}">` : ''}
     <a href="/">aihoy.app</a>
   </footer>
 </div>
+<script>(function(){var h=document.querySelector('.fejlec'),g=h&&h.querySelector('.brand-logo');if(!g)return;var erinto=window.matchMedia&&matchMedia('(hover: none)').matches;g.addEventListener('click',function(e){if(erinto&&!h.classList.contains('nyitva')){e.preventDefault();e.stopPropagation();h.classList.add('nyitva');}});document.addEventListener('click',function(e){if(!g.contains(e.target))h.classList.remove('nyitva');});document.addEventListener('keydown',function(e){if(e.key==='Escape')h.classList.remove('nyitva');});window.addEventListener('scroll',function(){h.classList.remove('nyitva');},{passive:true});})();</script>
 </body>
 </html>`;
 }

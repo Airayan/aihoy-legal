@@ -284,7 +284,7 @@ export async function onRequestGet({ params, env, request }) {
 
   return renderPage({
     lang,
-    title: `${tr.title} — Aihoy!`,
+    title: `${tr.title} | Aihoy!`,
     ogTitle: tr.title,
     ogDesc: ogDesc || t(lang, 'tripOgFallback'),
     ogImage: tr.image_url,

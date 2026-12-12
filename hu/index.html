@@ -251,16 +251,23 @@ html.is-ios .ios-box{box-shadow:0 0 0 2px var(--acc)}
 }
 
 /* ══ 243: saját arc — évszakos logó, saját kézírás, nincs talpas díszbetű ══ */
-html{--logo:url(/img/logo-fo-256.webp);--kez:#6FD9C7;--nagylogo:url(/img/evszak-nyar-512.webp)}
+html{--logo:url(/img/logo-fo-256.webp);--logo512:url(/img/logo-fo-512.webp);--kez:#6FD9C7;--nagylogo:url(/img/evszak-nyar-512.webp)}
 html[data-evszak="tavasz"]{--kez:#F4A9C4;--nagylogo:url(/img/evszak-tavasz-512.webp)}
 html[data-evszak="nyar"]{--kez:#6FD9C7;--nagylogo:url(/img/evszak-nyar-512.webp)}
 html[data-evszak="osz"]{--kez:#E9A65F;--nagylogo:url(/img/evszak-osz-512.webp)}
 html[data-evszak="tel"]{--kez:#B4DDF3;--nagylogo:url(/img/evszak-tel-512.webp)}
-html[data-mod="fold"]{--logo:var(--nagylogo)}
+html[data-mod="fold"]{--logo:var(--nagylogo);--logo512:var(--nagylogo)}
 .brand{font-family:'Archivo',system-ui,sans-serif;font-weight:800;font-size:23px;letter-spacing:-.02em;gap:12px}
-.brand-logo{width:56px;height:56px;flex:none;border-radius:15px;background:var(--logo) center/cover;transform:rotate(-4deg);
-  border:2px solid rgba(255,255,255,.9);box-shadow:0 8px 22px rgba(0,0,0,.45);margin:-6px 0 -18px;transition:transform .25s}
+.brand-logo{width:68px;height:68px;flex:none;border-radius:17px;background:var(--logo) center/cover;transform:rotate(-4deg);
+  border:2px solid rgba(255,255,255,.9);box-shadow:0 8px 22px rgba(0,0,0,.45);margin:-5px 0 -25px;transition:transform .25s}
 .brand:hover .brand-logo{transform:rotate(0) scale(1.04)}
+/* 245: nagyító */
+.fejlec{position:sticky}
+.logo-nagy{position:absolute;left:14px;top:calc(100% + 14px);width:300px;height:300px;border-radius:32px;background:#0A1628 var(--logo512) center/cover;border:3px solid #fff;box-shadow:0 30px 80px rgba(0,0,0,.6);opacity:0;visibility:hidden;transform:scale(.22) rotate(-4deg);transform-origin:40px -50px;transition:opacity .2s,transform .3s cubic-bezier(.2,.8,.2,1),visibility .3s;pointer-events:none;z-index:40}
+@media (hover:hover){.fejlec:has(.brand-logo:hover) .logo-nagy{opacity:1;visibility:visible;transform:none}}
+.fejlec.nyitva .logo-nagy{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+.brand-logo{cursor:zoom-in}
+@media (max-width:700px){.logo-nagy{left:10px;width:min(280px,78vw);height:min(280px,78vw)}}
 h1,h2,.mk-fej h3{font-family:'Archivo',system-ui,sans-serif}
 h2{font-weight:800;letter-spacing:-.025em}
 .mk-fej h3{font-weight:800;letter-spacing:-.02em}
@@ -312,7 +319,7 @@ html.is-android .hos .g2-d,html.is-ios .hos .g2-d{display:none}
   .nyil{display:none}
 }
 @media(max-width:700px){
-  .brand-logo{width:46px;height:46px;border-radius:12px;margin:-4px 0 -12px}
+  .brand-logo{width:54px;height:54px;border-radius:14px;margin:-4px 0 -10px}
   .hos h1{font-size:38px}
   .kez{font-size:36px;margin-top:16px}
   .hos-lead{font-size:16.5px;margin-top:14px}
@@ -332,6 +339,7 @@ html.is-android .hos .g2-d,html.is-ios .hos .g2-d{display:none}
 
 <header class="fejlec">
   <a class="brand" href="/hu/"><span class="brand-logo" aria-hidden="true"></span><span>Aihoy!</span></a>
+  <span class="logo-nagy" aria-hidden="true"></span>
   <nav class="fomenu"><a href="/turak">Túrák</a><a href="/biztonsag">Biztonság</a><a href="#szervezoknek">Szervezőknek</a><a href="#letoltes">Letöltés</a></nav>
   <div class="fej-jobb">
     <div class="modkapcs" role="group" aria-label="Mód">
@@ -606,5 +614,6 @@ function stopAnthem() { audio.pause(); audio.currentTime = 0; player.classList.r
 function seek(e) { const r = document.getElementById('sp-bar').getBoundingClientRect(); audio.currentTime = ((e.clientX - r.left) / r.width) * (audio.duration || 0); }
 audio.addEventListener('timeupdate', () => { if (audio.duration) spFill.style.width = (audio.currentTime / audio.duration * 100) + '%'; });
 </script>
+<script>(function(){var h=document.querySelector('.fejlec'),g=h&&h.querySelector('.brand-logo');if(!g)return;var erinto=window.matchMedia&&matchMedia('(hover: none)').matches;g.addEventListener('click',function(e){if(erinto&&!h.classList.contains('nyitva')){e.preventDefault();e.stopPropagation();h.classList.add('nyitva');}});document.addEventListener('click',function(e){if(!g.contains(e.target))h.classList.remove('nyitva');});document.addEventListener('keydown',function(e){if(e.key==='Escape')h.classList.remove('nyitva');});window.addEventListener('scroll',function(){h.classList.remove('nyitva');},{passive:true});})();</script>
 </body>
 </html>

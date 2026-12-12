@@ -47,22 +47,22 @@ const APP_STORE_URL = 'https://apps.apple.com/app/id6840762280'; // 2026-12-10: 
 // megkérjük a látogatót, hogy telepítés után koppintson újra a linkre: az app (199-es kör óta)
 // egyből ezt az ablakot nyitja meg.
 const UJRA = {
-  hu: 'Telepítés után koppints újra erre a linkre — az app egyből ezt az ablakot nyitja meg.',
-  en: 'After installing, tap this link again — the app opens this window right away.',
-  de: 'Tippe nach der Installation noch einmal auf diesen Link — die App öffnet direkt dieses Fenster.',
+  hu: 'Telepítés után koppints újra erre a linkre: az app egyből ezt az ablakot nyitja meg.',
+  en: 'After installing, tap this link again: the app opens this window right away.',
+  de: 'Tippe nach der Installation noch einmal auf diesen Link: die App öffnet direkt dieses Fenster.',
   it: "Dopo l'installazione tocca di nuovo questo link: l'app apre subito questa finestra.",
-  el: 'Μετά την εγκατάσταση πάτησε ξανά αυτόν τον σύνδεσμο — η εφαρμογή ανοίγει κατευθείαν αυτό το παράθυρο.',
-  hr: 'Nakon instalacije ponovno dodirni ovaj link — aplikacija odmah otvara ovaj prozor.',
-  pl: 'Po instalacji dotknij ponownie tego linku — aplikacja od razu otworzy to okno.',
+  el: 'Μετά την εγκατάσταση πάτησε ξανά αυτόν τον σύνδεσμο: η εφαρμογή ανοίγει κατευθείαν αυτό το παράθυρο.',
+  hr: 'Nakon instalacije ponovno dodirni ovaj link: aplikacija odmah otvara ovaj prozor.',
+  pl: 'Po instalacji dotknij ponownie tego linku: aplikacja od razu otworzy to okno.',
 };
 const IOS_VAR = {
-  hu: 'iPhone-od van? Iratkozz fel — szólok, amint kész',
-  en: "On iPhone? Sign up — I'll let you know when it's ready",
-  de: 'iPhone? Trag dich ein — ich sage Bescheid, sobald es so weit ist',
+  hu: 'iPhone-od van? Iratkozz fel: szólok, amint kész',
+  en: "On iPhone? Sign up: I'll let you know when it's ready",
+  de: 'iPhone? Trag dich ein: ich sage Bescheid, sobald es so weit ist',
   it: 'Hai un iPhone? Iscriviti: ti avviso appena è pronta',
-  el: 'Έχεις iPhone; Γράψου — θα σε ειδοποιήσω μόλις είναι έτοιμο',
-  hr: 'Imaš iPhone? Prijavi se — javit ću ti čim bude spremno',
-  pl: 'Masz iPhone’a? Zapisz się — dam znać, gdy będzie gotowe',
+  el: 'Έχεις iPhone; Γράψου: θα σε ειδοποιήσω μόλις είναι έτοιμο',
+  hr: 'Imaš iPhone? Prijavi se: javit ću ti čim bude spremno',
+  pl: 'Masz iPhone’a? Zapisz się: dam znać, gdy będzie gotowe',
 };
 const szoveg = (tabla, lang) => tabla[lang] || tabla.en;
 
@@ -220,7 +220,7 @@ export async function onRequestGet({ params, env, request }) {
 
   return renderPage({
     lang,
-    title: `${who} — Aihoy!`,
+    title: `${who} | Aihoy!`,
     ogTitle: w.destination ? `${who}: ${clip(w.destination, 45)}` : who,
     ogDesc: ogDesc || t(lang, 'windowOgFallback'),
     // Ha a létrehozó feltöltött egy ablak-képet (photo_url), AZ megy ki

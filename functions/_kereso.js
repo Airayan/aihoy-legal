@@ -26,8 +26,8 @@ const LAP = 24;
 const SZ = {
   hu: {
     path: '/turak', masikPath: '/trips', masikNyelv: 'English', htmlLang: 'hu',
-    title: 'Túrák és utazási tervek — Aihoy!',
-    desc: 'Meghirdetett hajós, terepjárós, motoros, kerékpáros, gyalogos és téli túrák — és hogy hova terveznek mások. Keresés helyszín, időpont, ár és nyelv szerint.',
+    title: 'Túrák és utazási tervek | Aihoy!',
+    desc: 'Meghirdetett hajós, terepjárós, motoros, kerékpáros, gyalogos és téli túrák, és hogy hova terveznek mások. Keresés helyszín, időpont, ár és nyelv szerint.',
     h1: 'Túrák és tervek',
     lead: 'Meghirdetett programok vízen és szárazföldön, és hogy hova készülnek mások. Csatlakozni, foglalni és üzenni az appban tudsz.',
     mind: 'Mind', viz: 'Vízen', fold: 'Szárazföldön',
@@ -51,7 +51,7 @@ const SZ = {
     terv: (n) => `${n} terv`, tervekNincs: 'Ehhez a kereséshez most nincs összesíthető terv.',
     tervTipp: 'Ha ugyanoda készülsz, az appban az utazási terved alapján összeköthetünk azokkal, akikkel illetek egymáshoz. Csak ha mindketten igent mondtok.',
     ctaH: 'Csatlakoznál?', ctaP: 'A foglalás, az üzenetek és a párosítás az appban van. A regisztráció ingyenes, nincs reklám és nincs végtelen hírfolyam.',
-    android: 'Android — Google Play', iphone: 'iPhone — App Store', iphoneVaro: 'iPhone — szólunk, ha kész',
+    android: 'Android · Google Play', iphone: 'iPhone · App Store', iphoneVaro: 'iPhone: szólunk, ha kész',
     biztonsag: 'Biztonság és adatkezelés', adatv: 'Adatvédelem', feltetelek: 'Felhasználási feltételek',
     gyermek: 'Gyermekvédelem', fooldal: 'Főoldal',
     menu: [['Túrák', '/turak', 1], ['Biztonság', '/biztonsag'], ['Szervezőknek', '/hu/#szervezoknek'], ['Letöltés', '/hu/#letoltes']],
@@ -62,8 +62,8 @@ const SZ = {
   },
   en: {
     path: '/trips', masikPath: '/turak', masikNyelv: 'Magyar', htmlLang: 'en',
-    title: 'Trips and travel plans — Aihoy!',
-    desc: 'Sailing, 4×4, motorbike, cycling, hiking and winter trips — and where others are planning to go. Search by place, date, price and language.',
+    title: 'Trips and travel plans | Aihoy!',
+    desc: 'Sailing, 4×4, motorbike, cycling, hiking and winter trips, and where others are planning to go. Search by place, date, price and language.',
     h1: 'Trips and plans',
     lead: 'Trips on the water and on land, and where others are heading. You join, book and message in the app.',
     mind: 'All', viz: 'On the water', fold: 'On land',
@@ -87,7 +87,7 @@ const SZ = {
     terv: (n) => (n === 1 ? '1 plan' : `${n} plans`), tervekNincs: 'Nothing to summarise for this search yet.',
     tervTipp: "Heading the same way? In the app, your travel plan can connect you with people you'd get on with. Only if you both say yes.",
     ctaH: 'Want to join?', ctaP: 'Booking, messages and matching happen in the app. Signing up is free, with no ads and no endless feed.',
-    android: 'Android — Google Play', iphone: 'iPhone — App Store', iphoneVaro: 'iPhone — notify me',
+    android: 'Android · Google Play', iphone: 'iPhone · App Store', iphoneVaro: 'iPhone: notify me',
     biztonsag: 'Safety and data', adatv: 'Privacy', feltetelek: 'Terms of use',
     gyermek: 'Child safety', fooldal: 'Home',
     menu: [['Trips', '/trips', 1], ['Safety', '/safety'], ['For organisers', '/#szervezoknek'], ['Download', '/#letoltes']],
@@ -400,13 +400,16 @@ ${vanSzuro(b) ? '<meta name="robots" content="noindex,follow">' : ''}
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0A1628">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;900&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<script>(function(){try{var d=document.documentElement;var mh=+new Intl.DateTimeFormat('en',{timeZone:'Europe/Budapest',month:'numeric'}).format(new Date()),ev=(location.search.match(/evszak=(tavasz|nyar|osz|tel)/)||[])[1]||(mh>=3&&mh<=5?'tavasz':mh>=6&&mh<=8?'nyar':mh>=9&&mh<=11?'osz':'tel');d.setAttribute('data-evszak',ev);if(!d.hasAttribute('data-mod'))d.setAttribute('data-mod',localStorage.getItem('aihoy_mod')==='fold'?'fold':'viz');}catch(e){}})();</script>
 <style>${CSS}</style>
 </head>
 <body>
-<header class="fej">
-  <a class="brand" href="${lang === 'hu' ? '/hu/' : '/'}"><img src="/favicon-192.png" alt="" width="32" height="32"><span>Aihoy!</span></a>
-  <nav>${sz.menu.map(([n, u, akt]) => `<a href="${u}"${akt ? ' class="akt" aria-current="page"' : ''}>${esc(n)}</a>`).join('')}<a class="nyelv" href="${sz.masikPath}${b.mod ? '?mod=' + b.mod : ''}" hreflang="${lang === 'hu' ? 'en' : 'hu'}">${lang === 'hu' ? 'EN' : 'HU'}</a></nav>
+<header class="fejlec">
+  <a class="brand" href="${lang === 'hu' ? '/hu/' : '/'}"><span class="brand-logo" aria-hidden="true"></span><span>Aihoy!</span></a>
+  <span class="logo-nagy" aria-hidden="true"></span>
+  <nav class="fomenu">${sz.menu.map(([n, u, akt]) => `<a href="${u}"${akt ? ' class="akt" aria-current="page"' : ''}>${esc(n)}</a>`).join('')}</nav>
+  <div class="fej-jobb"><a class="nyelv" href="${sz.masikPath}${b.mod ? '?mod=' + b.mod : ''}" hreflang="${lang === 'hu' ? 'en' : 'hu'}">${lang === 'hu' ? 'EN' : 'HU'}</a></div>
 </header>
 ${b.mod ? `<script>try{localStorage.setItem('aihoy_mod','${b.mod === 'fold' ? 'fold' : 'viz'}')}catch(e){}</script>` : ''}
 <main class="fo">
@@ -432,6 +435,7 @@ ${b.mod ? `<script>try{localStorage.setItem('aihoy_mod','${b.mod === 'fold' ? 'f
   <a href="${lang === 'hu' ? '/hu/child-safety' : '/child-safety'}">${esc(sz.gyermek)}</a> ·
   <a href="${lang === 'hu' ? '/biztonsag' : '/safety'}">${esc(sz.biztonsag)}</a>
 </footer>
+<script>(function(){var h=document.querySelector('.fejlec'),g=h&&h.querySelector('.brand-logo');if(!g)return;var erinto=window.matchMedia&&matchMedia('(hover: none)').matches;g.addEventListener('click',function(e){if(erinto&&!h.classList.contains('nyitva')){e.preventDefault();e.stopPropagation();h.classList.add('nyitva');}});document.addEventListener('click',function(e){if(!g.contains(e.target))h.classList.remove('nyitva');});document.addEventListener('keydown',function(e){if(e.key==='Escape')h.classList.remove('nyitva');});window.addEventListener('scroll',function(){h.classList.remove('nyitva');},{passive:true});})();</script>
 </body>
 </html>`;
 
@@ -446,6 +450,32 @@ ${b.mod ? `<script>try{localStorage.setItem('aihoy_mod','${b.mod === 'fold' ? 'f
 }
 
 const CSS = `
+/* 245: egységes fejléc, ugyanaz, mint a főoldalon */
+html{--logo:url(/img/logo-fo-256.webp);--logo512:url(/img/logo-fo-512.webp);--nagylogo:url(/img/evszak-nyar-512.webp)}
+html[data-evszak="tavasz"]{--nagylogo:url(/img/evszak-tavasz-512.webp)}
+html[data-evszak="nyar"]{--nagylogo:url(/img/evszak-nyar-512.webp)}
+html[data-evszak="osz"]{--nagylogo:url(/img/evszak-osz-512.webp)}
+html[data-evszak="tel"]{--nagylogo:url(/img/evszak-tel-512.webp)}
+html[data-mod="fold"]{--logo:var(--nagylogo);--logo512:var(--nagylogo)}
+.fejlec{top:0;z-index:20;display:flex;align-items:center;gap:18px;padding:10px 22px;background:color-mix(in srgb,var(--bg,#0A1628) 86%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.07);font-family:'Outfit',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;line-height:1.6}
+.brand{display:flex;align-items:center;gap:13px;font-family:'Archivo',system-ui,sans-serif;font-weight:800;font-size:23px;letter-spacing:-.02em;text-decoration:none;color:#fff;margin:0}
+.brand-logo{width:68px;height:68px;flex:none;border-radius:17px;background:var(--logo) center/cover;transform:rotate(-4deg);border:2px solid rgba(255,255,255,.9);box-shadow:0 8px 22px rgba(0,0,0,.45);margin:-5px 0 -25px;transition:transform .25s}
+.brand:hover .brand-logo{transform:rotate(0) scale(1.04)}
+.fomenu{display:flex;gap:18px;margin-left:8px;font-size:15px}
+.fomenu a{text-decoration:none;color:#C9D5DE;white-space:nowrap}
+.fomenu a:hover,.fomenu a.akt{color:#fff}
+.fomenu a.akt{font-weight:600;box-shadow:inset 0 -2px 0 var(--acc,#3BAE9F)}
+.fej-jobb{margin-left:auto;display:flex;align-items:center;gap:10px}
+.fej-jobb .nyelv{font-size:13.5px;font-weight:700;text-decoration:none;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 11px;color:#C9D5DE}
+.fej-jobb .nyelv:hover{color:#fff}
+@media (max-width:1020px){.fejlec{flex-wrap:wrap;row-gap:4px}.fomenu{order:3;width:100%;margin:0;gap:18px;font-size:14.5px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;padding-bottom:3px}.fomenu::-webkit-scrollbar{display:none}}
+@media (max-width:700px){.fejlec{padding:9px 14px;gap:10px}.brand-logo{width:54px;height:54px;border-radius:14px;margin:-4px 0 -10px}}
+.fejlec{position:sticky}
+.logo-nagy{position:absolute;left:14px;top:calc(100% + 14px);width:300px;height:300px;border-radius:32px;background:#0A1628 var(--logo512) center/cover;border:3px solid #fff;box-shadow:0 30px 80px rgba(0,0,0,.6);opacity:0;visibility:hidden;transform:scale(.22) rotate(-4deg);transform-origin:40px -50px;transition:opacity .2s,transform .3s cubic-bezier(.2,.8,.2,1),visibility .3s;pointer-events:none;z-index:40}
+@media (hover:hover){.fejlec:has(.brand-logo:hover) .logo-nagy{opacity:1;visibility:visible;transform:none}}
+.fejlec.nyitva .logo-nagy{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+.brand-logo{cursor:zoom-in}
+@media (max-width:700px){.logo-nagy{left:10px;width:min(280px,78vw);height:min(280px,78vw)}}
 :root{--bg:#0A1628;--k:#13233A;--k2:#0E1C30;--acc:#3BAE9F;--acc-e:#147A71;--acc-h:#106B63;--tx:#EAF1F5;--h:#C9D5DE;--hh:#9BAFC0}
 html[data-mod="fold"]{--bg:#12160D;--k:#1E2416;--k2:#181D11;--acc:#B0C96C;--acc-e:#5E7A2E;--acc-h:#4F6826;--tx:#F0F2E8;--h:#D2D8C4;--hh:#A3AC93}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -454,20 +484,11 @@ body{background:var(--bg);color:var(--tx);font-family:'Outfit',-apple-system,Bli
 body::before{content:'';position:absolute;left:0;right:0;top:0;height:340px;z-index:-1;
   background:linear-gradient(180deg,rgba(6,14,26,.55) 0%,rgba(6,14,26,.75) 55%,var(--bg) 100%),url('/img/hero-1280.webp') center 40%/cover no-repeat}
 a{color:inherit}
-.fej{max-width:1100px;margin:0 auto;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{display:flex;align-items:center;gap:10px;font-family:'Fraunces',Georgia,serif;font-weight:900;font-size:21px;color:#fff;text-decoration:none}
-.brand img{width:32px;height:32px;border-radius:9px;border:1px solid rgba(234,241,245,.18)}
-.fej{flex-wrap:wrap}
-.fej nav{display:flex;align-items:center;gap:18px;font-size:14.5px}
-.fej nav a{text-decoration:none;color:var(--h);white-space:nowrap}
-.fej nav a:hover,.fej nav a.akt{color:#fff}
-.fej nav a.akt{font-weight:600;box-shadow:inset 0 -2px 0 var(--acc)}
-.fej nav a.nyelv{border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:3px 10px;font-size:13px;font-weight:600}
 html[data-mod="fold"] body::before{background:radial-gradient(ellipse at 85% 0%,rgba(176,201,108,.22),transparent 60%),linear-gradient(180deg,#1A2112 0%,#12160D 100%)}
 .fo{max-width:1100px;margin:0 auto;padding:10px 20px 40px}
-h1{font-family:'Fraunces',Georgia,serif;font-size:clamp(30px,5vw,44px);line-height:1.1;color:#fff;letter-spacing:-.01em}
+h1{font-family:'Archivo',system-ui,sans-serif;font-size:clamp(30px,5vw,44px);line-height:1.1;color:#fff;letter-spacing:-.01em}
 .lead{color:var(--h);font-size:16.5px;max-width:640px;margin:10px 0 22px}
-h2{font-family:'Fraunces',Georgia,serif;font-size:24px;color:#fff;margin-bottom:6px}
+h2{font-family:'Archivo',system-ui,sans-serif;font-size:24px;color:#fff;margin-bottom:6px}
 .halk{color:var(--hh);font-size:14.5px}
 .fulek{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
 .ful{padding:8px 16px;border-radius:999px;border:1px solid rgba(234,241,245,.22);text-decoration:none;font-size:14.5px;color:var(--h);background:color-mix(in srgb,var(--k2) 60%,transparent)}
@@ -520,11 +541,11 @@ h2{font-family:'Fraunces',Georgia,serif;font-size:24px;color:#fff;margin-bottom:
   padding:3px 10px;font-size:12px;color:var(--tx);backdrop-filter:blur(4px)}
 .tk-land .tk-mod{background:rgba(24,32,14,.85)}
 .tk-test{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
-.tk-test h3{font-family:'Fraunces',Georgia,serif;font-size:19px;line-height:1.25;color:#fff;margin-bottom:4px}
+.tk-test h3{font-family:'Archivo',system-ui,sans-serif;font-size:19px;line-height:1.25;color:#fff;margin-bottom:4px}
 .tk-sor{display:flex;gap:9px;align-items:flex-start;font-size:14px;color:var(--h)}
 .tk-sor .ic{color:var(--acc);width:16px;height:16px;margin-top:3px}
 .tk-land .tk-sor .ic{color:#B0C96C}
-.tk-ar{margin-top:auto;padding-top:8px;font-family:'Fraunces',Georgia,serif;font-size:20px;color:var(--acc);font-weight:700}
+.tk-ar{margin-top:auto;padding-top:8px;font-family:'Archivo',system-ui,sans-serif;font-size:20px;color:var(--acc);font-weight:700}
 .tk-land .tk-ar{color:#B0C96C}
 .tk-ar small{display:block;font-family:'Outfit',sans-serif;font-size:12.5px;color:var(--hh);font-weight:400}
 .tk-jelek{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
