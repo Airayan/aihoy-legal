@@ -106,6 +106,9 @@ const DICT = {
     tripGoingFree: '{going} fő már megy · {free} szabad hely', tripFlexDays: '{days} napos, rugalmas időpont', tripOnMap: 'Megnyitás térképen',
     tripFull: 'Betelt',
     tripOrganizer: 'Szervező: {name}',
+    tripInitiator: 'Kezdeményező: {name}', // 252 (128): közös foglalás
+    tripKozos: 'Közös foglalás',
+    tripKozosNote: 'nem ő tartja a programot, ő is foglalja. Együtt foglaljátok le, és megosztjátok a költséget.',
     tripPerBoat: '/ hajó',
     tripOwnCost: "Saját költségen",
     tripOwnCostNote: "Nincs részvételi díj: a szervező útitársat keres, mindenki a saját költségeit fizeti.",
@@ -168,6 +171,9 @@ const DICT = {
     tripGoingFree: '{going} already going · {free} seats left', tripFlexDays: '{days} days, flexible dates', tripOnMap: 'Open on the map',
     tripFull: 'Fully booked',
     tripOrganizer: 'Organizer: {name}',
+    tripInitiator: 'Initiator: {name}', // 252 (128): közös foglalás
+    tripKozos: 'Shared booking',
+    tripKozosNote: 'they don\'t run this activity, they\'re booking it too. You book it together and share the cost.',
     tripPerBoat: '/ boat',
     tripOwnCost: "Pay your own way",
     tripOwnCostNote: "No fee: the organizer is looking for travel companions; everyone pays their own costs.",
@@ -230,6 +236,9 @@ const DICT = {
     tripGoingFree: 'Već idu: {going} · {free} slobodnih mjesta', tripFlexDays: '{days} dana, fleksibilan termin', tripOnMap: 'Otvori na karti',
     tripFull: 'Popunjeno',
     tripOrganizer: 'Organizator: {name}',
+    tripInitiator: 'Pokretač: {name}', // 252 (128): közös foglalás
+    tripKozos: 'Zajednička rezervacija',
+    tripKozosNote: 'ne vodi on program, i on ga rezervira. Rezervirate zajedno i dijelite trošak.',
     tripPerBoat: '/ brod',
     tripOwnCost: "Svatko plaća svoje",
     tripOwnCostNote: "Bez naknade: organizator traži suputnike, svatko plaća svoje troškove.",
@@ -292,6 +301,9 @@ const DICT = {
     tripGoingFree: 'Ήδη πηγαίνουν: {going} · {free} ελεύθερες θέσεις', tripFlexDays: '{days} ημέρες, ευέλικτες ημερομηνίες', tripOnMap: 'Άνοιγμα στον χάρτη',
     tripFull: 'Πλήρες',
     tripOrganizer: 'Διοργανωτής: {name}',
+    tripInitiator: 'Συντονιστής: {name}', // 252 (128): közös foglalás
+    tripKozos: 'Κοινή κράτηση',
+    tripKozosNote: 'δεν διοργανώνει ο ίδιος το πρόγραμμα, το κλείνει κι αυτός. Το κλείνετε μαζί και μοιράζεστε το κόστος.',
     tripPerBoat: '/ σκάφος',
     tripOwnCost: "Ο καθένας πληρώνει τα δικά του",
     tripOwnCostNote: "Χωρίς χρέωση: ο διοργανωτής αναζητά συνταξιδιώτες· ο καθένας πληρώνει τα δικά του έξοδα.",
@@ -354,6 +366,9 @@ const DICT = {
     tripGoingFree: 'Już jadą: {going} · {free} wolnych miejsc', tripFlexDays: '{days} dni, elastyczny termin', tripOnMap: 'Otwórz na mapie',
     tripFull: 'Komplet',
     tripOrganizer: 'Organizator: {name}',
+    tripInitiator: 'Inicjator: {name}', // 252 (128): közös foglalás
+    tripKozos: 'Wspólna rezerwacja',
+    tripKozosNote: 'nie prowadzi tego programu, sam też go rezerwuje. Rezerwujecie razem i dzielicie koszty.',
     tripPerBoat: '/ łódź',
     tripOwnCost: "Każdy płaci za siebie",
     tripOwnCostNote: "Bez opłat: organizator szuka towarzyszy podróży, każdy płaci za siebie.",
@@ -416,6 +431,9 @@ const DICT = {
     tripGoingFree: 'Schon dabei: {going} · {free} freie Plätze', tripFlexDays: '{days} Tage, flexibler Termin', tripOnMap: 'Auf der Karte öffnen',
     tripFull: 'Ausgebucht',
     tripOrganizer: 'Veranstalter: {name}',
+    tripInitiator: 'Initiator: {name}', // 252 (128): közös foglalás
+    tripKozos: 'Gemeinsam buchen',
+    tripKozosNote: 'diese Person veranstaltet das Programm nicht, sondern bucht es selbst. Ihr bucht gemeinsam und teilt die Kosten.',
     tripPerBoat: '/ Boot',
     tripOwnCost: "Auf eigene Kosten",
     tripOwnCostNote: "Keine Gebühr: der Organisator sucht Reisebegleitung, jeder zahlt seine eigenen Kosten.",
@@ -478,6 +496,9 @@ const DICT = {
     tripGoingFree: 'Già iscritti: {going} · {free} posti liberi', tripFlexDays: '{days} giorni, date flessibili', tripOnMap: 'Apri sulla mappa',
     tripFull: 'Al completo',
     tripOrganizer: 'Organizzatore: {name}',
+    tripInitiator: 'Promotore: {name}', // 252 (128): közös foglalás
+    tripKozos: 'Prenotazione condivisa',
+    tripKozosNote: 'chi l\'ha pubblicata non organizza l\'attività, la prenota anche lui. La prenotate insieme e dividete la spesa.',
     tripPerBoat: '/ barca',
     tripOwnCost: "Ognuno paga per sé",
     tripOwnCostNote: "Nessuna quota: l'organizzatore cerca compagni di viaggio, ognuno paga le proprie spese.",
@@ -701,6 +722,8 @@ const ICONS = {
   car: '<path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/>',
   route: '<circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/>',
   anchor: '<path d="M12 22V8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/><circle cx="12" cy="5" r="3"/>',
+  // 252: közös foglalás (Lucide handshake)
+  handshake: '<path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/>',
 };
 
 /**

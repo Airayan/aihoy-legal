@@ -261,18 +261,14 @@ html[data-mod="fold"]{--logo:var(--nagylogo);--logo512:var(--nagylogo)}
 .brand-logo{width:68px;height:68px;flex:none;border-radius:17px;background:var(--logo) center/cover;transform:rotate(-4deg);
   border:2px solid rgba(255,255,255,.9);box-shadow:0 8px 22px rgba(0,0,0,.45);margin:-5px 0 -25px;transition:transform .25s}
 .brand:hover .brand-logo{transform:rotate(0) scale(1.04)}
-/* 248: videók */
-.videok .video-sor{display:grid;grid-template-columns:repeat(3,minmax(0,270px));gap:24px;justify-content:center;margin-top:8px}
+/* 248: videók (252: a „Ott és akkor” szakasz kikerült, a közös foglalás videója maradt) */
 .vid{margin:0;position:relative}
 .vid video{width:100%;aspect-ratio:9/16;display:block;border-radius:26px;background:#0E2238 center/cover;object-fit:cover;box-shadow:0 18px 50px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.08);cursor:pointer}
 .vid figcaption{text-align:center;color:#C9D5DE;font-size:14.5px;margin-top:11px;line-height:1.4}
 .vid .hang{position:absolute;right:12px;top:12px;width:40px;height:40px;border-radius:50%;background:rgba(6,19,31,.62);border:1px solid rgba(255,255,255,.3);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
 .vid .hang .ic{width:20px;height:20px}
 .vid .hang .hullam{display:none}.vid .hang.szol .hullam{display:inline}.vid .hang.szol .nema{display:none}
-.videok .lapoz-jel{display:none}
 @media (max-width:700px){.kozep .pont-koz{display:none}.kozep .szoveg-link{display:block;margin:6px 0}}
-@media (max-width:860px){.videok .video-sor{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:70%;overflow-x:auto;scroll-snap-type:x mandatory;justify-content:start;padding:4px 2px 10px;scrollbar-width:none}
-.videok .video-sor::-webkit-scrollbar{display:none}.vid{scroll-snap-align:center}.videok .lapoz-jel{display:block}}
 .egyutt .egyutt-halk{text-align:center;color:#9BAFC0;font-size:14.5px;max-width:720px;margin:18px auto 0}
 .pont-koz{margin:0 12px;color:#6B8196}
 /* 250: a közös foglalás videója a lépések mellett */
@@ -430,12 +426,6 @@ html.is-android .hos .g2-d,html.is-ios .hos .g2-d{display:none}
         <span class="b-link">Felhasználási feltételek <svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
       </a>
   </div>
-</section>
-
-<section class="blokk videok" id="videok">
-  <div class="blokk-fej"><h2>Ott és akkor</h2><p>Így néz ki, amire az app készült. Koppints a hangszóróra, ha hallani is szeretnéd.</p></div>
-  <p class="lapoz-jel">Húzd oldalra a többiért →</p>
-  <div class="video-sor"><figure class="vid"><video muted playsinline loop preload="none" poster="/video/keresgelj.webp" data-src="/video/keresgelj.mp4" aria-label="Ne keresgélj, csapd fel az Aihoy!-t"></video><figcaption>Ne keresgélj, csapd fel az Aihoy!-t</figcaption></figure><figure class="vid"><video muted playsinline loop preload="none" poster="/video/siooktatas.webp" data-src="/video/siooktatas.mp4" aria-label="Csatlakozz egy napra egy síoktatáshoz"></video><button class="hang" type="button" aria-label="Hang be/ki" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path class="hullam" d="M16 9a5 5 0 0 1 0 6"/><path class="hullam" d="M19.364 18.364a9 9 0 0 0 0-12.728"/><path class="nema" d="m22 9-6 6"/><path class="nema" d="m16 9 6 6"/></svg></button><figcaption>Csatlakozz egy napra egy síoktatáshoz</figcaption></figure><figure class="vid"><video muted playsinline loop preload="none" poster="/video/varosnezes.webp" data-src="/video/varosnezes.mp4" aria-label="Városnézés helyi vezetővel"></video><button class="hang" type="button" aria-label="Hang be/ki" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path class="hullam" d="M16 9a5 5 0 0 1 0 6"/><path class="hullam" d="M19.364 18.364a9 9 0 0 0 0-12.728"/><path class="nema" d="m22 9-6 6"/><path class="nema" d="m16 9 6 6"/></svg></button><figcaption>Városnézés helyi vezetővel</figcaption></figure></div>
 </section>
 
 <section class="blokk egyutt" id="egyutt">

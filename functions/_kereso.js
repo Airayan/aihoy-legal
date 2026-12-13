@@ -59,6 +59,9 @@ const SZ = {
     honapFmt: (ev, nev) => `${ev}. ${nev}`,
     vizJel: 'Vízen', foldJel: 'Szárazföldön',
     jelLic: 'Jogosítvány kell',
+    // 252 (128): közös foglalás
+    kozos: 'Közös foglalás', kezdemenyezo: 'Kezdeményező',
+    kozosMagy: 'Nem ő tartja a programot, ő is foglalja. Együtt foglaljátok le, és megosztjátok a költséget.',
   },
   en: {
     path: '/trips', masikPath: '/turak', masikNyelv: 'Magyar', htmlLang: 'en',
@@ -95,6 +98,9 @@ const SZ = {
     honapFmt: (ev, nev) => `${nev} ${ev}`,
     vizJel: 'On the water', foldJel: 'On land',
     jelLic: 'Licence required',
+    // 252 (128): shared booking
+    kozos: 'Shared booking', kezdemenyezo: 'Initiator',
+    kozosMagy: "They don't run this activity, they're booking it too. You book it together and share the cost.",
   },
 };
 
@@ -251,7 +257,12 @@ function kartya(sz, lang, tr) {
     : typeof tr.free_seats === 'number'
       ? (tr.free_seats > 0 ? (megy > 0 ? sz.megy(megy, tr.free_seats) : sz.szabadHely(tr.free_seats)) : sz.betelt)
       : '';
-  const ki = [tr.company_name, tr.organizer_name].filter(Boolean).map((x) => clip(x, 40)).join(' · ');
+  const ki0 = [tr.company_name, tr.organizer_name].filter(Boolean).map((x) => clip(x, 40)).join(' · ');
+  // 252 (128): közös foglalásnál a feltöltő „Kezdeményező”, nem szervező
+  const ki = tr.kozos_foglalas && ki0 ? `${sz.kezdemenyezo}: ${ki0}` : ki0;
+  const kozosJel = tr.kozos_foglalas
+    ? `<span class="tk-kozos" title="${esc(sz.kozosMagy)}">${icon('handshake')}${esc(sz.kozos)}</span>`
+    : '';
   return `
   <div class="tk ${land ? 'tk-land' : ''}">
     <div class="tk-kep">
@@ -268,7 +279,7 @@ function kartya(sz, lang, tr) {
       ${hely_ ? `<div class="tk-sor">${icon('users')}<span>${esc(hely_)}</span></div>` : ''}
       ${ki ? `<div class="tk-sor">${icon(tr.company_name ? 'building' : 'user')}<span>${esc(ki)}</span></div>` : ''}
       ${ar ? `<div class="tk-ar">${esc(ar)}${megj ? `<small>${esc(megj)}</small>` : ''}</div>` : ''}
-      ${jelek.length ? `<div class="tk-jelek">${jelek.map((j) => `<span>${esc(j)}</span>`).join('')}</div>` : ''}
+      ${jelek.length || kozosJel ? `<div class="tk-jelek">${kozosJel}${jelek.map((j) => `<span>${esc(j)}</span>`).join('')}</div>` : ''}
     </div>
   </div>`;
 }
@@ -551,6 +562,8 @@ h2{font-family:'Archivo',system-ui,sans-serif;font-size:24px;color:#fff;margin-b
 .tk-ar small{display:block;font-family:'Outfit',sans-serif;font-size:12.5px;color:var(--hh);font-weight:400}
 .tk-jelek{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .tk-jelek span{border:1px solid rgba(234,241,245,.18);border-radius:999px;padding:2px 9px;font-size:12px;color:var(--h)}
+.tk-jelek .tk-kozos{border-color:rgba(155,89,182,.75);background:rgba(155,89,182,.18);color:#DCC0F0;font-weight:600;display:inline-flex;align-items:center;gap:5px}
+.tk-jelek .tk-kozos .ic{width:13px;height:13px}
 .ures{background:var(--k);border:1px dashed rgba(234,241,245,.2);border-radius:18px;padding:32px 20px;text-align:center;color:var(--h)}
 .ures .ic{width:34px;height:34px;color:var(--acc);margin-bottom:8px}
 .ures p+p{margin-top:6px;color:var(--hh);font-size:14.5px}

@@ -152,6 +152,10 @@ export async function onRequestGet({ params, env, request }) {
   // A sor értéke sima szöveg (esc-en megy át), vagy { html } — csak az itt összerakott, már
   // escape-elt jelöléshez (241: térképlink).
   const rows = [];
+  // 252 (128): közös foglalás — a feltöltő nem tartja a programot, ő is foglalja (a crew_finding mód mindig ilyen)
+  if (tr.kozos_foglalas) {
+    rows.push(['handshake', { html: `<strong style="color:#CDA6E8">${esc(t(lang, 'tripKozos'))}</strong>: ${esc(t(lang, 'tripKozosNote'))}` }]);
+  }
   if (when) rows.push(['calendar', when]);
   // 241: indulás → cél, a cél neve térképlink. A cél a túra célpontja (destination), nem az indulás.
   const cel = String(tr.destination || '').trim();
@@ -205,7 +209,9 @@ export async function onRequestGet({ params, env, request }) {
   // Magánszemélynél az RPC NULL-t ad (25_public_sharing_names.sql), így a sor
   // magától kimarad — nem kell külön ág.
   if (tr.company_name) rows.push(['building', clip(tr.company_name, 60)]);
-  if (tr.organizer_name) rows.push(['user', t(lang, 'tripOrganizer', { name: tr.organizer_name })]);
+  if (tr.organizer_name) {
+    rows.push(['user', t(lang, tr.kozos_foglalas ? 'tripInitiator' : 'tripOrganizer', { name: tr.organizer_name })]);
+  }
 
   const inner = `
     <div class="card">
