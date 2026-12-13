@@ -132,4 +132,16 @@
     <priority>0.8</priority>
   </url>
 
+  <url>
+    <loc>https://aihoy.app/elveink</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://aihoy.app/elveink"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aihoy.app/principles"/>
+  </url>
+  <url>
+    <loc>https://aihoy.app/principles</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://aihoy.app/elveink"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aihoy.app/principles"/>
+  </url>
 </urlset>
