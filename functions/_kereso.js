@@ -430,6 +430,7 @@ ${b.mod ? `<script>try{localStorage.setItem('aihoy_mod','${b.mod === 'fold' ? 'f
 </main>
 <footer class="lab">
   <a href="${lang === 'hu' ? '/hu/' : '/'}">aihoy.app</a> ·
+  <a href="${lang === 'hu' ? '/elveink' : '/principles'}">${lang === 'hu' ? 'Elveink' : 'Our principles'}</a> ·
   <a href="${lang === 'hu' ? '/hu/privacy' : '/privacy'}">${esc(sz.adatv)}</a> ·
   <a href="${lang === 'hu' ? '/hu/terms' : '/terms'}">${esc(sz.feltetelek)}</a> ·
   <a href="${lang === 'hu' ? '/hu/child-safety' : '/child-safety'}">${esc(sz.gyermek)}</a> ·
