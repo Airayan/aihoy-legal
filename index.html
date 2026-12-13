@@ -278,6 +278,17 @@ html[data-mod="fold"]{--logo:var(--nagylogo);--logo512:var(--nagylogo)}
 .egyutt .egyutt-halk{text-align:center;color:#9BAFC0;font-size:14.5px;max-width:720px;margin:18px auto 0}
 .pont-koz{margin:0 12px;color:#6B8196}
 @media (max-width:700px){.kozep .pont-koz{display:none}.kozep .szoveg-link{display:block;margin:6px 0}}
+/* 248/250: videók */
+.vid{margin:0;position:relative}
+.vid video{width:100%;aspect-ratio:9/16;display:block;border-radius:26px;background:#0E2238 center/cover;object-fit:cover;box-shadow:0 18px 50px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.08);cursor:pointer}
+.vid figcaption{text-align:center;color:#C9D5DE;font-size:14.5px;margin-top:11px;line-height:1.4}
+.vid .hang{position:absolute;right:12px;top:12px;width:40px;height:40px;border-radius:50%;background:rgba(6,19,31,.62);border:1px solid rgba(255,255,255,.3);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
+.vid .hang .ic{width:20px;height:20px}
+.vid .hang .hullam{display:none}.vid .hang.szol .hullam{display:inline}.vid .hang.szol .nema{display:none}
+/* 250: a közös foglalás videója a lépések mellett */
+.egyutt-racs{display:grid;grid-template-columns:250px minmax(0,1fr);gap:34px;align-items:center;max-width:980px;margin:8px auto 0}
+.egyutt-racs .lepesek{grid-template-columns:1fr}
+@media (max-width:860px){.egyutt-racs{grid-template-columns:1fr;gap:22px}.egyutt-racs .kozos-vid{width:min(260px,72%);margin:0 auto}}
 /* 245: nagyító */
 .fejlec{position:sticky}
 .logo-nagy{position:absolute;left:14px;top:calc(100% + 14px);width:300px;height:300px;border-radius:32px;background:#0A1628 var(--logo512) center/cover;border:3px solid #fff;box-shadow:0 30px 80px rgba(0,0,0,.6);opacity:0;visibility:hidden;transform:scale(.22) rotate(-4deg);transform-origin:40px -50px;transition:opacity .2s,transform .3s cubic-bezier(.2,.8,.2,1),visibility .3s;pointer-events:none;z-index:40}
@@ -381,7 +392,7 @@ html.is-android .hos .g2-d,html.is-ios .hos .g2-d{display:none}
     <div>
       <h1>You&#x27;re not looking for a destination.<span class="m">You&#x27;re looking for company and a <span class="alah">free seat<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 12 C 60 4, 140 3, 296 9 M 30 17 C 110 11, 200 12, 280 15" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></span>, there and then.</span></h1>
       <p class="kez">The app does the work, you take the holiday.</p>
-      <p class="hos-lead"><b>No trip where you&#x27;re going?</b> Use it anyway: say when and where you&#x27;ll be, and the app connects you with whoever will be there then. Or post your own idea, and people will come to it.</p>
+      <p class="hos-lead"><b>No trip where you&#x27;re going?</b> Use it anyway: say when and where you&#x27;ll be, and the app connects you with whoever will be there then. Or post your own idea, and others can join.</p>
       <div class="hos-gombok">
         <a class="gomb g1" href="/trips" onclick="gtag('event','hero_turak')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>See where you can join</a>
         <a class="g2 g2-d" href="#letoltes" onclick="gtag('event','hero_ablak')">Say when and where you&#x27;ll be</a>
@@ -402,12 +413,12 @@ html.is-android .hos .g2-d,html.is-ios .hos .g2-d{display:none}
 
 <main>
 <section class="blokk bizalom-blokk" id="bizalom">
-  <div class="blokk-fej"><h2>What you should know first</h2><p>You&#x27;ll be heading off with strangers, so this comes first. For each point we only describe what we actually enforce.</p></div>
+  <div class="blokk-fej"><h2>What you should know first</h2><p>You&#x27;ll be heading off with strangers, so safety comes first. We only list what we actually enforce.</p></div>
   <div class="bizalom-racs">
       <a class="bizalom" href="/safety">
         <span class="b-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg></span>
-        <strong>Safety on our server</strong>
-        <span class="b-p">The rules aren&#x27;t just in the app, they&#x27;re enforced on our server: women-only trips, blocking, moderation. An old app version can&#x27;t get around them.</span>
+        <strong>Rules you can&#x27;t get around</strong>
+        <span class="b-p">The rules are enforced by our system, not just the app: women-only trips, blocking and moderation. An old version of the app can&#x27;t get around them.</span>
         <span class="b-link">Safety and trust <svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
       </a>
       <a class="bizalom" href="/privacy">
@@ -419,56 +430,58 @@ html.is-android .hos .g2-d,html.is-ios .hos .g2-d{display:none}
       <a class="bizalom" href="/child-safety">
         <span class="b-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12h.01"/><path d="M15 12h.01"/><path d="M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5"/><path d="M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1"/></svg></span>
         <strong>Child safety</strong>
-        <span class="b-p">You can&#x27;t sign up under 18, and our server keeps adults and minors apart. Every child-safety report is decided by a person.</span>
+        <span class="b-p">You can&#x27;t sign up under 18, and our system handles adults and minors separately. Every child-safety report is reviewed by a person.</span>
         <span class="b-link">Child Safety Standards <svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
       </a>
       <a class="bizalom" href="/terms">
         <span class="b-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/><path d="M3 3l18 18"/></svg></span>
-        <strong>Less screen time</strong>
-        <span class="b-p">No endless feed and no ads. It&#x27;s built to give the most accurate match with the least use.</span>
+        <strong>Less time on your phone</strong>
+        <span class="b-p">No endless feed and no ads. The goal: find someone to go with in a few minutes, then put your phone down.</span>
         <span class="b-link">Terms of Use <svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
       </a>
   </div>
 </section>
 
 <section class="blokk egyutt" id="egyutt">
-  <div class="blokk-fej"><h2>Want to book it, but it&#x27;s too much on your own? Book it together.</h2><p>There are plenty of booking sites and plenty of dating apps. Aihoy! does both, and also what sits between them: spotted a boat trip, a 4x4 day out or a rental car, but it&#x27;s too expensive alone? Share it.</p></div>
-  <ol class="lepesek"><li><span class="lepes">1</span><div><strong>Spot it</strong><p>A boat, a tour, a 4x4 or a rental car that isn&#x27;t worth booking alone.</p></div></li><li><span class="lepes">2</span><div><strong>Post it under your name</strong><p>With a price and a number of seats, the way you&#x27;d offer a shared ride. It takes a few minutes.</p></div></li><li><span class="lepes">3</span><div><strong>Book it together</strong><p>After a quick chat or a meet-up on the spot, and it costs less each.</p></div></li></ol>
-  <p class="egyutt-halk">The app shows prices but takes no payment: the money stays between you and the provider, and we take nothing from it. Big booking sites can take 20–30% from the organiser.</p>
+  <div class="blokk-fej"><h2>Want to book it, but it&#x27;s too much on your own? Book it together.</h2><p>There are plenty of booking sites, and plenty of places to look for company. Aihoy! sits between them: spotted a boat, a tour or a rental car that&#x27;s too expensive alone? Find someone to share it with, and split the cost.</p></div>
+  <div class="egyutt-racs"><figure class="vid kozos-vid"><video muted playsinline loop preload="none" poster="/video/kozos.webp" data-src="/video/kozos.mp4" aria-label="Too expensive for two. Perfect for four."></video><button class="hang" type="button" aria-label="Sound on/off" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path class="hullam" d="M16 9a5 5 0 0 1 0 6"/><path class="hullam" d="M19.364 18.364a9 9 0 0 0 0-12.728"/><path class="nema" d="m22 9-6 6"/><path class="nema" d="m16 9 6 6"/></svg></button><figcaption>Too expensive for two. Perfect for four.</figcaption></figure>
+  <ol class="lepesek"><li><span class="lepes">1</span><div><strong>Spot it</strong><p>A boat, a tour, a 4x4 or a rental car that isn&#x27;t worth booking alone.</p></div></li><li><span class="lepes">2</span><div><strong>Post it in the app</strong><p>Add the price and how many seats there are, like offering a shared ride. It takes a few minutes.</p></div></li><li><span class="lepes">3</span><div><strong>Book it together</strong><p>Talk it through in the chat or meet up on the spot, then book it together. It costs less each.</p></div></li></ol>
+  </div>
+  <p class="egyutt-halk">You see the price in the app, but you don&#x27;t pay through it: the money goes between you and the provider, and we take nothing. Big booking sites can charge the organiser 20–30%. It&#x27;s worth telling them: they can list on Aihoy! for free and keep the whole amount. Later, inviting them may earn you a badge or a bonus.</p>
 </section>
 
 <section class="blokk" id="mit-tud">
-  <div class="blokk-fej"><h2>What the app does</h2><p class="fej-mondat">Everything&#x27;s easier in good company. Don&#x27;t scroll all day, a few minutes of Aihoy! is enough.</p><p><span class="v">A boat day is one day out of eight. Aihoy! finds you company for the rest too.</span><span class="f">A big tour is a day or two of your holiday. Aihoy! finds you company for the rest too.</span></p></div>
+  <div class="blokk-fej"><h2>What the app does</h2><p class="fej-mondat">Everything&#x27;s easier in good company. Don&#x27;t scroll all day, a few minutes of Aihoy! is enough.</p><p><span class="v">A boat day is one day of your holiday. Find company on Aihoy! for the other days too.</span><span class="f">A big tour is a day or two of your holiday. Find company on Aihoy! for the other days too.</span></p></div>
   <p class="lapoz-jel">Swipe for more →</p>
   <div class="csempe-racs">
       <div class="csempe">
         <span class="c-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg></span>
         <h3>Trips and plans</h3>
-        <p><span class="v">Boat trips, sailing, diving, islands, by date, price and free seats, as a list and on the map.</span><span class="f">4x4, motorbike, cycling, hiking, skiing, with your own vehicle or in a free seat, with flexible dates too.</span></p>
+        <p><span class="v">Boat trips, sailing, diving, islands. Search by date, price and free seats, as a list or on a map.</span><span class="f">4x4, motorbike, cycling, hiking, skiing. Bring your own vehicle or take a free seat, with flexible dates too.</span></p>
         <a class="c-link" href="/trips">Trips on the web <svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
       </div>
       <div class="csempe">
         <span class="c-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.07 4.93A10 10 0 0 0 6.99 3.34"/><path d="M4 6h.01"/><path d="M2.29 9.62A10 10 0 1 0 21.31 8.35"/><path d="M16.24 7.76A6 6 0 1 0 8.23 16.67"/><path d="M12 18h.01"/><path d="M17.99 11.66A6 6 0 0 1 15.77 16.67"/><circle cx="12" cy="12" r="2"/><path d="m13.41 10.59 5.66-5.66"/></svg></span>
         <h3>Radar</h3>
-        <p><span class="v">Two free hours? See who&#x27;s nearby and up for the same thing, from 100 metres to 150 km.</span><span class="f">Arrive somewhere and see who fancies a walk, a ride, a bike tour, or just a drink.</span></p>
+        <p><span class="v">Two free hours? The radar shows who&#x27;s nearby and up for the same thing, from 100 metres to 150 km.</span><span class="f">Arrive somewhere and see who fancies a walk, a ride, a bike tour, or just a drink.</span></p>
         
       </div>
       <div class="csempe">
         <span class="c-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.14-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.14a.5.5 0 0 1 .96 0L14.06 8.5A2 2 0 0 0 15.5 9.94l6.14 1.58a.5.5 0 0 1 0 .96L15.5 14.06a2 2 0 0 0-1.44 1.44l-1.58 6.14a.5.5 0 0 1-.96 0z"/></svg></span>
-        <h3>Match</h3>
-        <p>AI shows you why you fit: shared interests, languages, travel style. Before you even write.</p>
+        <h3>Who fits you</h3>
+        <p>AI shows you why you&#x27;d get on: shared interests, languages, travel style. Before you even write.</p>
         
       </div>
       <div class="csempe">
         <span class="c-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></span>
-        <h3>Travel window</h3>
-        <p>Say when and where you&#x27;ll be. Only people whose dates and filters fit yours see it, not the whole internet.</p>
+        <h3>When and where you&#x27;ll be</h3>
+        <p>Say when and where you&#x27;ll be (we call it a travel window). Only people whose dates and settings fit yours see it, not the whole internet.</p>
         
       </div>
       <div class="csempe">
         <span class="c-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></svg></span>
         <h3>Aihoy! meet-up</h3>
-        <p>A few hundred metres apart? A compass and distance lead you there or, if you choose it, your exact location, only for the meet-up. Only if you both say yes.</p>
+        <p>A few hundred metres apart? The app guides you to each other with a compass and the distance. If you both want, you can share your exact location, but only for the meet-up. It only starts if you both say yes.</p>
         
       </div>
       <div class="csempe">
@@ -480,32 +493,32 @@ html.is-android .hos .g2-d,html.is-ios .hos .g2-d{display:none}
       <div class="csempe">
         <span class="c-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></svg></span>
         <h3>Can&#x27;t find it? Post it</h3>
-        <p><span class="v">Spotted a six-seat boat on the beach? An idea and a date are enough, and the people who want exactly that will come.</span><span class="f">Organising a convoy, or just looking for company on a mountain trip? An idea and a date are enough.</span></p>
+        <p><span class="v">Spotted a six-seat boat on the beach? An idea and a date are enough, and people who want exactly that can join.</span><span class="f">Driving out with several cars, or just looking for company on a mountain trip? An idea and a date are enough.</span></p>
         
       </div>
       <div class="csempe">
         <span class="c-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></svg></span>
         <h3>More people, lower price</h3>
-        <p><span class="v">Six on a private boat pay about the same each as on a crowded big one. A real private trip in Zadar: about €170, for up to 7.</span><span class="f">Share the cost of the 4x4, the fuel or the guide: per person, per vehicle or for the whole group.</span></p>
+        <p><span class="v">Six on a private boat pay about the same each as on a crowded big one. A real private trip in Zadar: about €170, for up to 7.</span><span class="f">On land, share the cost of the 4x4, the fuel or the guide: per person, per vehicle or for the whole group.</span></p>
         
       </div>
   </div>
 </section>
 
 <section class="blokk" id="modok">
-  <div class="blokk-fej"><h2>Two modes, one app</h2><p>One tap in the header and the app switches. Your account, chats and settings stay the same, only the view changes.</p></div>
+  <div class="blokk-fej"><h2>Two modes, one app</h2><p>One tap at the top of the app switches between water and land. Your account, chats and settings stay the same, only the view changes.</p></div>
   <div class="mod-racs">
       <div class="mod-kartya mk-viz">
         <div class="mk-szoveg">
           <div class="mk-fej"><span class="mk-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22V8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/><circle cx="12" cy="5" r="3"/></svg></span><div><h3>Aihoy!</h3><span>On the water</span></div></div>
-          <ul><li>Boat trips, sailing, snorkelling, diving</li><li>Charter with or without a skipper</li><li>Skipper pricing: the crew aren&#x27;t paying seats</li><li>Greek islands, the Adriatic, Lake Balaton</li></ul>
+          <ul><li>Boat trips, sailing, snorkelling, diving</li><li>Rent a boat with or without a skipper</li><li>With a skipper, you don&#x27;t pay for the skipper&#x27;s seat</li><li>Greek islands, the Adriatic, Lake Balaton</li></ul>
         </div>
         <div class="mk-kep"><img src="/screen-radar.jpg" width="620" height="1058" alt="Aihoy! Radar: filters by language, age group, role and group size" loading="lazy"></div>
       </div>
       <div class="mod-kartya mk-fold">
         <div class="mk-szoveg">
           <div class="mk-fej"><span class="mk-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg></span><div><h3>TerrAihoy!</h3><span>On land and snow</span></div></div>
-          <ul><li>4x4 and motorbike tours, in convoy too</li><li>Cycling, hiking, wild camping</li><li>Ski weeks, ski camps, snowshoe hikes</li><li>Bring your own vehicle or take a free seat</li></ul>
+          <ul><li>4x4 and motorbike tours, also with several vehicles together</li><li>Cycling, hiking, wild camping</li><li>Ski weeks, ski camps, snowshoe hikes</li><li>Bring your own vehicle or take a free seat</li></ul>
         </div>
         <div class="mk-kep"><picture><source type="image/webp" srcset="/screen-terra-radar.webp"><img src="/screen-terra-radar.jpg" width="620" height="1023" alt="TerrAihoy! radar: people and organisers" loading="lazy"></picture></div>
       </div>
@@ -520,9 +533,9 @@ html.is-android .hos .g2-d,html.is-ios .hos .g2-d{display:none}
 </section>
 
 <section class="blokk" id="szervezoknek">
-  <div class="blokk-fej"><h2>For organisers</h2><p>Charter, tour organiser, boat or vehicle rental? Set it up once and let it run.</p></div>
+  <div class="blokk-fej"><h2>For organisers</h2><p>Rent out boats, run tours or hire out vehicles? Post your programme once, and people will find you.</p></div>
   <p class="lapoz-jel">Swipe for more →</p>
-  <div class="kis-racs"><div class="kis-csempe"><span class="kc-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></span><div><strong>Recurring trips</strong><p>14 days × 3 slots in one go.</p></div></div><div class="kis-csempe"><span class="kc-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg></span><div><strong>Booking management</strong><p>Requests, approvals, headcount, cancellations with a reason. A deleted trip can be reposted with one tap for 180 days.</p></div></div><div class="kis-csempe"><span class="kc-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></svg></span><div><strong>Company page</strong><p>All your programmes in one place, water and land kept apart.</p></div></div><div class="kis-csempe"><span class="kc-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg></span><div><strong>Galleries with captions</strong><p>Boat, vehicle, equipment, each with a caption.</p></div></div><div class="kis-csempe"><span class="kc-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span><div><strong>Flexible dates</strong><p>Set the window and the trip length, and agree the days with the people who apply.</p></div></div><div class="kis-csempe"><span class="kc-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></svg></span><div><strong>Clear pricing</strong><p>Per person, per vehicle or per group, with a minimum headcount and a vehicle limit.</p></div></div><div class="kis-csempe"><span class="kc-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span><div><strong>Your own link + web search</strong><p>Every trip gets a link and can be found on the web, even without the app.</p></div></div><div class="kis-csempe"><span class="kc-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h12"/><path d="M4 14h9"/><path d="M19 6a7.7 7.7 0 0 0-5.2-2A7.9 7.9 0 0 0 6 12c0 4.4 3.5 8 7.8 8 2 0 3.8-.8 5.2-2"/></svg></span><div><strong>Zero commission today</strong><p>We take nothing from bookings today. If it ever has to come, it stays single-digit and capped.</p></div></div></div>
+  <div class="kis-racs"><div class="kis-csempe"><span class="kc-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></span><div><strong>Recurring trips</strong><p>Post the same trip for many dates at once, for example two weeks with three departures a day.</p></div></div><div class="kis-csempe"><span class="kc-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg></span><div><strong>Booking management</strong><p>See who applied, accept or decline, keep track of numbers, and give a reason if you have to cancel. A deleted trip can be reposted with one tap for 180 days.</p></div></div><div class="kis-csempe"><span class="kc-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></svg></span><div><strong>Company page</strong><p>All your programmes in one place, with water and land kept separate.</p></div></div><div class="kis-csempe"><span class="kc-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg></span><div><strong>Photos with captions</strong><p>Photos of the boat, vehicle and equipment, each with a few words underneath.</p></div></div><div class="kis-csempe"><span class="kc-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span><div><strong>Flexible dates</strong><p>Say which period and how many days, and agree the exact days with the people who apply.</p></div></div><div class="kis-csempe"><span class="kc-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></svg></span><div><strong>Clear pricing</strong><p>Per person, per vehicle or for the whole group.</p></div></div><div class="kis-csempe"><span class="kc-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span><div><strong>Your own link + web search</strong><p>Every trip gets its own link to share, and people can find it on the web even without the app.</p></div></div><div class="kis-csempe"><span class="kc-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h12"/><path d="M4 14h9"/><path d="M19 6a7.7 7.7 0 0 0-5.2-2A7.9 7.9 0 0 0 6 12c0 4.4 3.5 8 7.8 8 2 0 3.8-.8 5.2-2"/></svg></span><div><strong>Zero commission today</strong><p>Later it stays shamelessly low: always single-digit, never 9%, with a cap. It runs on an honesty box: the community keeps the app alive, not a rip-off corporation&#x27;s profit.</p></div></div></div>
   <div class="kozep"><a class="szoveg-link" href="/pitch_business-2">More for organisers <svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a><span class="pont-koz">·</span><a class="szoveg-link" href="/principles#money">How we keep the app going <svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
 </section>
 
@@ -638,5 +651,15 @@ function seek(e) { const r = document.getElementById('sp-bar').getBoundingClient
 audio.addEventListener('timeupdate', () => { if (audio.duration) spFill.style.width = (audio.currentTime / audio.duration * 100) + '%'; });
 </script>
 <script>(function(){var h=document.querySelector('.fejlec'),g=h&&h.querySelector('.brand-logo');if(!g)return;var erinto=window.matchMedia&&matchMedia('(hover: none)').matches;g.addEventListener('click',function(e){if(erinto&&!h.classList.contains('nyitva')){e.preventDefault();e.stopPropagation();h.classList.add('nyitva');}});document.addEventListener('click',function(e){if(!g.contains(e.target))h.classList.remove('nyitva');});document.addEventListener('keydown',function(e){if(e.key==='Escape')h.classList.remove('nyitva');});window.addEventListener('scroll',function(){h.classList.remove('nyitva');},{passive:true});})();</script>
+<script>(function(){var vs=[].slice.call(document.querySelectorAll('.vid video'));if(!vs.length)return;
+var lassu=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function betolt(v){if(!v.getAttribute('src')){v.src=v.dataset.src;}}
+vs.forEach(function(v){v.addEventListener('click',function(){betolt(v);if(v.paused){v.play().catch(function(){});}else{v.pause();}});});
+[].slice.call(document.querySelectorAll('.vid .hang')).forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();var v=b.parentNode.querySelector('video');betolt(v);
+vs.forEach(function(m){if(m!==v){m.muted=true;var mb=m.parentNode.querySelector('.hang');if(mb){mb.classList.remove('szol');}}});
+v.muted=!v.muted;b.classList.toggle('szol',!v.muted);b.setAttribute('aria-pressed',String(!v.muted));if(v.paused){v.play().catch(function(){});}});});
+if(lassu||!('IntersectionObserver' in window))return;
+var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){betolt(v);v.play().catch(function(){});}else{v.pause();}});},{threshold:.55});
+vs.forEach(function(v){io.observe(v);});})();</script>
 </body>
 </html>
