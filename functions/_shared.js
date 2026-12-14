@@ -879,6 +879,7 @@ function shell({ lang, title, ogTitle, ogDesc, ogImage, ogUrl, noindex, inner })
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(ogDesc)}">
 ${noindex ? '<meta name="robots" content="noindex">' : ''}
+${ogUrl && !noindex ? `<link rel="canonical" href="${esc(ogUrl)}">` : ''}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Aihoy!">
 <meta property="og:locale" content="${esc(l)}">

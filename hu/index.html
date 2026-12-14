@@ -303,6 +303,12 @@ h2{font-weight:800;letter-spacing:-.025em}
 @media(min-width:861px){.kez{white-space:nowrap}}
 .hos-lead{font-size:18.5px;line-height:1.55;color:#D6DFE6;max-width:560px;margin-top:20px}
 .hos-lead b{color:#fff;font-weight:600}
+/* 253: a szlogen mellett a 3 fókusz (túrák · közös költség · ismerkedés) */
+.hos-3{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px;max-width:560px}
+.hos-3 a{display:flex;align-items:center;gap:14px;text-decoration:none;color:#D6DFE6;font-size:16px;line-height:1.4;padding:10px 16px 10px 10px;border-radius:14px;background:rgba(8,18,32,.5);border:1px solid rgba(255,255,255,.09);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background .15s,border-color .15s}
+.hos-3 a:hover{background:rgba(8,18,32,.68);border-color:var(--acc-keret)}
+.hos-3 .h3-ic{flex:none;width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:var(--acc-halvany);color:var(--acc);border:1px solid var(--acc-keret)}
+.hos-3 b{display:block;color:#fff;font-weight:700;font-size:17px;line-height:1.25}
 .hos .hos-gombok{gap:22px;align-items:center;margin-top:28px}
 .hos .g1{border-radius:12px;padding:15px 24px;font-size:17px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .hos .g2{display:none;align-items:center;gap:8px;color:#fff;font-weight:600;font-size:16px;text-decoration:none;
@@ -337,6 +343,10 @@ html.is-android .hos .g2-d,html.is-ios .hos .g2-d{display:none}
   .hos h1{font-size:38px}
   .kez{font-size:36px;margin-top:16px}
   .hos-lead{font-size:16.5px;margin-top:14px}
+  .hos-3{margin-top:16px;gap:8px}
+  .hos-3 a{font-size:14.5px;padding:8px 12px 8px 8px;gap:12px}
+  .hos-3 .h3-ic{width:36px;height:36px}
+  .hos-3 b{font-size:16px}
   .hos .hos-gombok{gap:16px;margin-top:20px}
   .hos .g1{width:100%}
 }
@@ -378,7 +388,11 @@ html.is-android .hos .g2-d,html.is-ios .hos .g2-d{display:none}
     <div>
       <h1>Nem úticélt keresel.<span class="m">Társat és <span class="alah">szabad helyet<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 12 C 60 4, 140 3, 296 9 M 30 17 C 110 11, 200 12, 280 15" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></span>, ott és akkor.</span></h1>
       <p class="kez">Az app dolgozik, te nyaralsz.</p>
-      <p class="hos-lead"><b>Nincs túra ott, ahova mész?</b> Akkor is használd: állítsd be, mikor és hol leszel, és az app összeköt azzal, aki akkor ott lesz. Vagy tedd fel a saját ötletedet, és jelentkeznek hozzá mások.</p>
+      <ul class="hos-3">
+        <li><a href="/turak" onclick="gtag('event','hero3_turak')"><span class="h3-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg></span><span><b>Túrák és programok</b>Tedd fel a sajátodat, vagy jelentkezz másokéra.</span></a></li>
+        <li><a href="#egyutt" onclick="gtag('event','hero3_kozos')"><span class="h3-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></svg></span><span><b>Közös költség</b>Ami egyedül drága, azt együtt foglaljátok le, és megosztjátok az árát.</span></a></li>
+        <li><a href="#mit-tud" onclick="gtag('event','hero3_ismerkedes')"><span class="h3-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span><b>Ismerkedés</b>Összeköt azokkal, akik akkor ott lesznek, és illenek hozzád.</span></a></li>
+      </ul>
       <div class="hos-gombok">
         <a class="gomb g1" href="/turak" onclick="gtag('event','hero_turak')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>Nézd meg, hova férsz be</a>
         <a class="g2 g2-d" href="#letoltes" onclick="gtag('event','hero_ablak')">Állítsd be, mikor és hol leszel</a>
