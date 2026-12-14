@@ -1,310 +1,261 @@
 <!DOCTYPE html>
 <html lang="hu">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Aihoy! — Hajósoknak &amp; Szervezőknek | Töltsd meg a hajódat</title>
-<meta name="description" content="Aihoy! hajósoknak és túraszervezőknek: hirdesd a túráidat, a foglalást az app kezeli. Ismétlődő túrák, kapitányos árazás, chat fordítóval — jutalék nélkül.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aihoy! szervezőknek | Töltsd meg a szabad helyeidet, jutalék nélkül</title>
+<meta name="description" content="Hajót adsz bérbe, túrát szervezel vagy járművet kölcsönzöl? Töltsd fel egyszer, és a hozzád illő vendégek megtalálnak. Ma nulla jutalék, az első 30 alapító szervezőnek örökre.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://aihoy.app/hu/pitch_business-2">
-<link rel="alternate" hreflang="en" href="https://aihoy.app/pitch_business-2">
 <link rel="alternate" hreflang="hu" href="https://aihoy.app/hu/pitch_business-2">
+<link rel="alternate" hreflang="en" href="https://aihoy.app/pitch_business-2">
 <link rel="alternate" hreflang="x-default" href="https://aihoy.app/pitch_business-2">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#0A1628">
-
-<meta property="og:site_name" content="Aihoy!">
-<meta property="og:title" content="Aihoy! — Hajósoknak &amp; Szervezőknek">
-<meta property="og:description" content="Aihoy! hajósoknak és túraszervezőknek: hirdesd a túráidat, a foglalást az app kezeli. Ismétlődő túrák, kapitányos árazás, chat fordítóval — jutalék nélkül.">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Aihoy!">
 <meta property="og:locale" content="hu_HU">
-<meta property="og:url" content="https://aihoy.app/hu/pitch_business-2">
-<meta property="og:image" content="https://aihoy.app/og-image.jpg">
+<meta property="og:title" content="Aihoy! szervezőknek | Töltsd meg a szabad helyeidet, jutalék nélkül">
+<meta property="og:description" content="Hajót adsz bérbe, túrát szervezel vagy járművet kölcsönzöl? Töltsd fel egyszer, és a hozzád illő vendégek megtalálnak. Ma nulla jutalék, az első 30 alapító szervezőnek örökre.">
+<meta property="og:image" content="https://aihoy.app/og-hu-2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Aihoy!">
+<meta property="og:url" content="https://aihoy.app/hu/pitch_business-2">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@aihoy_app">
-
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0A1628">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,700;0,900;1,300&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<!-- Hero-kép előtöltése (mobilon a függőleges vágat) -->
-<link rel="preload" as="image" type="image/webp" imagesrcset="/img/marina-m-720.webp 720w, /img/marina-m-1080.webp 1080w" imagesizes="100vw" media="(max-width: 700px)" fetchpriority="high">
-<link rel="preload" as="image" type="image/webp" imagesrcset="/img/marina-1280.webp 1280w, /img/marina-1920.webp 1920w, /img/marina-2560.webp 2560w" imagesizes="100vw" media="(min-width: 701px)" fetchpriority="high">
-
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Caveat:wght@700&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<script>(function(){try{var d=document.documentElement;var mh=+new Intl.DateTimeFormat('en',{timeZone:'Europe/Budapest',month:'numeric'}).format(new Date()),ev=(location.search.match(/evszak=(tavasz|nyar|osz|tel)/)||[])[1]||(mh>=3&&mh<=5?'tavasz':mh>=6&&mh<=8?'nyar':mh>=9&&mh<=11?'osz':'tel');d.setAttribute('data-evszak',ev);if(!d.hasAttribute('data-mod'))d.setAttribute('data-mod',localStorage.getItem('aihoy_mod')==='fold'?'fold':'viz');}catch(e){}})();</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7NXGL1PPX6"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-7NXGL1PPX6');</script>
 <style>
-:root {
-  /* Ugyanazok a tokenek, mint a főoldalon */
-  --ocean: #0A1628; --ocean2: #0E1C30; --surface: #13233A;
-  --text: #EAF1F5; --textsec: #9BAFC0;
-  --accent: #147A71; --accent-hover: #106B63; --accent-ink: #3BAE9F;
-  --line: rgba(234,241,245,0.09); --line-strong: rgba(234,241,245,0.18);
-  --shade: 6,14,26;
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px;--acc:#3BAE9F;--arany:#D4A548}
+body{background:#0A1628;color:#EAF1F5;font-family:'Outfit',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.65;overflow-x:hidden}
+a{color:#3BAE9F}
+img,video{max-width:100%;display:block}
+.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ic-s{width:16px;height:16px}
+:focus-visible{outline:2px solid #3BAE9F;outline-offset:3px}
+.belso{max-width:1100px;margin:0 auto;padding:0 22px}
+/* hős */
+.hos{position:relative;isolation:isolate;overflow:hidden;padding:64px 0 70px}
+.hos-kep{position:absolute;inset:0;z-index:-1}
+.hos-kep img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.hos-kep::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,14,26,.9) 0%,rgba(6,14,26,.72) 46%,rgba(6,14,26,.35) 100%),linear-gradient(180deg,rgba(6,14,26,.25) 0%,rgba(6,14,26,0) 50%,#0A1628 100%)}
+.kicker{display:inline-flex;align-items:center;gap:8px;color:#3BAE9F;font-weight:600;font-size:14px;letter-spacing:.05em;text-transform:uppercase;margin-bottom:14px}
+h1{font-family:'Archivo',system-ui,sans-serif;font-weight:800;font-size:clamp(36px,6vw,62px);line-height:1.04;letter-spacing:-.02em;color:#fff;max-width:760px}
+.kez{font-family:'Caveat',cursive;font-weight:700;font-size:clamp(28px,3.3vw,40px);line-height:1.1;color:var(--kezszin,#6FD9C7);transform:rotate(-2deg);transform-origin:left center;margin:14px 0 16px}
+html[data-evszak="tavasz"]{--kezszin:#F4A9C4}html[data-evszak="nyar"]{--kezszin:#6FD9C7}html[data-evszak="osz"]{--kezszin:#E9A65F}html[data-evszak="tel"]{--kezszin:#B4DDF3}
+.lead{max-width:620px;color:#D5E0E8;font-size:18px;line-height:1.65;margin-bottom:26px}
+.lead b{color:#fff;font-weight:600}
+.gombok{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.gomb{display:inline-flex;align-items:center;gap:9px;padding:13px 20px;border-radius:999px;background:#3BAE9F;color:#06131F;font-weight:600;font-size:15.5px;text-decoration:none;border:1px solid transparent;transition:filter .2s,transform .2s}
+.gomb:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.gomb.masod{background:rgba(6,14,26,.45);color:#EAF1F5;border-color:rgba(255,255,255,.3)}
+.gomb .ic{width:18px;height:18px}
+.gomb .tele{fill:currentColor;stroke:none}
+.lab-sor{color:#9BAFC0;font-size:14px;margin-top:16px}
+/* blokkok */
+.blokk{padding:64px 0}
+.blokk.sotet{background:#0E1C30}
+.blokk-fej{max-width:720px;margin-bottom:30px}
+.blokk-fej.kozep{margin-left:auto;margin-right:auto;text-align:center}
+.cimke{color:#3BAE9F;font-weight:600;font-size:13.5px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+h2{font-family:'Archivo',system-ui,sans-serif;font-weight:800;font-size:clamp(27px,3.6vw,38px);line-height:1.12;letter-spacing:-.01em;color:#fff}
+.blokk-fej p{color:#C9D5DE;font-size:17px;margin-top:12px}
+/* 3 fókusz */
+.fokusz{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.fk{background:#13233A;border:1px solid rgba(234,241,245,.09);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:10px;text-decoration:none;color:inherit;transition:border-color .2s,transform .2s}
+a.fk:hover{border-color:rgba(59,174,159,.5);transform:translateY(-2px)}
+.fk-ic,.cs-ic{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;background:rgba(59,174,159,.12);border:1px solid rgba(59,174,159,.35);color:#3BAE9F;flex:none}
+.fk-ic .ic,.cs-ic .ic{width:22px;height:22px}
+.fk h3,.cs h3{font-family:'Archivo',system-ui,sans-serif;font-size:20px;line-height:1.2;color:#fff}
+.fk p,.cs p{color:#C9D5DE;font-size:15.5px}
+.fk .tov{margin-top:auto;color:#3BAE9F;font-weight:600;font-size:14.5px;display:inline-flex;gap:6px;align-items:center}
+/* personák */
+.personak{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.persona{background:#13233A;border:1px solid rgba(234,241,245,.09);border-radius:20px;padding:24px}
+.p-fej{display:flex;align-items:center;gap:13px;margin-bottom:12px}
+.p-nev{font-weight:600;font-size:17px;color:#fff;line-height:1.3}
+.p-meta{font-size:13.5px;color:#93A7B8}
+.persona p{color:#C9D5DE;font-size:15.5px}
+.idezet{font-family:'Caveat',cursive;font-weight:700;font-size:25px;line-height:1.2;color:var(--kezszin,#6FD9C7);margin-top:12px}
+/* lépések */
+.lepesek{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px}
+.lepesek li{background:#13233A;border:1px solid rgba(234,241,245,.09);border-radius:20px;padding:22px}
+.lsz{display:inline-flex;width:38px;height:38px;border-radius:50%;align-items:center;justify-content:center;font-family:'Archivo',system-ui,sans-serif;font-weight:800;font-size:18px;color:#06131F;background:#3BAE9F;margin-bottom:12px}
+.lepesek strong{display:block;color:#fff;font-size:17.5px;margin-bottom:4px}
+.lepesek p{color:#C9D5DE;font-size:15.5px}
+/* két oszlop videóval */
+.ket{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:48px;align-items:center}
+.ket.fordit{grid-template-columns:300px minmax(0,1fr)}
+.ket.fordit .vid{order:-1}
+.pontok{list-style:none;display:flex;flex-direction:column;gap:16px;margin-top:22px}
+.pontok li{display:flex;gap:14px;align-items:flex-start}
+.pontok h3{font-size:17px;color:#fff;margin-bottom:2px;font-weight:600}
+.pontok p{color:#C9D5DE;font-size:15.5px}
+.vid{position:relative;border-radius:28px;overflow:hidden;border:2px solid rgba(255,255,255,.14);box-shadow:0 26px 70px rgba(0,0,0,.55);background:#0F1E33;aspect-ratio:9/16}
+.vid video{width:100%;height:100%;object-fit:cover}
+.vid figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 16px 14px;font-size:14px;color:#fff;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.65))}
+.hang{position:absolute;bottom:12px;right:12px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(6,14,26,.55);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.hang .nema{display:inline}.hang .hullam{display:none}
+.hang[aria-pressed="true"] .nema{display:none}.hang[aria-pressed="true"] .hullam{display:inline}
+/* csempék */
+.csempek{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.cs{background:#13233A;border:1px solid rgba(234,241,245,.09);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.cs h3{font-size:18px}
+/* kiemelt dobozok */
+.doboz{background:#13233A;border:1px solid rgba(234,241,245,.09);border-radius:22px;padding:28px}
+.doboz p{color:#D5E0E8;font-size:16px;margin-bottom:12px}
+.doboz p:last-child{margin-bottom:0}
+.doboz b{color:#fff}
+.doboz.zold{border-color:rgba(59,174,159,.45);background:linear-gradient(135deg,#13233A,#0F2A33)}
+.doboz.arany{border-color:rgba(212,165,72,.5);background:linear-gradient(135deg,#13233A,#2A2414)}
+.doboz.arany .fk-ic{background:rgba(212,165,72,.14);border-color:rgba(212,165,72,.5);color:var(--arany)}
+.doboz-fej{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.doboz-fej h3{font-family:'Archivo',system-ui,sans-serif;font-size:22px;color:#fff;line-height:1.2}
+.ketdoboz{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.lista{list-style:none;display:flex;flex-direction:column;gap:8px;margin:4px 0 14px}
+.lista li{position:relative;padding-left:22px;color:#D5E0E8;font-size:15.5px}
+.lista li::before{content:'';position:absolute;left:4px;top:.68em;width:7px;height:7px;border-radius:50%;background:#3BAE9F}
+.doboz.arany .lista li::before{background:var(--arany)}
+.halk{color:#9BAFC0;font-size:.94em}
+.szam{font-family:'Archivo',system-ui,sans-serif;font-weight:800;color:var(--arany)}
+.tovabb{display:inline-flex;align-items:center;gap:6px;font-weight:600;text-decoration:none;font-size:15px}
+.tovabb:hover{text-decoration:underline}
+/* zárás */
+.zaro{position:relative;isolation:isolate;overflow:hidden;text-align:center;padding:96px 0 90px}
+.zaro .hos-kep::after{background:linear-gradient(180deg,#0A1628 0%,rgba(6,14,26,.7) 30%,rgba(6,14,26,.72) 70%,#0A1628 100%)}
+.zaro h2{margin-bottom:12px}
+.zaro p{max-width:600px;margin:0 auto 26px;color:#D5E0E8;font-size:17px}
+.zaro .gombok{justify-content:center}
+.lab{text-align:center;color:#6B8196;font-size:13.5px;padding:26px 20px 44px;border-top:1px solid rgba(255,255,255,.06)}
+.lab a{color:#9BAFC0;text-decoration:none}
+.lab a:hover{color:#EAF1F5}
+.lab .mail{display:block;margin-top:10px}
+.lab .mail a{color:#3BAE9F}
+@media (max-width:900px){
+  .fokusz{grid-template-columns:1fr}
+  .ket,.ket.fordit{grid-template-columns:1fr;gap:30px}
+  .ket .vid,.ket.fordit .vid{order:0;width:min(270px,74%);margin:0 auto}
+  .ketdoboz{grid-template-columns:1fr}
+  .csempek{grid-template-columns:1fr 1fr}
 }
-* { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { font-family: 'Outfit', sans-serif; background: var(--ocean); color: var(--text); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
-img { max-width: 100%; }
-:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 3px; }
-.ic { width: 1em; height: 1em; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
-.ic-solid { fill: currentColor; }
-
-/* ── Felső sáv ── */
-nav {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 200; height: 58px; padding: 0 20px;
-  display: flex; align-items: center; justify-content: space-between;
-  background: rgba(10,22,40,0.72); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--line);
+@media (max-width:700px){
+  .personak{grid-template-columns:1fr}
+  .csempek{grid-template-columns:1fr}
+  .hos{padding:44px 0 54px}
+  .hos-kep::after{background:linear-gradient(180deg,rgba(6,14,26,.72) 0%,rgba(6,14,26,.8) 60%,#0A1628 100%)}
+  .lead{font-size:16.5px}
+  .blokk{padding:50px 0}
+  .doboz{padding:22px 18px}
+  .gomb{padding:12px 17px;font-size:15px}
 }
-.nav-logo { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 900; color: #fff; text-decoration: none; }
-.nav-right { display: flex; align-items: center; gap: 14px; }
-.nav-back { display: inline-flex; align-items: center; gap: 6px; color: var(--textsec); text-decoration: none; font-size: 14px; transition: color 0.2s; }
-.nav-back .ic { width: 16px; height: 16px; }
-.nav-back:hover { color: var(--text); }
-.lang-bar { display: flex; gap: 2px; padding: 3px; border: 1px solid var(--line-strong); border-radius: 100px; }
-.lang-btn { display: inline-flex; align-items: center; padding: 5px 10px; border-radius: 100px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; line-height: 1; color: var(--textsec); text-decoration: none; transition: background 0.2s, color 0.2s; }
-.lang-btn:hover { color: var(--text); background: rgba(234,241,245,0.08); }
-.lang-btn.active { color: var(--text); background: rgba(234,241,245,0.14); }
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
-/* ── Hero (fotós háttér) ── */
-.hero {
-  position: relative; isolation: isolate; overflow: hidden;
-  min-height: 88vh; min-height: 88svh;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
-  padding: 110px 24px 80px; background: var(--ocean);
-}
-.hero-media { position: absolute; inset: 0; z-index: -1; }
-.hero-media img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
-.hero-media::after {
-  content: ''; position: absolute; inset: 0;
-  background:
-    radial-gradient(ellipse 62% 56% at 50% 52%, rgba(var(--shade),0.62) 0%, rgba(var(--shade),0) 74%),
-    linear-gradient(180deg, rgba(var(--shade),0.64) 0%, rgba(var(--shade),0.46) 30%, rgba(var(--shade),0.58) 68%, var(--ocean) 100%);
-}
-.hero .badge {
-  display: inline-flex; align-items: center; gap: 8px; margin-bottom: 26px;
-  padding: 7px 16px; border-radius: 100px; font-size: 13px; font-weight: 600; color: #fff;
-  background: rgba(var(--shade),0.45); border: 1px solid var(--line-strong);
-  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-}
-.hero .badge .ic { width: 16px; height: 16px; }
-.hero h1 {
-  font-family: 'Fraunces', serif; font-size: clamp(40px, 8vw, 72px); font-weight: 900;
-  line-height: 1.05; letter-spacing: -0.02em; max-width: 820px; margin-bottom: 20px;
-  color: #fff; text-shadow: 0 2px 30px rgba(0,0,0,0.35);
-}
-.hero .lead { max-width: 600px; font-size: 18px; line-height: 1.7; color: rgba(234,241,245,0.88); margin-bottom: 38px; text-shadow: 0 1px 14px rgba(0,0,0,0.5); }
-.hero .lead strong { color: #fff; font-weight: 600; }
+/* 245: egységes fejléc, ugyanaz, mint a főoldalon */
+html{--logo:url(/img/logo-fo-256.webp);--logo512:url(/img/logo-fo-512.webp);--nagylogo:url(/img/evszak-nyar-512.webp)}
+html[data-evszak="tavasz"]{--nagylogo:url(/img/evszak-tavasz-512.webp)}
+html[data-evszak="nyar"]{--nagylogo:url(/img/evszak-nyar-512.webp)}
+html[data-evszak="osz"]{--nagylogo:url(/img/evszak-osz-512.webp)}
+html[data-evszak="tel"]{--nagylogo:url(/img/evszak-tel-512.webp)}
+html[data-mod="fold"]{--logo:var(--nagylogo);--logo512:var(--nagylogo)}
+.fejlec{top:0;z-index:20;display:flex;align-items:center;gap:18px;padding:10px 22px;background:color-mix(in srgb,var(--bg,#0A1628) 86%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.07);font-family:'Outfit',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;line-height:1.6}
+.brand{display:flex;align-items:center;gap:13px;font-family:'Archivo',system-ui,sans-serif;font-weight:800;font-size:23px;letter-spacing:-.02em;text-decoration:none;color:#fff;margin:0}
+.brand-logo{width:68px;height:68px;flex:none;border-radius:17px;background:var(--logo) center/cover;transform:rotate(-4deg);border:2px solid rgba(255,255,255,.9);box-shadow:0 8px 22px rgba(0,0,0,.45);margin:-5px 0 -25px;transition:transform .25s}
+.brand:hover .brand-logo{transform:rotate(0) scale(1.04)}
+.fomenu{display:flex;gap:18px;margin-left:8px;font-size:15px}
+.fomenu a{text-decoration:none;color:#C9D5DE;white-space:nowrap}
+.fomenu a:hover,.fomenu a.akt{color:#fff}
+.fomenu a.akt{font-weight:600;box-shadow:inset 0 -2px 0 var(--acc,#3BAE9F)}
+.fej-jobb{margin-left:auto;display:flex;align-items:center;gap:10px}
+.fej-jobb .nyelv{font-size:13.5px;font-weight:700;text-decoration:none;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 11px;color:#C9D5DE}
+.fej-jobb .nyelv:hover{color:#fff}
+@media (max-width:1020px){.fejlec{flex-wrap:wrap;row-gap:4px}.fomenu{order:3;width:100%;margin:0;gap:18px;font-size:14.5px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;padding-bottom:3px}.fomenu::-webkit-scrollbar{display:none}}
+@media (max-width:700px){.fejlec{padding:9px 14px;gap:10px}.brand-logo{width:54px;height:54px;border-radius:14px;margin:-4px 0 -10px}}
+.fejlec{position:sticky}
+.logo-nagy{position:absolute;left:14px;top:calc(100% + 14px);width:300px;height:300px;border-radius:32px;background:#0A1628 var(--logo512) center/cover;border:3px solid #fff;box-shadow:0 30px 80px rgba(0,0,0,.6);opacity:0;visibility:hidden;transform:scale(.22) rotate(-4deg);transform-origin:40px -50px;transition:opacity .2s,transform .3s cubic-bezier(.2,.8,.2,1),visibility .3s;pointer-events:none;z-index:40}
+@media (hover:hover){.fejlec:has(.brand-logo:hover) .logo-nagy{opacity:1;visibility:visible;transform:none}}
+.fejlec.nyitva .logo-nagy{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+.brand-logo{cursor:zoom-in}
+@media (max-width:700px){.logo-nagy{left:10px;width:min(280px,78vw);height:min(280px,78vw)}}
 
-/* ── Gombok ── */
-.btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-  padding: 15px 30px; border-radius: 100px; border: 1px solid transparent;
-  font-family: inherit; font-size: 15px; font-weight: 600; line-height: 1.2;
-  text-decoration: none; cursor: pointer; transition: transform 0.2s, background 0.2s;
-}
-.btn .ic { width: 18px; height: 18px; }
-.btn:hover { transform: translateY(-1px); }
-.btn-primary { background: var(--accent); color: #fff; box-shadow: 0 6px 20px rgba(0,0,0,0.25); }
-.btn-primary:hover { background: var(--accent-hover); }
-
-/* ── Szekciók ── */
-.section { padding: 88px 24px; max-width: 1000px; margin: 0 auto; }
-.section-tag { font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent-ink); font-weight: 600; margin-bottom: 14px; text-align: center; }
-.section-title { font-family: 'Fraunces', serif; font-size: clamp(26px, 5vw, 42px); font-weight: 700; line-height: 1.12; letter-spacing: -0.01em; text-align: center; margin-bottom: 16px; }
-.section-lead { font-size: 17px; color: var(--textsec); line-height: 1.7; text-align: center; max-width: 640px; margin: 0 auto 48px; }
-.alt { background: var(--ocean2); }
-
-/* ── Personák ── */
-.personas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 16px; }
-.persona { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 26px; }
-.persona-head { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
-.persona-avatar { width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line-strong); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--text); }
-.persona-avatar .ic { width: 22px; height: 22px; }
-.persona-name { font-weight: 600; font-size: 17px; color: var(--text); }
-.persona-meta { font-size: 13px; color: var(--textsec); }
-.persona-story { font-size: 14.5px; color: var(--textsec); line-height: 1.7; margin-bottom: 14px; }
-.persona-quote { font-family: 'Fraunces', serif; font-size: 16px; font-style: italic; font-weight: 300; color: var(--text); line-height: 1.55; border-left: 2px solid var(--accent-ink); padding-left: 14px; }
-
-/* ── Lépések ── */
-.steps { max-width: 760px; margin: 0 auto; }
-.step { display: flex; gap: 20px; margin-bottom: 28px; align-items: flex-start; }
-.step:last-child { margin-bottom: 0; }
-.step-num { flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line-strong); color: var(--text); font-family: 'Fraunces', serif; font-weight: 700; font-size: 19px; display: flex; align-items: center; justify-content: center; }
-.step-body { padding-top: 2px; }
-.step-body h4 { font-size: 17px; font-weight: 600; margin-bottom: 6px; color: var(--text); }
-.step-body p { font-size: 15px; color: var(--textsec); line-height: 1.7; }
-.step-body strong { color: var(--text); font-weight: 600; }
-
-/* ── Funkciókártyák ── */
-.feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 16px; }
-.feature { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 24px 24px 26px; transition: transform 0.2s, border-color 0.2s; }
-.feature:hover { transform: translateY(-2px); border-color: var(--line-strong); }
-.f-ic { display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 11px; border: 1px solid var(--line-strong); color: var(--text); margin-bottom: 18px; }
-.f-ic .ic { width: 20px; height: 20px; }
-.feature h3 { font-size: 16.5px; font-weight: 600; margin-bottom: 8px; color: var(--text); }
-.feature p { font-size: 14.5px; color: var(--textsec); line-height: 1.65; }
-
-/* ── Probléma / védelem doboz ── */
-.problem-box, .shield-box { max-width: 720px; margin: 0 auto; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 34px 32px; }
-.shield-box { margin-top: 18px; border-color: rgba(59,174,159,0.55); }
-.problem-box h3, .shield-box h3 { font-family: 'Fraunces', serif; font-size: 21px; font-weight: 700; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
-.problem-box h3 { color: var(--text); }
-.shield-box h3 { color: var(--accent-ink); }
-.shield-box h3 .ic { width: 22px; height: 22px; }
-.problem-box p, .shield-box p { font-size: 16px; color: var(--textsec); line-height: 1.8; margin-bottom: 14px; }
-.problem-box p:last-child, .shield-box p:last-child { margin-bottom: 0; }
-.problem-box strong, .shield-box strong { color: var(--text); font-weight: 600; }
-
-/* ── CTA (fotós háttér) ── */
-.cta { position: relative; isolation: isolate; overflow: hidden; text-align: center; padding: 128px 24px 110px; background: var(--ocean); }
-.sec-media { position: absolute; inset: 0; z-index: -1; }
-.sec-media img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 58%; }
-.sec-media::after {
-  content: ''; position: absolute; inset: 0;
-  background:
-    radial-gradient(ellipse 55% 50% at 50% 50%, rgba(var(--shade),0.42) 0%, rgba(var(--shade),0) 75%),
-    linear-gradient(180deg, var(--ocean) 0, rgba(var(--shade),0.56) 120px, rgba(var(--shade),0.64) calc(100% - 100px), var(--ocean) 100%);
-}
-.cta h2 { font-family: 'Fraunces', serif; font-size: clamp(28px, 5vw, 44px); font-weight: 700; margin-bottom: 16px; color: #fff; text-shadow: 0 2px 24px rgba(0,0,0,0.45); }
-.cta p { font-size: 16px; line-height: 1.7; color: rgba(234,241,245,0.88); margin: 0 auto 32px; max-width: 540px; text-shadow: 0 1px 14px rgba(0,0,0,0.5); }
-
-/* ── Lábléc ── */
-footer { text-align: center; padding: 48px 24px; border-top: 1px solid var(--line); }
-.footer-logo { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 900; color: var(--text); margin-bottom: 16px; }
-.footer-links { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 14px; color: var(--textsec); font-size: 13px; }
-.footer-links a { color: var(--textsec); text-decoration: none; font-size: 13px; }
-.footer-links a:hover { color: var(--text); }
-.footer-mail { color: var(--accent-ink); text-decoration: none; font-size: 14px; }
-
-/* ── Mobil ── */
-@media (max-width: 700px) {
-  nav { padding: 0 14px; }
-  .nav-right { gap: 10px; }
-  .hero { padding: 96px 20px 64px; }
-  .hero .lead { font-size: 16.5px; }
-  .section { padding: 72px 20px; }
-  .problem-box, .shield-box { padding: 28px 22px; }
-  .cta { padding: 104px 20px 88px; }
-}
-@media (max-width: 380px) {
-  .nav-back span { display: none; }
-}
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-}
 </style>
 </head>
 <body>
-
-<!-- Vonalas ikonok — Lucide (ISC licenc), https://lucide.dev -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <symbol id="i-anchor" viewBox="0 0 24 24"><path d="M12 22V8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/><circle cx="12" cy="5" r="3"/></symbol>
-  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol>
-  <symbol id="i-images" viewBox="0 0 24 24"><path d="M18 22H4a2 2 0 0 1-2-2V6"/><path d="m22 13-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18"/><circle cx="12" cy="8" r="2"/><rect width="16" height="16" x="6" y="2" rx="2"/></symbol>
-  <symbol id="i-languages" viewBox="0 0 24 24"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></symbol>
-  <symbol id="i-percent" viewBox="0 0 24 24"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m15 9-6 6"/><path d="M9 9h.01"/><path d="M15 15h.01"/></symbol>
-  <symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></symbol>
-  <symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></symbol>
-  <symbol id="i-sailboat" viewBox="0 0 24 24"><path d="M22 18H2a4 4 0 0 0 4 4h12a4 4 0 0 0 4-4Z"/><path d="M21 14 10 2 3 14h18Z"/><path d="M10 2v16"/></symbol>
-  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
-  <symbol id="i-wheel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 2v7.5"/><path d="m19 5-5.23 5.23"/><path d="M22 12h-7.5"/><path d="m19 19-5.23-5.23"/><path d="M12 14.5V22"/><path d="M10.23 13.77 5 19"/><path d="M9.5 12H2"/><path d="M10.23 10.23 5 5"/><circle cx="12" cy="12" r="2.5"/></symbol>
-</svg>
-
-<nav>
-  <a href="/hu/" class="nav-logo">Aihoy!</a>
-  <div class="nav-right">
-    <div class="lang-bar"><span class="lang-btn active" aria-current="page">HU</span><a class="lang-btn" href="/pitch_business-2" hreflang="en" lang="en" onclick="try{localStorage.setItem('aihoy_lang','en')}catch(e){}">EN</a></div>
-    <a href="/hu/" class="nav-back" id="nav-back" aria-label="Főoldal"><svg class="ic" aria-hidden="true"><use href="#i-arrow-left"/></svg><span>Főoldal</span></a>
-  </div>
-</nav>
-
-<section class="hero">
-  <div class="hero-media" aria-hidden="true">
-    <picture>
-      <source media="(max-width: 700px)" type="image/webp" srcset="/img/marina-m-720.webp 720w, /img/marina-m-1080.webp 1080w" sizes="100vw">
-      <source media="(max-width: 700px)" srcset="/img/marina-m-1080.jpg">
-      <source type="image/webp" srcset="/img/marina-1280.webp 1280w, /img/marina-1920.webp 1920w, /img/marina-2560.webp 2560w" sizes="100vw">
-      <img src="/img/marina-1920.jpg" alt="" width="1920" height="1081" fetchpriority="high">
-    </picture>
-  </div>
-  <div class="badge" id="hero-badge"><svg class="ic" aria-hidden="true"><use href="#i-anchor"/></svg>Hajósoknak & Szervezőknek</div>
-  <h1 id="hero-title">Töltsd meg a hajódat. Jutalék nélkül.</h1>
-  <p class="lead" id="hero-lead">A nagy platformok 20–30% jutalékot kérnek, és cégpapírt meg biztosítást kérnek hozzá. Ezért hirdetsz Facebookon egy telefonszámmal. <strong>Az Aihoy! ott van, ahol ők nincsenek:</strong> nincs jutalék, nincs szerződés, a foglalás egyenesen hozzád fut be.</p>
-  <a href="https://play.google.com/store/apps/details?id=com.aihoy.app" target="_blank" rel="noopener" class="btn btn-primary" id="hero-cta"><svg class="ic ic-solid" aria-hidden="true"><use href="#i-play"/></svg>Letöltés a Google Play-ről</a>
-</section>
-
-<!-- Probléma -->
-<section class="section">
-  <p class="section-tag" id="prob-tag">A probléma</p>
-  <h2 class="section-title" id="prob-title">Ismerős helyzet?</h2>
-  <div class="problem-box">
-    <h3 id="prob-h">A vendég, aki többé nem jön vissza</h3>
-    <p id="prob-p1">Megvan a hajó, a program, a tudás. De a helyek felét üresre teszed ki — vagy rosszabb: feltöltöd olyanokkal, akik nem illenek össze. Valaki dohányzik, valaki bulizna, valaki pihenni jött.</p>
-    <p id="prob-p2">A végén nem egymást értékelik rosszul. <strong>Téged értékelnek.</strong> És ami drágább: aki egyszer rosszul járt, az jövőre el sem indul. „Kétszer voltunk minden évben, de mindig megbántam — idén nem is mentünk.” Ez egy valódi komment egy magyar utazói csoportból.</p>
-  </div>
-  <div class="shield-box">
-    <h3 id="shield-h"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg>Az Aihoy! véd ettől</h3>
-    <p id="shield-p">Ha a vendégek az appban találnak egymásra, <strong>előre látták egymás profilját</strong> — hangulat, érdeklődés, nyelv, korosztály, dohányzás, gyerek. Kompatibilis emberek szállnak egy hajóra, nem véletlenszerű társaság. A jó élmény a te nevedhez kötődik — és a vendég visszajön.</p>
+<header class="fejlec">
+  <a class="brand" href="/hu/"><span class="brand-logo" aria-hidden="true"></span><span>Aihoy!</span></a>
+  <span class="logo-nagy" aria-hidden="true"></span>
+  <nav class="fomenu"><a href="/turak">Túrák</a><a href="/hu/pitch_user">Utazóknak</a><a href="/hu/pitch_business-2" class="akt" aria-current="page">Szervezőknek</a><a href="/biztonsag">Biztonság</a><a href="/elveink">Elveink</a></nav>
+  <div class="fej-jobb"><a class="nyelv" href="/pitch_business-2" hreflang="en" onclick="try{localStorage.setItem('aihoy_lang','en')}catch(e){}">EN</a></div>
+</header>
+<main>
+<section class="hos">
+  <div class="hos-kep" aria-hidden="true"><picture><source media="(max-width: 700px)" type="image/webp" srcset="/img/marina-m-720.webp 720w, /img/marina-m-1080.webp 1080w" sizes="100vw"><source media="(max-width: 700px)" srcset="/img/marina-m-1080.jpg"><source type="image/webp" srcset="/img/marina-1280.webp 1280w, /img/marina-1920.webp 1920w, /img/marina-2560.webp 2560w" sizes="100vw"><img src="/img/marina-1920.jpg" alt="" width="1920" height="1081" fetchpriority="high"></picture></div>
+  <div class="belso">
+    <p class="kicker"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22V8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/><circle cx="12" cy="5" r="3"/></svg><span>Hajósoknak és szervezőknek</span></p>
+    <h1>Töltsd meg a szabad helyeidet. Jutalék nélkül.</h1>
+    <p class="kez">Egyszer feltöltöd, aztán ott van.</p>
+    <p class="lead">A nagy foglalóoldalak 20–30% jutalékot visznek el, és cégpapírt kérnek. Ezért hirdetsz Facebookon egy telefonszámmal, ahol három nap múlva lemegy a poszt. <b>Az Aihoy!-on nincs jutalék és nincs szerződés,</b> a jelentkezés egyenesen hozzád fut be, a pénz és a feltételek nálad maradnak.</p>
+    <div class="gombok"><a class="gomb" href="https://play.google.com/store/apps/details?id=com.aihoy.app&amp;utm_source=web&amp;utm_medium=pitch&amp;utm_campaign=hos" rel="noopener" onclick="gtag('event','play_click',{source:'pitch_hos'})"><svg class="ic tele" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>Google Play</a><a class="gomb" href="https://apps.apple.com/hu/app/aihoy/id6840762280?l=hu" rel="noopener" onclick="gtag('event','app_store_click',{source:'pitch_hos'})"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.94c1.5 0 2.75 1.06 4 1.06 3 0 6-8 6-12.22A4.91 4.91 0 0 0 17 5c-2.22 0-4 1.44-5 2-1-.56-2.78-2-5-2a4.9 4.9 0 0 0-5 4.78C2 14 5 22 8 22c1.25 0 2.5-1.06 4-1.06Z"/><path d="M10 2c1 .5 2 2 2 5"/></svg>App Store</a><a class="gomb masod" href="/turak"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>Túrák a weben</a></div>
+    <p class="lab-sor">Ingyenes szervezői felület. Nem kell lecserélned a mostani foglalási rendszeredet.</p>
   </div>
 </section>
 
-<!-- Hogyan működik -->
-<section class="section alt" style="max-width:none;">
-  <div style="max-width:1000px;margin:0 auto;">
-    <p class="section-tag" id="how-tag">Hogyan működik</p>
-    <h2 class="section-title" id="how-title">Egyszer viszed fel, aztán ott van</h2>
-    <p class="section-lead" id="how-lead">Nem kell háromnaponta újra kitenni, mert lement a hírfolyamban.</p>
-    <div class="steps">
-      <div class="step"><div class="step-num">1</div><div class="step-body"><h4 id="s1-t">Feltessz egy túrát</h4><p id="s1-d">Bepipálod a napokat, megadod az idősávokat, az árat és a férőhelyet. Két hétre előre, akár napi több turnussal — egyszerre.</p></div></div>
-      <div class="step"><div class="step-num">2</div><div class="step-body"><h4 id="s2-t">A vendégek foglalnak</h4><p id="s2-d">A túrád megjelenik a közelben lévő utazóknak, folyamatosan. Ők foglalnak helyet, te elfogadod vagy elutasítod.</p></div></div>
-      <div class="step"><div class="step-num">3</div><div class="step-body"><h4 id="s3-t">A társaság összeáll</h4><p id="s3-d">Aki kettesben nem foglalt volna, az itt talál még négy embert — és végül a te hajódra száll fel. Kis létszám, tele hajó.</p></div></div>
-      <div class="step"><div class="step-num">4</div><div class="step-body"><h4 id="s4-t">Elégedett vendégek</h4><p id="s4-d">Jó élmény, jó értékelés — a te nevedre. A hajó tele, a pénz nálad, és a vendég jövőre is téged keres.</p></div></div>
-    </div>
+<section class="blokk"><div class="belso">
+  <div class="blokk-fej"><p class="cimke">Mit tölthetsz fel</p><h2>Bármit, amiben van még szabad hely</h2></div>
+  <div class="fokusz"><a class="fk" href="#eszkozok"><span class="fk-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22V8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/><circle cx="12" cy="5" r="3"/></svg></span><h3>Teljes túra vagy program</h3><p>Hajótúra, búvárkodás, oktatás, városnézés, terepjárós vagy motoros túra. Árral, létszámmal, időpontokkal.</p><span class="tov">Mit tud a felület <svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a><a class="fk" href="#hogyan"><span class="fk-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg></span><h3>Megüresedett helyek</h3><p>Lemondtak két helyet holnapra? Csak azokat hirdesd meg. Nem kell az egész túrát újra eladnod.</p><span class="tov">Így működik <svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a><a class="fk" href="#eszkozok"><span class="fk-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg></span><h3>Vízen és szárazföldön</h3><p>A vízi és a szárazföldi programjaid külön látszanak, mindegyik ott, ahol a hozzá illő vendég keres.</p><span class="tov">Céges oldal <svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a></div>
+</div></section>
+
+<section class="blokk sotet"><div class="belso ketdoboz">
+  <div class="doboz">
+    <div class="doboz-fej"><span class="fk-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><h3>A vendég, aki többé nem jön vissza</h3></div>
+    <p>Megvan a hajó, a program, a tudás. De a helyek fele üres marad, vagy olyanokkal telik meg, akik nem illenek össze: valaki dohányzik, valaki bulizna, valaki pihenni jött.</p><p>A végén nem egymást értékelik rosszul, hanem <b>téged</b>. És aki egyszer rosszul járt, az jövőre el sem indul.</p>
+  </div>
+  <div class="doboz zold">
+    <div class="doboz-fej"><span class="fk-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span><h3>Az Aihoy! ebben segít</h3></div>
+    <p>A vendégek előre látják egymás profilját: hangulat, érdeklődés, nyelv, korosztály, dohányzás, gyerek. Így összeillő emberek szállnak egy hajóra, nem véletlenszerű társaság.</p><p>Aki kettesben nem foglalt volna, az itt társakat talál, és végül nálad foglal. <b>Kis létszám, tele hajó, elégedett vendég.</b></p>
+  </div>
+</div></section>
+
+<section class="blokk" id="hogyan"><div class="belso">
+  <div class="blokk-fej"><p class="cimke">Hogyan működik</p><h2>Négy lépés, és nem kell naponta újra posztolni</h2><p>A túrád fent marad az appban a közelben lévő utazóknak és a webes keresőben, amíg van rá hely.</p></div>
+  <ol class="lepesek"><li><span class="lsz">1</span><strong>Feltöltöd egyszer</strong><p>Időpontok, ár, létszám, képek. Ismétlődő túránál egyszerre több napra és több indulásra.</p></li><li><span class="lsz">2</span><strong>Megtalálnak</strong><p>A közelben lévő utazók az appban, a többiek a weben, app nélkül is. Minden túrának saját, megosztható linkje van.</p></li><li><span class="lsz">3</span><strong>Te döntesz</strong><p>Értesítést kapsz a jelentkezésről, elfogadod vagy elutasítod. Kérdéseket chatben, fordítással.</p></li><li><span class="lsz">4</span><strong>A pénz nálad</strong><p>A fizetést és a feltételeket közvetlenül a vendéggel intézed. Az Aihoy! nem kezel pénzt, és nem von le semmit.</p></li></ol>
+</div></section>
+
+<section class="blokk sotet" id="eszkozok"><div class="belso">
+  <div class="blokk-fej"><p class="cimke">Szervezői eszközök</p><h2>Amit ma tud a felület</h2><p>Mind ingyenes. Amit ma használsz, az ingyenes is marad.</p></div>
+  <div class="csempek"><div class="cs"><span class="cs-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></span><h3>Ismétlődő túrák</h3><p>Egy túrát egyszerre sok időpontra kiírhatsz, például két hétre, naponta három indulással.</p></div><div class="cs"><span class="cs-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg></span><h3>Foglaláskezelés</h3><p>Látod, ki jelentkezett, elfogadod vagy elutasítod, követed a létszámot. Ha le kell mondanod, megindokolhatod; egy törölt túrát 180 napig egy gombbal újra meghirdethetsz.</p></div><div class="cs"><span class="cs-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span><h3>Rugalmas időpont</h3><p>Megadod, melyik időszakban és hány napra mennétek, a pontos napokat a jelentkezőkkel beszélitek meg.</p></div><div class="cs"><span class="cs-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></svg></span><h3>Érthető ár</h3><p>Fejenként, járművenként vagy az egész csoportra. Ingyenes, saját költséges program is lehet.</p></div><div class="cs"><span class="cs-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></svg></span><h3>Céges oldal</h3><p>Minden programod egy oldalon, a vízi és a szárazföldi külön.</p></div><div class="cs"><span class="cs-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg></span><h3>Képek felirattal</h3><p>Képek a hajóról, a járműről és a felszerelésről, mindegyik alá írhatsz pár szót.</p></div><div class="cs"><span class="cs-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="m5 8 6 6"/></svg></span><h3>Chat fordítással</h3><p>Egy-egy vendéggel és a túra csoportjával is. A német vendég németül ír, te magyarul olvasod, 7 nyelven.</p></div><div class="cs"><span class="cs-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span><h3>Saját link és webes kereső</h3><p>Minden túra kap egy linket, amit megoszthatsz. A weben app nélkül is megtalálják.</p></div><div class="cs"><span class="cs-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span><h3>Ellenőrzött jelvény</h3><p>Az ellenőrzést ember végzi. A vendég látja, hogy valódi szervezővel van dolga.</p></div></div>
+</div></section>
+
+<section class="blokk" id="alapito"><div class="belso ketdoboz">
+  <div class="doboz arany">
+    <div class="doboz-fej"><span class="fk-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></span><h3>Alapító szervező</h3></div>
+    <p>Most indulunk, és aki most csatlakozik, alapító lesz. <b>Magyarországon az első <span class="szam">30</span> szervező</b>, más országokban az első <span class="szam">10</span>.</p><ul class="lista"><li>Feltétel: kitöltött és ellenőrzött profil, és legalább egy feltöltött túra.</li><li>Alapító jelvény a profilodon és a céges oldaladon. Megvenni nem lehet, és később is megtartod.</li><li>Ha egyszer lesz díj, az alapító szervezőknek akkor sem lesz jutalék: nekik csak a becsületkassza marad.</li></ul><p class="halk">A sorszámot a szerver osztja ki, a sorrend a regisztráció sorrendje.</p>
+  </div>
+  <div class="doboz zold">
+    <div class="doboz-fej"><span class="fk-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><line x1="19" x2="5" y1="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg></span><h3>Mennyibe kerül?</h3></div>
+    <p><b>Ma semmibe.</b> Az első évben senkinek nincs kötelező díj, csak önkéntes becsületkassza.</p><p>Ha egyszer muszáj lesz díjat kérni, az pofátlanul alacsony lesz: mindig egyszámjegyű százalék, maximalizált összeggel, és jóval előtte szólunk. Utazótól soha nem kérünk. A sorrendet pedig sosem a pénz adja: mindig az kerül előre, aki jobban illik a vendéghez, nem az, aki többet fizet.</p>
+    <a class="tovabb" href="/elveink#penz">Elveink: hogyan működik a pénz <svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+  </div>
+</div></section>
+
+<section class="zaro">
+  <div class="hos-kep" aria-hidden="true"><picture><source type="image/webp" srcset="/img/boats-960.webp 960w, /img/boats-1600.webp 1600w" sizes="(max-width: 700px) 170vw, 100vw"><img src="/img/boats-1600.jpg" alt="" width="1600" height="901" loading="lazy" decoding="async"></picture></div>
+  <div class="belso">
+    <h2>Töltsd fel az első túrád</h2>
+    <p>Őszintén: az app most indult, magától még nem hoz tömegeket. Amit ígérni tudok: nem kerül semmibe, és ha kell, az első túrádat felviszem helyetted. Írj: aihoy.app@gmail.com.</p>
+    <div class="gombok"><a class="gomb" href="https://play.google.com/store/apps/details?id=com.aihoy.app&amp;utm_source=web&amp;utm_medium=pitch&amp;utm_campaign=zaro" rel="noopener" onclick="gtag('event','play_click',{source:'pitch_zaro'})"><svg class="ic tele" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>Google Play</a><a class="gomb" href="https://apps.apple.com/hu/app/aihoy/id6840762280?l=hu" rel="noopener" onclick="gtag('event','app_store_click',{source:'pitch_zaro'})"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.94c1.5 0 2.75 1.06 4 1.06 3 0 6-8 6-12.22A4.91 4.91 0 0 0 17 5c-2.22 0-4 1.44-5 2-1-.56-2.78-2-5-2a4.9 4.9 0 0 0-5 4.78C2 14 5 22 8 22c1.25 0 2.5-1.06 4-1.06Z"/><path d="M10 2c1 .5 2 2 2 5"/></svg>App Store</a><a class="gomb masod" href="/turak"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>Túrák a weben</a></div>
   </div>
 </section>
-
-<!-- Előnyök -->
-<section class="section">
-  <p class="section-tag" id="ben-tag">Miért jó neked</p>
-  <h2 class="section-title" id="ben-title">A te előnyöd szervezőként</h2>
-  <p class="section-lead" id="ben-lead">Amit ma használsz, ingyenes is marad. A foglalásból nem vonunk el semmit.</p>
-  <div class="feature-grid">
-    <div class="feature"><span class="f-ic"><svg class="ic" aria-hidden="true"><use href="#i-percent"/></svg></span><h3 id="b1-t">Nulla jutalék</h3><p id="b1-d">A nagy foglalóoldalak 20–30%-ot visznek, és cégpapírt meg árparitást követelnek. Itt semmi ilyen nincs.</p></div>
-    <div class="feature"><span class="f-ic"><svg class="ic" aria-hidden="true"><use href="#i-repeat"/></svg></span><h3 id="b2-t">Ismétlődő túrák</h3><p id="b2-d">14 nap × 3 turnus egy gombnyomással. Nem kell naponta újra felvinni, és nem tűnik el a hírfolyamban.</p></div>
-    <div class="feature"><span class="f-ic"><svg class="ic" aria-hidden="true"><use href="#i-sailboat"/></svg></span><h3 id="b3-t">A kis hajó előny lesz</h3><p id="b3-d">A vendégek egyre inkább ezt keresik: „motorcsónakkal menjetek, ott csak 10 fő fér el — mi imádtuk”. Nem versenyzel a 90 fős hajókkal.</p></div>
-    <div class="feature"><span class="f-ic"><svg class="ic" aria-hidden="true"><use href="#i-languages"/></svg></span><h3 id="b4-t">Chat fordítóval</h3><p id="b4-d">A német vagy lengyel vendég a saját nyelvén ír, te a sajátodon olvasod. A nyelv nem akadály.</p></div>
-    <div class="feature"><span class="f-ic"><svg class="ic" aria-hidden="true"><use href="#i-wheel"/></svg></span><h3 id="b5-t">Kapitányos árazás</h3><p id="b5-d">A kapitány és a legénység nem fizető hely — az ár/fő valósat mutat a vendégnek.</p></div>
-    <div class="feature"><span class="f-ic"><svg class="ic" aria-hidden="true"><use href="#i-images"/></svg></span><h3 id="b6-t">Hajó-galéria</h3><p id="b6-d">Külön a személyes és a hajós képek. Bemutatod magad és a hajód — a képek többet adnak el, mint a szöveg.</p></div>
-  </div>
-</section>
-
-<!-- CTA -->
-<div class="cta">
-  <div class="sec-media" aria-hidden="true">
-    <picture>
-      <source type="image/webp" srcset="/img/boats-960.webp 960w, /img/boats-1600.webp 1600w" sizes="(max-width: 700px) 170vw, 100vw">
-      <img src="/img/boats-1600.jpg" alt="" width="1600" height="1181" loading="lazy" decoding="async">
-    </picture>
-  </div>
-  <h2 id="cta-title">Vidd fel az első túrád</h2>
-  <p id="cta-p">Őszintén: az app most indult, szóval magától még nem fog vendéget hozni. Amit ígérni tudok, az annyi, hogy nem kerül semmibe, és ha egy hét alatt nem hoz semmit, otthagyod. Ha kell, felviszem neked az első túrát.</p>
-  <a href="https://play.google.com/store/apps/details?id=com.aihoy.app" target="_blank" rel="noopener" class="btn btn-primary" id="cta-btn"><svg class="ic ic-solid" aria-hidden="true"><use href="#i-play"/></svg>Letöltés a Google Play-ről</a>
-</div>
-
-<footer>
-  <div class="footer-logo">Aihoy!</div>
-  <div class="footer-links">
-    <a href="/hu/">Főoldal</a> ·
-    <a href="/hu/pitch_user" id="foot-user">Utazóknak</a> ·
-    <a href="/privacy">Adatvédelem</a> ·
-    <a href="/child-safety">Child Safety</a>
-  </div>
-  <a href="mailto:aihoy.app@gmail.com" class="footer-mail">aihoy.app@gmail.com</a>
-</footer>
-
+</main>
+<footer class="lab"><a href="/hu/">Főoldal</a> · <a href="/hu/pitch_user">Utazóknak</a> · <a href="/hu/pitch_business-2">Szervezőknek</a> · <a href="/turak">Túrák</a> · <a href="/elveink">Elveink</a> · <a href="/biztonsag">Biztonság</a> · <a href="/hu/privacy">Adatvédelem</a> · <a href="/hu/child-safety">Gyermekvédelem</a> · <a href="/hu/terms">Felhasználási feltételek</a><span class="mail"><a href="mailto:aihoy.app@gmail.com">aihoy.app@gmail.com</a></span></footer>
+<script>(function(){var h=document.querySelector('.fejlec'),g=h&&h.querySelector('.brand-logo');if(!g)return;var erinto=window.matchMedia&&matchMedia('(hover: none)').matches;g.addEventListener('click',function(e){if(erinto&&!h.classList.contains('nyitva')){e.preventDefault();e.stopPropagation();h.classList.add('nyitva');}});document.addEventListener('click',function(e){if(!g.contains(e.target))h.classList.remove('nyitva');});document.addEventListener('keydown',function(e){if(e.key==='Escape')h.classList.remove('nyitva');});window.addEventListener('scroll',function(){h.classList.remove('nyitva');},{passive:true});})();</script>
+<script>(function(){var vs=[].slice.call(document.querySelectorAll('.vid video'));function be(v){if(!v.getAttribute('src')){v.src=v.dataset.src;}var p=v.play();if(p&&p.catch)p.catch(function(){});}
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)be(e.target);else e.target.pause();});},{threshold:.35});vs.forEach(function(v){io.observe(v);});}else vs.forEach(be);
+[].forEach.call(document.querySelectorAll('.vid .hang'),function(b){b.addEventListener('click',function(){var v=b.parentNode.querySelector('video');v.muted=!v.muted;b.setAttribute('aria-pressed',String(!v.muted));if(!v.muted)be(v);});});})();</script>
 </body>
 </html>

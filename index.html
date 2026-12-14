@@ -352,6 +352,11 @@ h2{font-weight:800;letter-spacing:-.025em}
 html.is-android .hos .g2-a,html.is-ios .hos .g2-i{display:inline-flex}
 html.is-android .hos .g2-d,html.is-ios .hos .g2-d{display:none}
 .hos-lab{margin-top:24px;color:#B4C3CF;font-size:14.5px}
+/* 261: kinek szól — a pitch oldalak az első képernyőn */
+.hos-kinek{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px;font-size:14.5px;color:#B4C3CF}
+.hos-kinek a{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;border:1px solid var(--acc-keret);background:var(--acc-halvany);color:#fff;font-weight:600;text-decoration:none;white-space:nowrap}
+.hos-kinek a:hover{border-color:var(--acc);background:rgba(255,255,255,.08)}
+.hos-kinek .ic{width:15px;height:15px}
 /* képeslap: a legközelebbi túra */
 .kartya{background:#F6F1E7;color:#1C2430;border-radius:6px;padding:12px 12px 16px;transform:rotate(2.5deg);
   box-shadow:0 30px 70px rgba(0,0,0,.5);position:relative;width:360px;justify-self:end;margin-top:60px;text-decoration:none;display:block;transition:transform .25s}
@@ -399,7 +404,7 @@ html.is-android .hos .g2-d,html.is-ios .hos .g2-d{display:none}
 <header class="fejlec">
   <a class="brand" href="/"><span class="brand-logo" aria-hidden="true"></span><span>Aihoy!</span></a>
   <span class="logo-nagy" aria-hidden="true"></span>
-  <nav class="fomenu"><a href="/trips">Trips</a><a href="/safety">Safety</a><a href="#szervezoknek">For organisers</a><a href="#letoltes">Download</a></nav>
+  <nav class="fomenu"><a href="/trips">Trips</a><a href="/pitch_user">For travellers</a><a href="/pitch_business-2">For organisers</a><a href="/safety">Safety</a><a href="#letoltes">Download</a></nav>
   <div class="fej-jobb">
     <div class="modkapcs" role="group" aria-label="Mode">
       <button type="button" data-set="viz" aria-label="On the water"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22V8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/><circle cx="12" cy="5" r="3"/></svg><span>On the water</span></button>
@@ -435,6 +440,7 @@ html.is-android .hos .g2-d,html.is-ios .hos .g2-d{display:none}
         <a class="g2 g2-i" href="https://apps.apple.com/app/id6840762280" rel="noopener" onclick="trackAppStore('hero')">Say when and where you&#x27;ll be</a>
       </div>
       <p class="hos-lab">Free, no ads, 7 languages. Built by one of you, in the evenings.</p>
+      <p class="hos-kinek"><span>Who is it for?</span><a href="/pitch_user" onclick="gtag('event','hero_pitch_user')">Travellers <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a><a href="/pitch_business-2" onclick="gtag('event','hero_pitch_business')">Organisers <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></p>
     </div>
     <a class="kartya" id="hos-tura" href="/trips" hidden>
       <span class="nyil"><span>up right now</span><svg viewBox="0 0 150 70" aria-hidden="true"><path d="M8 20 C 60 10, 110 22, 138 58 M 138 58 L 124 50 M 138 58 L 136 43" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span>
