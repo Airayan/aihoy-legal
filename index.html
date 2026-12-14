@@ -141,6 +141,27 @@ h2{font-family:'Archivo',system-ui,sans-serif;font-size:clamp(27px,3.6vw,38px);l
 .csempe h3{font-size:17.5px;color:#fff}
 .csempe p{color:var(--halk);font-size:14.5px;flex:1}
 .c-link{display:inline-flex;align-items:center;gap:5px;color:var(--acc);font-weight:600;font-size:14px;text-decoration:none}
+/* 254: radar — kattintható csempe + magyarázó ablak videóval */
+.csempe-radar{cursor:pointer;border-color:var(--acc-keret);transition:transform .15s,background .15s}
+.csempe-radar:hover{transform:translateY(-2px);background:var(--kartya2)}
+.radar-gomb{background:none;border:0;padding:0;font-family:inherit;cursor:pointer;align-self:flex-start}
+.radar-dlg{margin:auto;overflow:auto;border:1px solid var(--acc-keret);border-radius:22px;background:var(--kartya);color:var(--szoveg);padding:0;max-width:880px;width:calc(100% - 32px);max-height:calc(100dvh - 32px)}
+.radar-dlg::backdrop{background:rgba(4,10,20,.78);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.rd-belso{display:grid;grid-template-columns:300px 1fr;gap:28px;padding:26px;align-items:start}
+.rd-video{width:100%;aspect-ratio:9/16;border-radius:18px;background:#0A1628;display:block;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.rd-szoveg h2{font-size:28px;line-height:1.15;margin:4px 0 10px;color:#fff}
+.rd-szoveg>p{color:var(--halk);font-size:15.5px;margin:0 0 16px}
+.rd-lepesek{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.rd-lepesek li{display:flex;gap:12px;align-items:flex-start;color:var(--halk);font-size:15px;line-height:1.5}
+.rd-lepesek .lepes{width:30px;height:30px;font-size:14px}
+.rd-lepesek b{color:#fff;display:block;font-size:16px;margin-bottom:2px}
+.rd-zar{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.14);background:rgba(10,22,40,.7);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.rd-zar:hover{border-color:var(--acc-keret)}
+@media (max-width:760px){
+  .rd-belso{grid-template-columns:1fr;gap:18px;padding:18px}
+  .rd-video{max-height:62dvh;width:auto;margin:0 auto}
+  .rd-szoveg h2{font-size:23px;padding-right:40px}
+}
 /* két mód */
 .mod-racs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .mod-kartya{display:grid;grid-template-columns:1fr 150px;gap:14px;align-items:center;border-radius:20px;padding:22px;border:1px solid rgba(255,255,255,.1);transition:opacity .3s,transform .3s}
@@ -468,17 +489,17 @@ html.is-android .hos .g2-d,html.is-ios .hos .g2-d{display:none}
   <div class="blokk-fej"><h2>What the app does</h2><p class="fej-mondat">Everything&#x27;s easier in good company. Don&#x27;t scroll all day, a few minutes of Aihoy! is enough.</p><p><span class="v">A boat day is one day of your holiday. Find company on Aihoy! for the other days too.</span><span class="f">A big tour is a day or two of your holiday. Find company on Aihoy! for the other days too.</span></p></div>
   <p class="lapoz-jel">Swipe for more →</p>
   <div class="csempe-racs">
+      <div class="csempe csempe-radar" data-radar-nyit role="button" tabindex="0" id="radar">
+        <span class="c-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.07 4.93A10 10 0 0 0 6.99 3.34"/><path d="M4 6h.01"/><path d="M2.29 9.62A10 10 0 1 0 21.31 8.35"/><path d="M16.24 7.76A6 6 0 1 0 8.23 16.67"/><path d="M12 18h.01"/><path d="M17.99 11.66A6 6 0 0 1 15.77 16.67"/><circle cx="12" cy="12" r="2"/><path d="m13.41 10.59 5.66-5.66"/></svg></span>
+        <h3>Radar</h3>
+        <p><span class="v">Two free hours? The radar shows who&#x27;s nearby and up for the same thing, from 100 metres to 150 km.</span><span class="f">Arrive somewhere and see who fancies a walk, a ride, a bike tour, or just a drink.</span></p>
+        <button class="c-link radar-gomb" type="button" data-radar-nyit><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>How it works, with video</button>
+      </div>
       <div class="csempe">
         <span class="c-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg></span>
         <h3>Trips and plans</h3>
         <p><span class="v">Boat trips, sailing, diving, islands. Search by date, price and free seats, as a list or on a map.</span><span class="f">4x4, motorbike, cycling, hiking, skiing. Bring your own vehicle or take a free seat, with flexible dates too.</span></p>
         <a class="c-link" href="/trips">Trips on the web <svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-      </div>
-      <div class="csempe">
-        <span class="c-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.07 4.93A10 10 0 0 0 6.99 3.34"/><path d="M4 6h.01"/><path d="M2.29 9.62A10 10 0 1 0 21.31 8.35"/><path d="M16.24 7.76A6 6 0 1 0 8.23 16.67"/><path d="M12 18h.01"/><path d="M17.99 11.66A6 6 0 0 1 15.77 16.67"/><circle cx="12" cy="12" r="2"/><path d="m13.41 10.59 5.66-5.66"/></svg></span>
-        <h3>Radar</h3>
-        <p><span class="v">Two free hours? The radar shows who&#x27;s nearby and up for the same thing, from 100 metres to 150 km.</span><span class="f">Arrive somewhere and see who fancies a walk, a ride, a bike tour, or just a drink.</span></p>
-        
       </div>
       <div class="csempe">
         <span class="c-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.14-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.14a.5.5 0 0 1 .96 0L14.06 8.5A2 2 0 0 0 15.5 9.94l6.14 1.58a.5.5 0 0 1 0 .96L15.5 14.06a2 2 0 0 0-1.44 1.44l-1.58 6.14a.5.5 0 0 1-.96 0z"/></svg></span>
@@ -675,5 +696,30 @@ v.muted=!v.muted;b.classList.toggle('szol',!v.muted);b.setAttribute('aria-presse
 if(lassu||!('IntersectionObserver' in window))return;
 var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){betolt(v);v.play().catch(function(){});}else{v.pause();}});},{threshold:.55});
 vs.forEach(function(v){io.observe(v);});})();</script>
+<dialog class="radar-dlg" id="radar-dlg" aria-labelledby="rd-cim">
+  <button class="rd-zar" type="button" aria-label="Close"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+  <div class="rd-belso">
+    <video class="rd-video" data-src="/video/radar_en.mp4" poster="/video/radar_en.webp" muted loop playsinline preload="none" aria-label="The radar in action, sped up"></video>
+    <div class="rd-szoveg">
+      <h2 id="rd-cim">How the radar works</h2>
+      <p>Just arrived somewhere with a few free hours? The radar shows who&#x27;s nearby and up for the same thing, and guides you to each other.</p>
+      <ol class="rd-lepesek">
+        <li><span class="lepes">1</span><span><b>Turn it on</b>Set how far it should look (from 100 metres to 150 km), the minimum match, and how long it stays on. It only shows people who have turned it on too.</span></li>
+        <li><span class="lepes">2</span><span><b>Like, and if they do too: match</b>If you like someone, let them know. They only get an anonymous notification. If they like you back, it&#x27;s a match and you can chat.</span></li>
+        <li><span class="lepes">3</span><span><b>Share where you are</b>Send a request. If they accept, for a while (15–60 minutes) you both see each other&#x27;s direction and distance, and the exact location too if you both want. Either of you can stop it any time.</span></li>
+        <li><span class="lepes">4</span><span><b>Aihoy!</b>The radar shows the way. Within 25 m, you both tap Aihoy! when you see each other, and you&#x27;ve found each other.</span></li>
+      </ol>
+    </div>
+  </div>
+</dialog>
+<script>/* 254: radar-ablak — csak megnyitáskor tölti a videót, bezáráskor megállítja */
+(function(){var d=document.getElementById('radar-dlg');if(!d||!d.showModal)return;var v=d.querySelector('video');
+function nyit(e){if(e)e.preventDefault();if(v&&!v.src){v.src=v.getAttribute('data-src');}d.showModal();try{v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){});}catch(_){}try{gtag('event','radar_magyarazat');}catch(_){}}
+[].forEach.call(document.querySelectorAll('[data-radar-nyit]'),function(el){el.addEventListener('click',nyit);el.addEventListener('keydown',function(e){if(e.target===el&&(e.key==='Enter'||e.key===' '))nyit(e);});});
+d.querySelector('.rd-zar').addEventListener('click',function(){d.close();});
+d.addEventListener('click',function(e){if(e.target===d)d.close();});
+d.addEventListener('close',function(){try{v.pause();}catch(_){}});
+if(location.hash==='#radar'){nyit();}
+})();</script>
 </body>
 </html>
