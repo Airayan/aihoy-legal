@@ -403,7 +403,7 @@ ${vanSzuro(b) ? '<meta name="robots" content="noindex,follow">' : ''}
 <meta property="og:site_name" content="Aihoy!">
 <meta property="og:title" content="${esc(sz.title)}">
 <meta property="og:description" content="${esc(sz.desc)}">
-<meta property="og:image" content="https://aihoy.app/${lang === 'hu' ? 'og-image-hu.jpg' : 'og-image-en.jpg'}">
+<meta property="og:image" content="https://aihoy.app/${lang === 'hu' ? 'og-hu-2.jpg' : 'og-en-2.jpg'}">
 <meta property="og:url" content="https://aihoy.app${sz.path}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">

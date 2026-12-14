@@ -40,6 +40,9 @@ function storeUrl(request) {
 // Ha egy túrának nincs fotója, ez az arculati kép megy az előnézetbe.
 // (A repó gyökerében már ott van.)
 const FALLBACK_OG = 'https://aihoy.app/og-image.jpg';
+// 259: az új link-előnézet (a hős 3 fókusza) — nyelv szerint; az új fájlnév miatt a platformok nem a tárolt régit adják
+const OG_HU = 'https://aihoy.app/og-hu-2.jpg';
+const OG_EN = 'https://aihoy.app/og-en-2.jpg';
 
 // A 7 app-nyelv — SZÁNDÉKOSAN ugyanaz a lista, mint a main.dart
 // supportedLocales-e. Ha ott bővül, ide is fel kell venni.
@@ -885,7 +888,7 @@ ${ogUrl && !noindex ? `<link rel="canonical" href="${esc(ogUrl)}">` : ''}
 <meta property="og:locale" content="${esc(l)}">
 <meta property="og:title" content="${esc(ogTitle)}">
 <meta property="og:description" content="${esc(ogDesc)}">
-<meta property="og:image" content="${esc(ogImage || FALLBACK_OG)}">
+<meta property="og:image" content="${esc(ogImage || (lang === 'hu' ? OG_HU : OG_EN))}">
 ${ogUrl ? `<meta property="og:url" content="${esc(ogUrl)}">` : ''}
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
