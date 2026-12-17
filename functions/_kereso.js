@@ -54,7 +54,7 @@ const SZ = {
     android: 'Android · Google Play', iphone: 'iPhone · App Store', iphoneVaro: 'iPhone: szólunk, ha kész',
     biztonsag: 'Biztonság és adatkezelés', adatv: 'Adatvédelem', feltetelek: 'Felhasználási feltételek',
     gyermek: 'Gyermekvédelem', fooldal: 'Főoldal',
-    menu: [['Túrák', '/turak', 1], ['Biztonság', '/biztonsag'], ['Szervezőknek', '/hu/#szervezoknek'], ['Letöltés', '/hu/#letoltes']],
+    menu: [['Túrák', '/turak', 1], ['Utazóknak', '/hu/pitch_user'], ['Szervezőknek', '/hu/pitch_business-2'], ['Biztonság', '/biztonsag'], ['Letöltés', '/hu/#letoltes']],
     honapok: ['január', 'február', 'március', 'április', 'május', 'június', 'július', 'augusztus', 'szeptember', 'október', 'november', 'december'],
     honapFmt: (ev, nev) => `${ev}. ${nev}`,
     vizJel: 'Vízen', foldJel: 'Szárazföldön',
@@ -93,7 +93,7 @@ const SZ = {
     android: 'Android · Google Play', iphone: 'iPhone · App Store', iphoneVaro: 'iPhone: notify me',
     biztonsag: 'Safety and data', adatv: 'Privacy', feltetelek: 'Terms of use',
     gyermek: 'Child safety', fooldal: 'Home',
-    menu: [['Trips', '/trips', 1], ['Safety', '/safety'], ['For organisers', '/#szervezoknek'], ['Download', '/#letoltes']],
+    menu: [['Trips', '/trips', 1], ['For travellers', '/pitch_user'], ['For organisers', '/pitch_business-2'], ['Safety', '/safety'], ['Download', '/#letoltes']],
     honapok: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
     honapFmt: (ev, nev) => `${nev} ${ev}`,
     vizJel: 'On the water', foldJel: 'On land',
@@ -326,6 +326,10 @@ export async function kereso({ request, env }, lang) {
 
   const modFul = (kulcs, cimke) =>
     `<a class="ful ${b.mod === kulcs ? 'on' : ''}" href="${esc(link(sz.path, b, { mod: kulcs, tipus: '', oldal: 1 }))}">${esc(cimke)}</a>`;
+  // 274: a fejléc Vízen / Szárazföldön kapcsolója itt szűr is (ugyanaz, mint a fülek)
+  const modGomb = (kulcs, cimke, ikon) =>
+    `<button type="button" data-set="${kulcs}" data-href="${esc(link(sz.path, b, { mod: kulcs, tipus: '', oldal: 1 }))}" aria-pressed="${b.mod === kulcs ? 'true' : 'false'}" aria-label="${esc(cimke)}">${ikon}<span>${esc(cimke)}</span></button>`;
+  const modKapcs = `<div class="modkapcs" role="group" aria-label="${lang === 'hu' ? 'Mód' : 'Mode'}">${modGomb('viz', sz.viz, '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22V8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/><circle cx="12" cy="5" r="3"/></svg>')}${modGomb('fold', sz.fold, '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>')}</div>`;
 
   const tipusok = b.mod === 'viz' ? VIZ_TIPUSOK : b.mod === 'fold' ? FOLD_TIPUSOK : [...VIZ_TIPUSOK, ...FOLD_TIPUSOK];
   const opt = (v, cimke, sel) => `<option value="${esc(v)}"${sel ? ' selected' : ''}>${esc(cimke)}</option>`;
@@ -420,8 +424,9 @@ ${vanSzuro(b) ? '<meta name="robots" content="noindex,follow">' : ''}
   <a class="brand" href="${lang === 'hu' ? '/hu/' : '/'}"><span class="brand-logo" aria-hidden="true"></span><span>Aihoy!</span></a>
   <span class="logo-nagy" aria-hidden="true"></span>
   <nav class="fomenu">${sz.menu.map(([n, u, akt]) => `<a href="${u}"${akt ? ' class="akt" aria-current="page"' : ''}>${esc(n)}</a>`).join('')}</nav>
-  <div class="fej-jobb"><a class="nyelv" href="${sz.masikPath}${b.mod ? '?mod=' + b.mod : ''}" hreflang="${lang === 'hu' ? 'en' : 'hu'}">${lang === 'hu' ? 'EN' : 'HU'}</a></div>
+  <div class="fej-jobb">${modKapcs}<a class="nyelv" href="${sz.masikPath}${b.mod ? '?mod=' + b.mod : ''}" hreflang="${lang === 'hu' ? 'en' : 'hu'}">${lang === 'hu' ? 'EN' : 'HU'}</a></div>
 </header>
+<script>/* 274: mód-kapcsoló: a választás megmarad; a túrakereső linkje a módhoz igazodik */(function(){var d=document.documentElement,gs=[].slice.call(document.querySelectorAll('.modkapcs button'));if(!gs.length)return;function linkek(m){[].forEach.call(document.querySelectorAll('a[href]'),function(a){var u=a.getAttribute('href').split('?');if((u[0]==='/turak'||u[0]==='/trips')&&(u.length===1||u[1]==='mod=viz'||u[1]==='mod=fold'))a.setAttribute('href',u[0]+(m==='fold'?'?mod=fold':''));});}function jel(m){gs.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-set')===m?'true':'false');});}var ugrik=gs[0].hasAttribute('data-href');if(!ugrik){var m0=d.getAttribute('data-mod')==='fold'?'fold':'viz';jel(m0);linkek(m0);}gs.forEach(function(b){b.addEventListener('click',function(){var m=b.getAttribute('data-set');try{localStorage.setItem('aihoy_mod',m);}catch(e){}if(ugrik){location.href=b.getAttribute('data-href');return;}d.setAttribute('data-mod',m);jel(m);linkek(m);try{if(window.gtag)gtag('event','mode_switch',{mode:m});}catch(e){}});});})();</script>
 ${b.mod ? `<script>try{localStorage.setItem('aihoy_mod','${b.mod === 'fold' ? 'fold' : 'viz'}')}catch(e){}</script>` : ''}
 <main class="fo">
   <h1>${esc(sz.h1)}</h1>
@@ -462,31 +467,37 @@ ${b.mod ? `<script>try{localStorage.setItem('aihoy_mod','${b.mod === 'fold' ? 'f
 }
 
 const CSS = `
-/* 245: egységes fejléc, ugyanaz, mint a főoldalon */
-html{--logo:url(/img/logo-fo-256.webp);--logo512:url(/img/logo-fo-512.webp);--nagylogo:url(/img/evszak-nyar-512.webp)}
+/* 274: egységes fejléc: minden oldalon ugyanaz a menü, a magasság, az aktív jelölés és a mód-kapcsoló */
+html{--logo:url(/img/logo-fo-256.webp);--logo512:url(/img/logo-fo-512.webp);--nagylogo:url(/img/evszak-nyar-512.webp);--fej-bg:#0A1628;--fej-acc:#3BAE9F;--fej-acc-e:#147A71;--fej-h:#C9D5DE}
 html[data-evszak="tavasz"]{--nagylogo:url(/img/evszak-tavasz-512.webp)}
 html[data-evszak="nyar"]{--nagylogo:url(/img/evszak-nyar-512.webp)}
 html[data-evszak="osz"]{--nagylogo:url(/img/evszak-osz-512.webp)}
 html[data-evszak="tel"]{--nagylogo:url(/img/evszak-tel-512.webp)}
-html[data-mod="fold"]{--logo:var(--nagylogo);--logo512:var(--nagylogo)}
-.fejlec{top:0;z-index:20;display:flex;align-items:center;gap:18px;padding:10px 22px;background:color-mix(in srgb,var(--bg,#0A1628) 86%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.07);font-family:'Outfit',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;line-height:1.6}
-.brand{display:flex;align-items:center;gap:13px;font-family:'Archivo',system-ui,sans-serif;font-weight:800;font-size:23px;letter-spacing:-.02em;text-decoration:none;color:#fff;margin:0}
-.brand-logo{width:68px;height:68px;flex:none;border-radius:17px;background:var(--logo) center/cover;transform:rotate(-4deg);border:2px solid rgba(255,255,255,.9);box-shadow:0 8px 22px rgba(0,0,0,.45);margin:-5px 0 -25px;transition:transform .25s}
-.brand:hover .brand-logo{transform:rotate(0) scale(1.04)}
-.fomenu{display:flex;gap:18px;margin-left:8px;font-size:15px}
-.fomenu a{text-decoration:none;color:#C9D5DE;white-space:nowrap}
+html[data-mod="fold"]{--logo:var(--nagylogo);--logo512:var(--nagylogo);--fej-bg:#12160D;--fej-acc:#B0C96C;--fej-acc-e:#5E7A2E;--fej-h:#D2D8C4}
+.fejlec{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:18px;padding:10px 22px;margin:0;box-sizing:border-box;font-family:'Outfit',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:15px;font-weight:400;line-height:1.4;letter-spacing:0;background:color-mix(in srgb,var(--fej-bg) 86%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.07);transition:background-color .35s}
+.fejlec .brand{display:flex;align-items:center;gap:13px;flex:none;font-family:'Archivo',system-ui,sans-serif;font-weight:800;font-size:23px;letter-spacing:-.02em;line-height:1.2;text-decoration:none;color:#fff;margin:0}
+.fejlec .brand-logo{width:68px;height:68px;flex:none;border-radius:17px;background:var(--logo) center/cover;transform:rotate(-4deg);border:2px solid rgba(255,255,255,.9);box-shadow:0 8px 22px rgba(0,0,0,.45);margin:-5px 0 -25px;transition:transform .25s;cursor:zoom-in}
+.fejlec .brand:hover .brand-logo{transform:rotate(0) scale(1.04)}
+.fejlec .brand>span:last-child{position:relative;padding:3px 0 7px}
+.fomenu{display:flex;align-items:center;gap:20px;margin:0 0 0 8px;padding:0;font-size:15px}
+.fomenu a{position:relative;display:inline-block;padding:6px 0 8px;font-weight:400;text-decoration:none;color:var(--fej-h);white-space:nowrap;transition:color .2s}
 .fomenu a:hover,.fomenu a.akt{color:#fff}
-.fomenu a.akt{font-weight:600;box-shadow:inset 0 -2px 0 var(--acc,#3BAE9F)}
-.fej-jobb{margin-left:auto;display:flex;align-items:center;gap:10px}
-.fej-jobb .nyelv{font-size:13.5px;font-weight:700;text-decoration:none;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 11px;color:#C9D5DE}
-.fej-jobb .nyelv:hover{color:#fff}
-@media (max-width:1020px){.fejlec{flex-wrap:wrap;row-gap:4px}.fomenu{order:3;width:100%;margin:0;gap:18px;font-size:14.5px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;padding-bottom:3px}.fomenu::-webkit-scrollbar{display:none}}
-@media (max-width:700px){.fejlec{padding:9px 14px;gap:10px}.brand-logo{width:54px;height:54px;border-radius:14px;margin:-4px 0 -10px}}
-.fejlec{position:sticky}
+.fomenu a::after,.fejlec .brand>span:last-child::after{content:'';position:absolute;left:0;right:0;bottom:1px;height:2px;border-radius:2px;background:var(--fej-acc);opacity:0;transform:scaleX(.5);transition:opacity .2s,transform .2s}
+.fomenu a:hover::after{opacity:.4;transform:none}
+.fomenu a.akt::after,.fejlec .brand.akt>span:last-child::after{opacity:1;transform:none}
+.fej-jobb{margin-left:auto;display:flex;align-items:center;gap:10px;flex:none}
+.modkapcs{display:flex;align-items:stretch;height:44px;box-sizing:border-box;padding:3px;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.14);border-radius:999px}
+.modkapcs button{display:flex;align-items:center;gap:6px;margin:0;border:0;background:transparent;color:var(--fej-h);font:inherit;font-size:14px;font-weight:600;line-height:1;padding:0 13px;border-radius:999px;cursor:pointer;transition:background-color .25s,color .25s}
+.modkapcs button:hover{color:#fff}
+.modkapcs button[aria-pressed="true"]{background:var(--fej-acc-e);color:#fff}
+.modkapcs .ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.fejlec .nyelv{display:inline-flex;align-items:center;height:34px;box-sizing:border-box;font-size:13.5px;font-weight:700;line-height:1;text-decoration:none;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:0 11px;color:var(--fej-h)}
+.fejlec .nyelv:hover{color:#fff}
+@media (max-width:1020px){.fejlec{flex-wrap:wrap;row-gap:2px}.fomenu{order:3;width:100%;margin:0;gap:20px;font-size:14.5px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.fomenu::-webkit-scrollbar{display:none}}
+@media (max-width:700px){.fejlec{padding:9px 14px;gap:10px}.fejlec .brand-logo{width:54px;height:54px;border-radius:14px;margin:-4px 0 -10px}.modkapcs{height:40px}.modkapcs button{padding:0 11px}.modkapcs button span{display:none}}
 .logo-nagy{position:absolute;left:14px;top:calc(100% + 14px);width:300px;height:300px;border-radius:32px;background:#0A1628 var(--logo512) center/cover;border:3px solid #fff;box-shadow:0 30px 80px rgba(0,0,0,.6);opacity:0;visibility:hidden;transform:scale(.22) rotate(-4deg);transform-origin:40px -50px;transition:opacity .2s,transform .3s cubic-bezier(.2,.8,.2,1),visibility .3s;pointer-events:none;z-index:40}
 @media (hover:hover){.fejlec:has(.brand-logo:hover) .logo-nagy{opacity:1;visibility:visible;transform:none}}
 .fejlec.nyitva .logo-nagy{opacity:1;visibility:visible;transform:none;pointer-events:auto}
-.brand-logo{cursor:zoom-in}
 @media (max-width:700px){.logo-nagy{left:10px;width:min(280px,78vw);height:min(280px,78vw)}}
 :root{--bg:#0A1628;--k:#13233A;--k2:#0E1C30;--acc:#3BAE9F;--acc-e:#147A71;--acc-h:#106B63;--tx:#EAF1F5;--h:#C9D5DE;--hh:#9BAFC0}
 html[data-mod="fold"]{--bg:#12160D;--k:#1E2416;--k2:#181D11;--acc:#B0C96C;--acc-e:#5E7A2E;--acc-h:#4F6826;--tx:#F0F2E8;--h:#D2D8C4;--hh:#A3AC93}

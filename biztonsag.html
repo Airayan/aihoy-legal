@@ -24,50 +24,54 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
 <script>(function(){try{var d=document.documentElement;var mh=+new Intl.DateTimeFormat('en',{timeZone:'Europe/Budapest',month:'numeric'}).format(new Date()),ev=(location.search.match(/evszak=(tavasz|nyar|osz|tel)/)||[])[1]||(mh>=3&&mh<=5?'tavasz':mh>=6&&mh<=8?'nyar':mh>=9&&mh<=11?'osz':'tel');d.setAttribute('data-evszak',ev);if(!d.hasAttribute('data-mod'))d.setAttribute('data-mod',localStorage.getItem('aihoy_mod')==='fold'?'fold':'viz');}catch(e){}})();</script>
 <style>
+/* 274: a mód-kapcsoló ezen a lapon a színeket váltja (Vízen: tenger, Szárazföldön: TerrAihoy) */
+html{--t-bg:#0A1628;--t-k:#13233A;--t-k2:#0E1C30;--t-k3:#06131F;--t-k4:#0F2A33;--t-acc:#3BAE9F;--t-acc-rgb:59,174,159;--t-acc-e:#147A71;--t-acc-h:#106B63;--t-tint:6,14,26;--t-k-rgb:19,35,58;--t-tx:#EAF1F5;--t-tx2:#D5E0E8;--t-h:#C9D5DE;--t-hh:#9BAFC0;--t-hh2:#8BA0B3;--t-hh3:#93A7B8;--t-hh4:#6B8196}
+html[data-mod="fold"]{--t-bg:#12160D;--t-k:#1E2416;--t-k2:#181D11;--t-k3:#0D1009;--t-k4:#232B16;--t-acc:#B0C96C;--t-acc-rgb:176,201,108;--t-acc-e:#5E7A2E;--t-acc-h:#4F6826;--t-tint:14,18,10;--t-k-rgb:30,36,22;--t-tx:#F0F2E8;--t-tx2:#E1E6D5;--t-h:#D2D8C4;--t-hh:#AAB39A;--t-hh2:#9DA68C;--t-hh3:#A3AC93;--t-hh4:#7D866C}
+body{transition:background-color .35s}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:96px}
-body{background:#0A1628;color:#EAF1F5;font-family:'Outfit',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+body{background:var(--t-bg);color:var(--t-tx);font-family:'Outfit',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
   -webkit-font-smoothing:antialiased;line-height:1.65;min-height:100vh;position:relative;isolation:isolate}
 body::before{content:'';position:absolute;left:0;right:0;top:0;height:420px;z-index:-1;
-  background:linear-gradient(180deg,rgba(6,14,26,.6) 0%,rgba(6,14,26,.82) 55%,#0A1628 100%),url('/img/cove-1600.webp') center 45%/cover no-repeat}
-a{color:#3BAE9F}
+  background:linear-gradient(180deg,rgba(var(--t-tint),.6) 0%,rgba(var(--t-tint),.82) 55%,var(--t-bg) 100%),url('/img/cove-1600.webp') center 45%/cover no-repeat}
+a{color:var(--t-acc)}
 .ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .fo{max-width:1100px;margin:0 auto;padding:18px 20px 40px}
 .hos{max-width:760px;margin-bottom:34px}
-.kicker{display:inline-flex;align-items:center;gap:8px;color:#3BAE9F;font-weight:600;font-size:14px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:10px}
+.kicker{display:inline-flex;align-items:center;gap:8px;color:var(--t-acc);font-weight:600;font-size:14px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:10px}
 h1{font-family:'Archivo',system-ui,sans-serif;font-size:clamp(32px,5.5vw,50px);line-height:1.08;color:#fff;letter-spacing:-.015em;margin-bottom:16px}
-.lead{color:#D5E0E8;font-size:17.5px;margin-bottom:10px}
-.frissitve{color:#8BA0B3;font-size:13.5px;margin-top:6px}
+.lead{color:var(--t-tx2);font-size:17.5px;margin-bottom:10px}
+.frissitve{color:var(--t-hh2);font-size:13.5px;margin-top:6px}
 .racs{display:grid;grid-template-columns:250px 1fr;gap:34px;align-items:start}
-.toc{position:sticky;top:16px;background:#13233A;border:1px solid rgba(234,241,245,.09);border-radius:16px;padding:16px 12px}
-.toc-cim{font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;color:#8BA0B3;padding:0 8px 8px}
+.toc{position:sticky;top:16px;background:var(--t-k);border:1px solid rgba(234,241,245,.09);border-radius:16px;padding:16px 12px}
+.toc-cim{font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--t-hh2);padding:0 8px 8px}
 .toc ol{list-style:none}
-.toc a{display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:10px;color:#C9D5DE;text-decoration:none;font-size:14.5px;line-height:1.3}
+.toc a{display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:10px;color:var(--t-h);text-decoration:none;font-size:14.5px;line-height:1.3}
 .toc a:hover{background:rgba(234,241,245,.06);color:#fff}
-.toc a .ic{color:#3BAE9F;width:16px;height:16px}
+.toc a .ic{color:var(--t-acc);width:16px;height:16px}
 .tartalom{display:flex;flex-direction:column;gap:18px;min-width:0}
-.sz{background:#13233A;border:1px solid rgba(234,241,245,.09);border-radius:20px;padding:24px 26px}
+.sz{background:var(--t-k);border:1px solid rgba(234,241,245,.09);border-radius:20px;padding:24px 26px}
 .sz-fej{display:flex;align-items:center;gap:14px;margin-bottom:12px}
 .sz-ic{width:44px;height:44px;border-radius:12px;flex:none;display:flex;align-items:center;justify-content:center;
-  background:rgba(59,174,159,.12);border:1px solid rgba(59,174,159,.35);color:#3BAE9F}
+  background:rgba(var(--t-acc-rgb),.12);border:1px solid rgba(var(--t-acc-rgb),.35);color:var(--t-acc)}
 .sz-ic .ic{width:22px;height:22px}
 h2{font-family:'Archivo',system-ui,sans-serif;font-size:24px;line-height:1.2;color:#fff}
-.sz-test p{color:#D5E0E8;font-size:16px;margin-bottom:12px}
+.sz-test p{color:var(--t-tx2);font-size:16px;margin-bottom:12px}
 .sz-test ul{list-style:none;display:flex;flex-direction:column;gap:9px;margin:4px 0 12px}
-.sz-test li{position:relative;padding-left:22px;color:#D5E0E8;font-size:15.5px}
-.sz-test li::before{content:'';position:absolute;left:4px;top:.72em;width:7px;height:7px;border-radius:50%;background:#3BAE9F}
+.sz-test li{position:relative;padding-left:22px;color:var(--t-tx2);font-size:15.5px}
+.sz-test li::before{content:'';position:absolute;left:4px;top:.72em;width:7px;height:7px;border-radius:50%;background:var(--t-acc)}
 .sz-test>*:last-child{margin-bottom:0}
 .tovabb{display:inline-block;margin-top:4px;font-weight:600;font-size:15px;text-decoration:none}
 .tovabb:hover{text-decoration:underline}
 #oszinten .sz-ic,#honest .sz-ic{background:rgba(239,180,87,.12);border-color:rgba(239,180,87,.4);color:#EFB457}
 #oszinten li::before,#honest li::before{background:#EFB457}
-.kapcs{display:flex;gap:14px;align-items:flex-start;background:linear-gradient(135deg,#13233A,#0F2A33);border:1px solid rgba(59,174,159,.3);border-radius:20px;padding:22px 26px}
+.kapcs{display:flex;gap:14px;align-items:flex-start;background:linear-gradient(135deg,var(--t-k),var(--t-k4));border:1px solid rgba(var(--t-acc-rgb),.3);border-radius:20px;padding:22px 26px}
 .kapcs h2{font-size:21px;margin-bottom:4px}
-.kapcs p{color:#D5E0E8}
-.lab{text-align:center;color:#6B8196;font-size:13.5px;padding:16px 20px 44px}
-.lab a{color:#9BAFC0;text-decoration:none}
-.lab a:hover{color:#EAF1F5}
-:focus-visible{outline:2px solid #3BAE9F;outline-offset:3px}
+.kapcs p{color:var(--t-tx2)}
+.lab{text-align:center;color:var(--t-hh4);font-size:13.5px;padding:16px 20px 44px}
+.lab a{color:var(--t-hh);text-decoration:none}
+.lab a:hover{color:var(--t-tx)}
+:focus-visible{outline:2px solid var(--t-acc);outline-offset:3px}
 @media (max-width:860px){
   .racs{grid-template-columns:1fr;gap:20px}
   .toc{position:static}
@@ -77,31 +81,37 @@ h2{font-family:'Archivo',system-ui,sans-serif;font-size:24px;line-height:1.2;col
   .lead{font-size:16.5px}
 }
 @media (max-width:440px){.toc ol{grid-template-columns:1fr}}
-/* 245: egységes fejléc, ugyanaz, mint a főoldalon */
-html{--logo:url(/img/logo-fo-256.webp);--logo512:url(/img/logo-fo-512.webp);--nagylogo:url(/img/evszak-nyar-512.webp)}
+/* 274: egységes fejléc: minden oldalon ugyanaz a menü, a magasság, az aktív jelölés és a mód-kapcsoló */
+html{--logo:url(/img/logo-fo-256.webp);--logo512:url(/img/logo-fo-512.webp);--nagylogo:url(/img/evszak-nyar-512.webp);--fej-bg:#0A1628;--fej-acc:#3BAE9F;--fej-acc-e:#147A71;--fej-h:#C9D5DE}
 html[data-evszak="tavasz"]{--nagylogo:url(/img/evszak-tavasz-512.webp)}
 html[data-evszak="nyar"]{--nagylogo:url(/img/evszak-nyar-512.webp)}
 html[data-evszak="osz"]{--nagylogo:url(/img/evszak-osz-512.webp)}
 html[data-evszak="tel"]{--nagylogo:url(/img/evszak-tel-512.webp)}
-html[data-mod="fold"]{--logo:var(--nagylogo);--logo512:var(--nagylogo)}
-.fejlec{top:0;z-index:20;display:flex;align-items:center;gap:18px;padding:10px 22px;background:color-mix(in srgb,var(--bg,#0A1628) 86%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.07);font-family:'Outfit',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;line-height:1.6}
-.brand{display:flex;align-items:center;gap:13px;font-family:'Archivo',system-ui,sans-serif;font-weight:800;font-size:23px;letter-spacing:-.02em;text-decoration:none;color:#fff;margin:0}
-.brand-logo{width:68px;height:68px;flex:none;border-radius:17px;background:var(--logo) center/cover;transform:rotate(-4deg);border:2px solid rgba(255,255,255,.9);box-shadow:0 8px 22px rgba(0,0,0,.45);margin:-5px 0 -25px;transition:transform .25s}
-.brand:hover .brand-logo{transform:rotate(0) scale(1.04)}
-.fomenu{display:flex;gap:18px;margin-left:8px;font-size:15px}
-.fomenu a{text-decoration:none;color:#C9D5DE;white-space:nowrap}
+html[data-mod="fold"]{--logo:var(--nagylogo);--logo512:var(--nagylogo);--fej-bg:#12160D;--fej-acc:#B0C96C;--fej-acc-e:#5E7A2E;--fej-h:#D2D8C4}
+.fejlec{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:18px;padding:10px 22px;margin:0;box-sizing:border-box;font-family:'Outfit',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:15px;font-weight:400;line-height:1.4;letter-spacing:0;background:color-mix(in srgb,var(--fej-bg) 86%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.07);transition:background-color .35s}
+.fejlec .brand{display:flex;align-items:center;gap:13px;flex:none;font-family:'Archivo',system-ui,sans-serif;font-weight:800;font-size:23px;letter-spacing:-.02em;line-height:1.2;text-decoration:none;color:#fff;margin:0}
+.fejlec .brand-logo{width:68px;height:68px;flex:none;border-radius:17px;background:var(--logo) center/cover;transform:rotate(-4deg);border:2px solid rgba(255,255,255,.9);box-shadow:0 8px 22px rgba(0,0,0,.45);margin:-5px 0 -25px;transition:transform .25s;cursor:zoom-in}
+.fejlec .brand:hover .brand-logo{transform:rotate(0) scale(1.04)}
+.fejlec .brand>span:last-child{position:relative;padding:3px 0 7px}
+.fomenu{display:flex;align-items:center;gap:20px;margin:0 0 0 8px;padding:0;font-size:15px}
+.fomenu a{position:relative;display:inline-block;padding:6px 0 8px;font-weight:400;text-decoration:none;color:var(--fej-h);white-space:nowrap;transition:color .2s}
 .fomenu a:hover,.fomenu a.akt{color:#fff}
-.fomenu a.akt{font-weight:600;box-shadow:inset 0 -2px 0 var(--acc,#3BAE9F)}
-.fej-jobb{margin-left:auto;display:flex;align-items:center;gap:10px}
-.fej-jobb .nyelv{font-size:13.5px;font-weight:700;text-decoration:none;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 11px;color:#C9D5DE}
-.fej-jobb .nyelv:hover{color:#fff}
-@media (max-width:1020px){.fejlec{flex-wrap:wrap;row-gap:4px}.fomenu{order:3;width:100%;margin:0;gap:18px;font-size:14.5px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;padding-bottom:3px}.fomenu::-webkit-scrollbar{display:none}}
-@media (max-width:700px){.fejlec{padding:9px 14px;gap:10px}.brand-logo{width:54px;height:54px;border-radius:14px;margin:-4px 0 -10px}}
-.fejlec{position:sticky}
+.fomenu a::after,.fejlec .brand>span:last-child::after{content:'';position:absolute;left:0;right:0;bottom:1px;height:2px;border-radius:2px;background:var(--fej-acc);opacity:0;transform:scaleX(.5);transition:opacity .2s,transform .2s}
+.fomenu a:hover::after{opacity:.4;transform:none}
+.fomenu a.akt::after,.fejlec .brand.akt>span:last-child::after{opacity:1;transform:none}
+.fej-jobb{margin-left:auto;display:flex;align-items:center;gap:10px;flex:none}
+.modkapcs{display:flex;align-items:stretch;height:44px;box-sizing:border-box;padding:3px;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.14);border-radius:999px}
+.modkapcs button{display:flex;align-items:center;gap:6px;margin:0;border:0;background:transparent;color:var(--fej-h);font:inherit;font-size:14px;font-weight:600;line-height:1;padding:0 13px;border-radius:999px;cursor:pointer;transition:background-color .25s,color .25s}
+.modkapcs button:hover{color:#fff}
+.modkapcs button[aria-pressed="true"]{background:var(--fej-acc-e);color:#fff}
+.modkapcs .ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.fejlec .nyelv{display:inline-flex;align-items:center;height:34px;box-sizing:border-box;font-size:13.5px;font-weight:700;line-height:1;text-decoration:none;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:0 11px;color:var(--fej-h)}
+.fejlec .nyelv:hover{color:#fff}
+@media (max-width:1020px){.fejlec{flex-wrap:wrap;row-gap:2px}.fomenu{order:3;width:100%;margin:0;gap:20px;font-size:14.5px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.fomenu::-webkit-scrollbar{display:none}}
+@media (max-width:700px){.fejlec{padding:9px 14px;gap:10px}.fejlec .brand-logo{width:54px;height:54px;border-radius:14px;margin:-4px 0 -10px}.modkapcs{height:40px}.modkapcs button{padding:0 11px}.modkapcs button span{display:none}}
 .logo-nagy{position:absolute;left:14px;top:calc(100% + 14px);width:300px;height:300px;border-radius:32px;background:#0A1628 var(--logo512) center/cover;border:3px solid #fff;box-shadow:0 30px 80px rgba(0,0,0,.6);opacity:0;visibility:hidden;transform:scale(.22) rotate(-4deg);transform-origin:40px -50px;transition:opacity .2s,transform .3s cubic-bezier(.2,.8,.2,1),visibility .3s;pointer-events:none;z-index:40}
 @media (hover:hover){.fejlec:has(.brand-logo:hover) .logo-nagy{opacity:1;visibility:visible;transform:none}}
 .fejlec.nyitva .logo-nagy{opacity:1;visibility:visible;transform:none;pointer-events:auto}
-.brand-logo{cursor:zoom-in}
 @media (max-width:700px){.logo-nagy{left:10px;width:min(280px,78vw);height:min(280px,78vw)}}
 </style>
 </head>
@@ -109,9 +119,10 @@ html[data-mod="fold"]{--logo:var(--nagylogo);--logo512:var(--nagylogo)}
 <header class="fejlec">
   <a class="brand" href="/hu/"><span class="brand-logo" aria-hidden="true"></span><span>Aihoy!</span></a>
   <span class="logo-nagy" aria-hidden="true"></span>
-  <nav class="fomenu"><a href="/turak">Túrák</a><a href="/biztonsag" class="akt" aria-current="page">Biztonság</a><a href="/hu/#szervezoknek">Szervezőknek</a><a href="/hu/#letoltes">Letöltés</a></nav>
-  <div class="fej-jobb"><a class="nyelv" href="/safety" hreflang="en">EN</a></div>
+  <nav class="fomenu"><a href="/turak">Túrák</a><a href="/hu/pitch_user">Utazóknak</a><a href="/hu/pitch_business-2">Szervezőknek</a><a href="/biztonsag" class="akt" aria-current="page">Biztonság</a><a href="/hu/#letoltes">Letöltés</a></nav>
+  <div class="fej-jobb"><div class="modkapcs" role="group" aria-label="Mód"><button type="button" data-set="viz" aria-label="Vízen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22V8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/><circle cx="12" cy="5" r="3"/></svg><span>Vízen</span></button><button type="button" data-set="fold" aria-label="Szárazföldön"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg><span>Szárazföldön</span></button></div><a class="nyelv" href="/safety" hreflang="en">EN</a></div>
 </header>
+<script>/* 274: mód-kapcsoló: a választás megmarad; a túrakereső linkje a módhoz igazodik */(function(){var d=document.documentElement,gs=[].slice.call(document.querySelectorAll('.modkapcs button'));if(!gs.length)return;function linkek(m){[].forEach.call(document.querySelectorAll('a[href]'),function(a){var u=a.getAttribute('href').split('?');if((u[0]==='/turak'||u[0]==='/trips')&&(u.length===1||u[1]==='mod=viz'||u[1]==='mod=fold'))a.setAttribute('href',u[0]+(m==='fold'?'?mod=fold':''));});}function jel(m){gs.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-set')===m?'true':'false');});}var ugrik=gs[0].hasAttribute('data-href');if(!ugrik){var m0=d.getAttribute('data-mod')==='fold'?'fold':'viz';jel(m0);linkek(m0);}gs.forEach(function(b){b.addEventListener('click',function(){var m=b.getAttribute('data-set');try{localStorage.setItem('aihoy_mod',m);}catch(e){}if(ugrik){location.href=b.getAttribute('data-href');return;}d.setAttribute('data-mod',m);jel(m);linkek(m);try{if(window.gtag)gtag('event','mode_switch',{mode:m});}catch(e){}});});})();</script>
 <main class="fo">
   <div class="hos">
     <div class="kicker"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg><span>Biztonság és bizalom</span></div>
