@@ -17,13 +17,17 @@ A fájlok ebben a mappában ugyanabban a szerkezetben vannak, mint a tárolóban
 1. **Gyökér** (12 fájl): `index.html`, `biztonsag.html`, `safety.html`, `elveink.html`, `principles.html`, `pitch_user.html`, `pitch_business-2.html`, `terms.html`, `privacy.html`, `child-safety.html`, `delete-account.html`, `404.html`
 2. **hu/** (6 fájl): `index.html`, `pitch_user.html`, `pitch_business-2.html`, `terms.html`, `privacy.html`, `child-safety.html`
 3. **functions/** (2 fájl): `_kereso.js`, `_shared.js`
+4. **functions/naptar/** (1 ÚJ fájl, 275): `[id].js` — a túra naptárfájlja (aihoy.app/naptar/<túra>), ezt nyitja meg
+   az iPhone-os app „Naptárba” gombja. Új mappa: a GitHubon a `functions` mappában „Add file → Upload files”, és húzd
+   be az egész `naptar` mappát (a mappanév megmarad). Ezt az app 213 előtt töltsd fel.
 
-Commit-üzenet: `274: egységes fejléc, aktív menüpont aláhúzva, mód-kapcsoló minden oldalon`
+Commit-üzenet: `274: egységes fejléc, aktív menüpont aláhúzva, mód-kapcsoló minden oldalon · 275: naptárfájl a túrákhoz`
 
 ## Ellenőrzés feltöltés után
 - aihoy.app/hu/ → az „Aihoy!” alá van húzva; Túrák → a menü sorrendje nem változik, a „Túrák” alá van húzva; Biztonság → ugyanígy.
 - Bármelyik oldalon Szárazföldön → zöldes színek; átlépve egy másik oldalra is úgy marad.
 - A túrakeresőn a fejléc Szárazföldön gombja ugyanazt csinálja, mint a Szárazföldön fül.
+- aihoy.app/naptar/<egy élő túra azonosítója> → letölt egy .ics fájlt (iPhone-on: „Hozzáadás a Naptárhoz”).
 - Ha valami nem jó: a régi fájlok a `_mentes_20261217_r274` mappában vannak, ugyanebben a szerkezetben.
 
 ## Ha később a fejlécen kell változtatni
