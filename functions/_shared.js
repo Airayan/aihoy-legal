@@ -38,15 +38,17 @@ function storeUrl(request) {
 }
 
 /**
- * 293 (2026-12-20): MINDKÉT áruház linkje a fő gomb alá.
- * A fő gomb eszköz szerint visz (iPhone → App Store, minden más → Google Play), ezért gépről vagy
- * Androidról nézve semmi nem mutatta, hogy iPhone-ra is van app (Arany: „csak az androidos letöltés
- * látszik”). A két név márkanév, nem kell fordítani.
+ * 293 (2026-12-20): A FŐ GOMB KÉT FÉL — egymás mellett az Android és az iPhone.
+ * Eddig egyetlen nagy gomb volt, ami eszköz szerint vitt (iPhone → App Store, minden más → Google Play):
+ * gépről vagy Androidról nézve semmi nem mutatta, hogy iPhone-ra is van app. Most a gomb eredeti felirata
+ * (pl. „Megnyitás az Aihoy! appban”) kis címként a két egyforma gomb fölé kerül.
+ * A két név márkanév, nem kell fordítani.
  */
-function storeLinks() {
-  return `<div class="stores">
-          <a class="store" href="${PLAY_URL}">Android · Google Play</a>
-          <a class="store" href="${APP_STORE_URL}" rel="noopener">iPhone · App Store</a>
+function storeButtons(felirat) {
+  return `${felirat ? `<div class="cta-cim">${esc(felirat)}</div>` : ''}
+        <div class="cta2">
+          <a class="cta" href="${PLAY_URL}"><b>Android</b><span>Google Play</span></a>
+          <a class="cta" href="${APP_STORE_URL}" rel="noopener"><b>iPhone</b><span>App Store</span></a>
         </div>`;
 }
 
@@ -870,13 +872,16 @@ html[data-mod="fold"]{--logo:var(--nagylogo);--logo512:var(--nagylogo);--fej-bg:
   }
   .cta:hover{background:var(--t-acc-h)}
   .cta-note{text-align:center;color:var(--t-hh);font-size:12.5px;margin-top:10px}
-  /* 293: a két áruház a fő gomb alatt — keretes, kisebb, hogy a fő gomb maradjon a fő */
-  .stores{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
-  .store{
-    border:1px solid rgba(234,241,245,.28);border-radius:999px;padding:8px 14px;
-    font-size:13px;font-weight:600;color:var(--t-h);text-decoration:none;white-space:nowrap;
+  /* 293: a fő gomb két fél — Android | iPhone, egyforma súllyal; fölöttük a gomb eredeti felirata kis címként */
+  .cta-cim{margin-top:22px;text-align:center;color:var(--t-h);font-size:14.5px;font-weight:600}
+  .cta2{display:flex;gap:10px;margin-top:22px}
+  .cta-cim + .cta2{margin-top:10px}
+  .cta2 .cta{
+    flex:1 1 0;min-width:0;margin-top:0;padding:11px 8px;
+    display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.25;
   }
-  .store:hover{border-color:var(--t-acc-e);color:#fff}
+  .cta2 .cta b{font-size:16.5px;font-weight:700}
+  .cta2 .cta span{font-size:12px;font-weight:500;opacity:.88}
   /* Másodlagos kijárat: aki még nem ismeri az appot, előbb megnézné.
      SZÁNDÉKOSAN keretes, nem kitöltött — a türkiz CTA marad a fő gomb.
      Két egyforma súlyú gomb közt az emberek nem választanak, hanem elmennek. */
@@ -989,11 +994,10 @@ export function renderGone(kind, lang, request) {
           <div class="em">${icon('anchor')}</div>
           <h1>${esc(t(l, isTrip ? 'goneTitleTrip' : 'goneTitleWindow'))}</h1>
           <p>${esc(t(l, 'goneBody'))}</p>
-          <a class="cta" href="${storeUrl(request)}">${esc(t(l, 'goneCta'))}</a>
-          ${storeLinks()}
+          ${storeButtons(t(l, 'goneCta'))}
         </div>
       </div>`,
   });
 }
 
-export { PLAY_URL, APP_STORE_URL, storeUrl, storeLinks, FALLBACK_OG, SUPPORTED_LANGS, DEFAULT_LANG };
+export { PLAY_URL, APP_STORE_URL, storeUrl, storeButtons, FALLBACK_OG, SUPPORTED_LANGS, DEFAULT_LANG };

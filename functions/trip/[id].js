@@ -8,7 +8,7 @@
 // találkozási pont) marad úgy, ahogy beírták. Lásd _shared.js fejléc.
 
 import {
-  callRpc, esc, clip, fmtDateTime, renderPage, renderGone, storeUrl, storeLinks,
+  callRpc, esc, clip, fmtDateTime, renderPage, renderGone, storeButtons,
   pickLang, t, modeLabel, icon, plainLabel, isLandMode, fmtDate, mapUrl, leirasHtml,
 } from '../_shared.js';
 
@@ -247,12 +247,11 @@ export async function onRequestGet({ params, env, request }) {
         }
         ${
           started
-            ? `<a class="cta" href="${storeUrl(request)}">${esc(t(lang, 'tripCtaStarted'))}</a>
+            ? `${storeButtons(t(lang, 'tripCtaStarted'))}
         <div class="cta-note">${esc(t(lang, 'tripCtaStartedNote'))}</div>`
-            : `<a class="cta" href="${storeUrl(request)}">${esc(t(lang, 'tripCtaOpen'))}</a>
+            : `${storeButtons(t(lang, 'tripCtaOpen'))}
         <div class="cta-note">${esc(t(lang, 'tripCtaOpenNote'))}</div>`
         }
-        ${storeLinks()}
       </div>
     </div>`;
 
