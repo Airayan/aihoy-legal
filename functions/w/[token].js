@@ -25,7 +25,7 @@
 // Részletes indoklás: _shared.js fejléc.
 
 import {
-  callRpc, esc, clip, fmtDate, renderPage, renderGone, PLAY_URL,
+  callRpc, esc, clip, fmtDate, renderPage, renderGone, PLAY_URL, storeLinks,
   pickLang, t, activityLabel, icon, plainLabel,
 } from '../_shared.js';
 
@@ -211,6 +211,7 @@ export async function onRequestGet({ params, env, request }) {
         <a class="cta" href="${esc(gomb.href)}">${esc(gomb.felirat)}</a>
         <div class="cta-note">${esc(t(lang, 'windowCtaNote'))}</div>
         ${gomb.ujra ? `<div class="cta-note">${esc(szoveg(UJRA, lang))}</div>` : ''}
+        ${storeLinks()}
       </div>
     </div>`;
 

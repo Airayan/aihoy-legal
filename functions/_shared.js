@@ -37,6 +37,19 @@ function storeUrl(request) {
   return /iPhone|iPad|iPod/i.test(ua) ? APP_STORE_URL : PLAY_URL;
 }
 
+/**
+ * 293 (2026-12-20): MINDKÉT áruház linkje a fő gomb alá.
+ * A fő gomb eszköz szerint visz (iPhone → App Store, minden más → Google Play), ezért gépről vagy
+ * Androidról nézve semmi nem mutatta, hogy iPhone-ra is van app (Arany: „csak az androidos letöltés
+ * látszik”). A két név márkanév, nem kell fordítani.
+ */
+function storeLinks() {
+  return `<div class="stores">
+          <a class="store" href="${PLAY_URL}">Android · Google Play</a>
+          <a class="store" href="${APP_STORE_URL}" rel="noopener">iPhone · App Store</a>
+        </div>`;
+}
+
 // Ha egy túrának nincs fotója, ez az arculati kép megy az előnézetbe.
 // (A repó gyökerében már ott van.)
 const FALLBACK_OG = 'https://aihoy.app/og-image.jpg';
@@ -857,6 +870,13 @@ html[data-mod="fold"]{--logo:var(--nagylogo);--logo512:var(--nagylogo);--fej-bg:
   }
   .cta:hover{background:var(--t-acc-h)}
   .cta-note{text-align:center;color:var(--t-hh);font-size:12.5px;margin-top:10px}
+  /* 293: a két áruház a fő gomb alatt — keretes, kisebb, hogy a fő gomb maradjon a fő */
+  .stores{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+  .store{
+    border:1px solid rgba(234,241,245,.28);border-radius:999px;padding:8px 14px;
+    font-size:13px;font-weight:600;color:var(--t-h);text-decoration:none;white-space:nowrap;
+  }
+  .store:hover{border-color:var(--t-acc-e);color:#fff}
   /* Másodlagos kijárat: aki még nem ismeri az appot, előbb megnézné.
      SZÁNDÉKOSAN keretes, nem kitöltött — a türkiz CTA marad a fő gomb.
      Két egyforma súlyú gomb közt az emberek nem választanak, hanem elmennek. */
@@ -970,9 +990,10 @@ export function renderGone(kind, lang, request) {
           <h1>${esc(t(l, isTrip ? 'goneTitleTrip' : 'goneTitleWindow'))}</h1>
           <p>${esc(t(l, 'goneBody'))}</p>
           <a class="cta" href="${storeUrl(request)}">${esc(t(l, 'goneCta'))}</a>
+          ${storeLinks()}
         </div>
       </div>`,
   });
 }
 
-export { PLAY_URL, APP_STORE_URL, storeUrl, FALLBACK_OG, SUPPORTED_LANGS, DEFAULT_LANG };
+export { PLAY_URL, APP_STORE_URL, storeUrl, storeLinks, FALLBACK_OG, SUPPORTED_LANGS, DEFAULT_LANG };
