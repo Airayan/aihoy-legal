@@ -9,7 +9,7 @@
 
 import {
   callRpc, esc, clip, fmtDateTime, renderPage, renderGone, storeButtons,
-  pickLang, t, modeLabel, icon, plainLabel, isLandMode, fmtDate, mapUrl, leirasHtml, megosztScript, turaRajz,
+  pickLang, t, modeLabel, icon, plainLabel, isLandMode, fmtDate, mapUrl, leirasHtml, megosztScript, turaRajz, fmtHonap, renderAppban,
 } from '../_shared.js';
 
 const UUID_RE =
@@ -27,6 +27,103 @@ const OSZT_CSS = `
 .oszt [hidden]{display:none}
 .oszt-szo{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}`;
 
+// 324: LAPOZHATÓ KÉPEK. A képek a `web_tura_kepek`-ből jönnek (144); ha az nincs vagy hibázik, marad az egy borító.
+// Ujjal húzható (scroll-snap, JavaScript nélkül is megy); a nyilak, a számláló és a nagy nézet a scripttel jönnek.
+const KEP_ELOTAG = 'https://seufpmzohygxjycpplli.supabase.co/storage/v1/object/public/';
+const KEP_MAX = 12;
+/** Kicsinyített változat a Supabase képszolgáltatásából — ugyanaz, mint az appban az imgUrl(). */
+const kicsi = (u, w) => (u.startsWith(KEP_ELOTAG) && !u.includes('?')
+  ? `${u.replace('/object/public/', '/render/image/public/')}?width=${w}&quality=70&resize=contain` : u);
+
+const LAP_CSS = `
+.lap{position:relative;background:var(--t-k2)}
+.lap-sor{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.lap-sor::-webkit-scrollbar{display:none}
+.lap-sor:focus-visible{outline:2px solid #3BAE9F;outline-offset:-2px}
+.lap-kep{position:relative;flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;display:block;aspect-ratio:16/9;color:#fff;text-decoration:none;cursor:zoom-in;-webkit-tap-highlight-color:transparent}
+.lap-kep:focus-visible{outline:2px solid #3BAE9F;outline-offset:-3px}
+.lap-kep img{width:100%;height:100%;object-fit:cover;display:block}
+.lap-f{position:absolute;left:0;right:0;bottom:0;padding:30px 16px 12px;font-size:14.5px;line-height:1.35;text-align:center;overflow-wrap:anywhere;
+  background:linear-gradient(transparent,rgba(6,14,26,.78));pointer-events:none}
+.lap-n{position:absolute;top:12px;right:12px;padding:4px 11px;border-radius:999px;background:rgba(6,14,26,.72);color:#fff;font-size:13px;font-weight:600;line-height:1.4;font-variant-numeric:tabular-nums;pointer-events:none}
+.lap-ny{position:absolute;top:50%;width:44px;height:44px;margin-top:-22px;padding:0;border:1px solid rgba(255,255,255,.22);border-radius:50%;background:rgba(6,14,26,.62);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background-color .2s,opacity .2s}
+.lap-ny svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.lap-ny:hover{background:rgba(6,14,26,.88)}.lap-ny:focus-visible{outline:2px solid #3BAE9F;outline-offset:2px}
+.lap-ny[hidden]{display:none}.lap-ny:disabled{opacity:.25;cursor:default}
+.lap-ny.el{left:12px}.lap-ny.kov{right:12px}
+@media (pointer:coarse){.lap>.lap-ny,.lap-nagy>.lap-ny:not(.lap-zar){display:none}}
+.lap-nagy{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#050B14;color:#fff;overflow:hidden}
+.lap-nagy::backdrop{background:#050B14}
+.lap-nagy .lap-sor{height:100%}
+.lap-nagy .lap-kep{aspect-ratio:auto;height:100%;cursor:default}
+.lap-nagy .lap-kep img{object-fit:contain}
+.lap-nagy .lap-f{padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+.lap-nagy .lap-n{top:calc(16px + env(safe-area-inset-top));right:auto;left:16px}
+.lap-zar{position:absolute;top:calc(10px + env(safe-area-inset-top));right:12px;margin:0}
+body.lap-nyitva{overflow:hidden}
+@media (prefers-reduced-motion:reduce){.lap-ny{transition:none}}`;
+
+const NYIL = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+
+/** kepek: [{u, f}] (már szűrve) · alap: a típus festett képe, ha a fotó nem tölthető be */
+function lapozo(kepek, alap, cim, lang) {
+  const gomb = (o, kulcs, d) => `<button type="button" class="lap-ny ${o}" hidden aria-label="${esc(t(lang, kulcs))}">${NYIL(d)}</button>`;
+  return `<div class="lap" id="lap" data-zar="${esc(t(lang, 'photoClose'))}">
+      <div class="lap-sor"${kepek.length > 1 ? ' tabindex="0"' : ''} role="group" aria-label="${esc(cim)}">${kepek.map((k, i) => `
+        <a class="lap-kep" href="${esc(k.u)}" data-nagy="${esc(kicsi(k.u, 1600))}" aria-label="${esc(k.f || t(lang, 'photoOpen'))}"><img src="${esc(kicsi(k.u, 1200))}" data-ere="${esc(k.u)}" alt="${esc(k.f || '')}"${i ? ' loading="lazy"' : ''} onerror="if(this.dataset.ere){this.src=this.dataset.ere;delete this.dataset.ere}else{this.onerror=null;this.src='${alap}'}">${k.f ? `<span class="lap-f">${esc(k.f)}</span>` : ''}</a>`).join('')}
+      </div>${kepek.length > 1 ? `
+      <span class="lap-n" aria-hidden="true">1 / ${kepek.length}</span>
+      ${gomb('el', 'photoPrev', 'M15 5l-7 7 7 7')}${gomb('kov', 'photoNext', 'M9 5l7 7-7 7')}` : ''}
+    </div>`;
+}
+
+const LAP_JS = `<script>(function(){var l=document.getElementById('lap');if(!l)return;var lassu=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function fel(d){var s=d.querySelector('.lap-sor'),n=d.querySelector('.lap-n'),e=d.querySelector('.el'),k=d.querySelector('.kov'),db=s.children.length,v=0;
+function hol(){return Math.max(0,Math.min(db-1,Math.round(s.scrollLeft/(s.clientWidth||1))));}
+function ir(){if(!s.clientWidth)return;v=hol();for(var j=v-1;j<v+2;j++){var im=s.children[j]&&s.children[j].querySelector('img');if(im&&im.dataset.k){im.src=im.dataset.k;delete im.dataset.k;}}if(n)n.textContent=(v+1)+' / '+db;if(e)e.disabled=v===0;if(k)k.disabled=v===db-1;}
+function menj(i,azonnal){s.scrollTo({left:Math.max(0,Math.min(db-1,i))*s.clientWidth,behavior:azonnal||lassu?'auto':'smooth'});}
+var cel=0,ido;function lep(m){clearTimeout(ido);cel=Math.max(0,Math.min(db-1,(d._megy?cel:hol())+m));d._megy=true;ido=setTimeout(function(){d._megy=false;},600);menj(cel);}
+s.addEventListener('scroll',function(){requestAnimationFrame(ir);},{passive:true});
+if(e){e.hidden=k.hidden=false;e.addEventListener('click',function(){lep(-1);});k.addEventListener('click',function(){lep(1);});}
+d.addEventListener('keydown',function(x){if(x.key==='ArrowLeft'){x.preventDefault();lep(-1);}else if(x.key==='ArrowRight'){x.preventDefault();lep(1);}});
+var utolso=s.clientWidth;window.addEventListener('resize',function(){if(s.clientWidth!==utolso){utolso=s.clientWidth;menj(v,true);}});ir();return{menj:menj,ir:ir,akt:function(){return v;}};}
+var kis=fel(l),nagy,nf;if(!('HTMLDialogElement' in window)||!HTMLDialogElement.prototype.showModal)return;
+function nyit(i){if(!nagy){nagy=document.createElement('dialog');nagy.className='lap-nagy';nagy.innerHTML=l.innerHTML;
+[].forEach.call(nagy.querySelectorAll('.lap-kep'),function(a){var d=document.createElement('div'),im=a.querySelector('img');d.className='lap-kep';im.removeAttribute('loading');im.dataset.ere=a.getAttribute('href');im.removeAttribute('src');im.dataset.k=a.getAttribute('data-nagy');while(a.firstChild)d.appendChild(a.firstChild);a.replaceWith(d);});
+var z=document.createElement('button');z.type='button';z.className='lap-ny lap-zar';z.setAttribute('aria-label',l.getAttribute('data-zar'));z.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';nagy.appendChild(z);
+z.addEventListener('click',function(){nagy.close();});nagy.addEventListener('close',function(){document.body.classList.remove('lap-nyitva');kis.menj(nf.akt(),true);var a=l.querySelectorAll('.lap-kep')[nf.akt()];if(a)a.focus({preventScroll:true});});
+nagy.addEventListener('click',function(x){if(x.target.classList.contains('lap-kep')||x.target===nagy)nagy.close();});document.body.appendChild(nagy);}
+nagy.showModal();document.body.classList.add('lap-nyitva');if(!nf)nf=fel(nagy);nf.menj(i,true);nf.ir();z=nagy.querySelector('.lap-zar');z.focus({preventScroll:true});}
+l.addEventListener('click',function(x){var a=x.target.closest&&x.target.closest('.lap-kep');if(!a||x.ctrlKey||x.metaKey||x.shiftKey||x.button)return;x.preventDefault();nyit([].indexOf.call(l.querySelectorAll('.lap-kep'),a));});})();</script>`;
+
+/** 2-es fokozat: típus + „csak nőknek”, tájegység, hónap és a típus festett képe. Cím, név, nap és fotó a szervertől sem jön. */
+function lenyegOldal(tr, id, lang) {
+  const nok = plainLabel(t(lang, 'tagWomenOnly'));
+  const cim = [modeLabel(lang, tr.trip_mode), nok].filter(Boolean).join(' · ');
+  const mikor = fmtHonap(lang, tr.web_honap);
+  const hol = clip(tr.web_terulet, 80);
+  const sor = (ico, x) => (x ? `<div class="row"><span class="ico">${icon(ico)}</span><span class="val">${esc(x)}</span></div>` : '');
+  return renderPage({
+    lang,
+    noindex: true,
+    title: `${cim} | Aihoy!`,
+    ogTitle: cim,
+    ogDesc: [hol, mikor].filter(Boolean).join(' · ') || t(lang, 'tripOgFallback'),
+    ogImage: turaRajz(tr.trip_mode, 'og'),
+    ogUrl: `https://aihoy.app/trip/${id}`,
+    inner: `
+    <div class="card">
+      <img class="hero" src="${turaRajz(tr.trip_mode, 1280)}" alt="" onerror="this.remove()">
+      <div class="body">
+        <h1>${esc(cim)}</h1>
+        <div class="rows" style="margin-top:14px">${sor('pin', hol)}${sor('calendar', mikor)}</div>
+        ${storeButtons(t(lang, 'tripCtaOpen'))}
+        <div class="cta-note">${esc(t(lang, 'appbanTobbi'))}</div>
+      </div>
+    </div>`,
+  });
+}
+
 export async function onRequestGet({ params, env, request }) {
   const lang = pickLang(request);
   const id = String(params.id || '');
@@ -35,8 +132,16 @@ export async function onRequestGet({ params, env, request }) {
   if (!UUID_RE.test(id)) return renderGone('trip', lang, request);
 
   let tr;
+  let kepSor;
   try {
-    tr = await callRpc(env, 'get_public_trip', { p_trip_id: id });
+    // 324: a többi kép külön, a túrával egyszerre; ha nem jön (a 144 még nincs kint, vagy hiba), a borító marad
+    [tr, kepSor] = await Promise.all([
+      callRpc(env, 'get_public_trip', { p_trip_id: id }),
+      callRpc(env, 'web_tura_kepek', { p_trip_id: id }).catch((e) => {
+        console.error('[trip] képek:', e.message);
+        return null;
+      }),
+    ]);
   } catch (e) {
     // Ne bukjon némán, de a felhasználó se lásson technikai részletet.
     console.error('[trip]', e.message);
@@ -45,6 +150,11 @@ export async function onRequestGet({ params, env, request }) {
 
   // Üres válasz = nincs ilyen túra, VAGY lejárt (end_date + 12 óra).
   if (!tr) return renderGone('trip', lang, request);
+
+  // 330 (145): „csak nőknek” túra — a szervező által választott fokozat (1: semmi, 2: a lényeg; a 3-as a rendes oldal,
+  // de a szerver ott sem ad találkozási pontot, és csak a kijelölt fotókat)
+  if (tr.web_szint === 1) return renderAppban(lang);
+  if (tr.web_szint === 2) return lenyegOldal(tr, id, lang);
 
   // 241: rugalmas időpontnál a teljes ablak + a túra hossza (nem csak a legkorábbi indulás)
   const flex = tr.rugalmas_napok && tr.end_date;
@@ -236,12 +346,18 @@ export async function onRequestGet({ params, env, request }) {
           <span id="oszt-szo" class="oszt-szo" role="status"></span>
         </div>`;
 
+  // 324: a képek (saját képtár, legfeljebb 12, ismétlés nélkül); ha nincs lista, a borító egyedül
+  const kepek = (Array.isArray(kepSor?.kepek) ? kepSor.kepek : [])
+    .filter((k, i, m) => k && typeof k.u === 'string' && k.u.startsWith(KEP_ELOTAG) && m.findIndex((x) => x && x.u === k.u) === i)
+    .slice(0, KEP_MAX);
+  if (!kepek.length && tr.image_url) kepek.push({ u: tr.image_url, f: null });
+
   const inner = `
-    <style>${OSZT_CSS}</style>
+    <style>${OSZT_CSS}${kepek.length ? LAP_CSS : ''}</style>
     <div class="card">
       ${
-        tr.image_url
-          ? `<img class="hero" src="${esc(tr.image_url)}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${turaRajz(tr.trip_mode, 1280)}'">`
+        kepek.length
+          ? lapozo(kepek, turaRajz(tr.trip_mode, 1280), clip(tr.title, 90), lang)
           : `<img class="hero" src="${turaRajz(tr.trip_mode, 1280)}" alt="" onerror="this.remove()">`
       }
       <div class="body">
@@ -278,7 +394,7 @@ export async function onRequestGet({ params, env, request }) {
         <div class="cta-note">${esc(t(lang, 'tripCtaOpenNote'))}</div>`
         }
       </div>
-    </div>${osztSor ? megosztScript(t(lang, 'tripCopied')) : ''}`;
+    </div>${osztSor ? megosztScript(t(lang, 'tripCopied')) : ''}${kepek.length ? LAP_JS : ''}`;
 
   // OG-leírás: a legfontosabb tények egy sorban, mert a Facebook ennyit mutat.
   //

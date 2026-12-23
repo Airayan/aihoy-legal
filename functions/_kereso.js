@@ -13,7 +13,7 @@
 // Minden felhasználói szöveg az esc()-en megy át.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { esc, clip, icon, activityLabel, modeLabel, plainLabel, mapUrl, PLAY_URL, megosztScript, turaRajz } from './_shared.js';
+import { esc, clip, icon, activityLabel, modeLabel, plainLabel, mapUrl, PLAY_URL, megosztScript, turaRajz, t, fmtHonap } from './_shared.js';
 
 // iPhone: az App Store-link (2026-12-10 óta kint van az iOS-app).
 export const APP_STORE_URL = 'https://apps.apple.com/app/id6840762280';
@@ -34,6 +34,7 @@ const SZ = {
     keres: 'Hova mennél? (hely, túra neve)', tol: 'Ettől', ig: 'Eddig',
     tobb: 'Több szűrő', tipus: 'Típus', barmi: 'Bármilyen', arMax: 'Legfeljebb (€/fő)',
     nyelv: 'Nyelv', barmelyik: 'Bármelyik', gyerek: 'Gyerekbarát', nemdoh: 'Nemdohányzó',
+    nokDb: (n) => (n ? `${n} csak nőknek szóló túra és utazási terv van az appban.` : 'Csak nőknek szóló túrákat és utazási terveket is találsz az appban.'), // 330 (145)
     nok: 'Csak nőknek', szabad: 'Van szabad hely', rend: 'Rendezés', rendDatum: 'Időpont szerint',
     rendAr: 'Ár szerint', gomb: 'Keresés', torol: 'Szűrők törlése',
     talalat: (n) => `${n} túra`, nincs: 'Ehhez a kereséshez most nincs meghirdetett túra.',
@@ -74,6 +75,7 @@ const SZ = {
     keres: 'Where to? (place, trip name)', tol: 'From', ig: 'Until',
     tobb: 'More filters', tipus: 'Type', barmi: 'Any', arMax: 'Max (€/person)',
     nyelv: 'Language', barmelyik: 'Any', gyerek: 'Child-friendly', nemdoh: 'Non-smoking',
+    nokDb: (n) => (n ? `${n} women-only trips and travel plans are in the app.` : "You'll also find women-only trips and travel plans in the app."), // 330 (145)
     nok: 'Women only', szabad: 'Seats available', rend: 'Sort', rendDatum: 'By date',
     rendAr: 'By price', gomb: 'Search', torol: 'Clear filters',
     talalat: (n) => (n === 1 ? '1 trip' : `${n} trips`), nincs: 'No trips match this search right now.',
@@ -226,9 +228,29 @@ function arMegj(sz, tr) {
   return sz.kb(penz(tr.price_per_person, cur));
 }
 
+// 330 (145): „csak nőknek” túra 2-es fokozata — típus, tájegység, hónap, festett kép; a többi az appban
+function lenyegKartya(sz, lang, tr, land) {
+  const tipus = modeLabel(lang, tr.trip_mode);
+  return `
+  <div class="tk ${land ? 'tk-land' : ''}">
+    <div class="tk-kep">
+      <div class="tk-nokep">${icon(land ? 'route' : 'anchor')}</div>
+      <img src="${turaRajz(tr.trip_mode, 800, land)}" alt="" loading="lazy" onerror="this.remove()">
+      <span class="tk-mod">${esc(land ? sz.foldJel : sz.vizJel)}</span>
+    </div>
+    <div class="tk-test">
+      <h3><a class="tk-nyit" href="/trip/${esc(tr.id)}">${esc([tipus, sz.nok].filter(Boolean).join(' · '))}</a></h3>
+      <div class="tk-sor">${icon('calendar')}<span>${esc(fmtHonap(lang, tr.web_honap))}</span></div>
+      ${tr.web_terulet ? `<div class="tk-sor">${icon('pin')}<span>${esc(clip(tr.web_terulet, 60))}</span></div>` : ''}
+      <div class="tk-jelek"><span>${esc(t(lang, 'appbanTobbi'))}</span></div>
+    </div>
+  </div>`;
+}
+
 // ── Kártya ───────────────────────────────────────────────────────────────────
 function kartya(sz, lang, tr) {
   const land = tr.domain === 'land';
+  if (tr.web_szint === 2) return lenyegKartya(sz, lang, tr, land); // 330 (145)
   // rugalmas időpontnál a start_date csak a legkorábbi indulás — ott nem „elindult”
   const elindult = !tr.rugalmas_napok && tr.start_date ? Date.parse(tr.start_date) < Date.now() : false;
   const tipus = modeLabel(lang, tr.trip_mode);
@@ -379,6 +401,10 @@ export async function kereso({ request, env }, lang) {
       ? `<div class="db">${esc(sz.talalat(osszes))}</div><div class="racs">${lista.map((tr) => kartya(sz, lang, tr)).join('')}</div>${lapozo}`
       : `<div class="ures">${icon('compass')}<p><strong>${esc(sz.nincs)}</strong></p><p>${esc(sz.nincsTipp)}</p></div>`;
 
+  // 330 (145): hány csak nőknek szóló bejegyzés él. 3 alatt szám nélkül; ha egy sincs, nem írunk semmit.
+  const nokDb = turak && turak.nok_db != null ? Number(turak.nok_db) : null;
+  const nokSor = !hiba && nokDb !== null ? `<p class="nok-sor">${icon('users')}<span>${esc(sz.nokDb(nokDb))}</span></p>` : '';
+
   const tervHtml = hiba
     ? ''
     : `<section class="tervek">
@@ -437,6 +463,7 @@ ${b.mod ? `<script>try{localStorage.setItem('aihoy_mod','${b.mod === 'fold' ? 'f
   <div class="fulek">${modFul('', sz.mind)}${modFul('viz', sz.viz)}${modFul('fold', sz.fold)}</div>
   ${urlap}
   ${talalatok}
+  ${nokSor}
   ${tervHtml}
   <section class="cta-dob">
     <h2>${esc(sz.ctaH)}</h2>
@@ -517,6 +544,8 @@ h1{font-family:'Archivo',system-ui,sans-serif;font-size:clamp(30px,5vw,44px);lin
 .lead{color:var(--h);font-size:16.5px;max-width:640px;margin:10px 0 22px}
 h2{font-family:'Archivo',system-ui,sans-serif;font-size:24px;color:#fff;margin-bottom:6px}
 .halk{color:var(--hh);font-size:14.5px}
+.nok-sor{display:flex;align-items:center;gap:10px;margin:18px 0 0;padding:12px 16px;border:1px solid rgba(234,241,245,.16);border-radius:14px;color:var(--hh);font-size:14.5px}
+.nok-sor .ic{width:18px;height:18px;flex:none;color:#E58FB6}
 .fulek{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
 .ful{padding:8px 16px;border-radius:999px;border:1px solid rgba(234,241,245,.22);text-decoration:none;font-size:14.5px;color:var(--h);background:color-mix(in srgb,var(--k2) 60%,transparent)}
 .ful.on{background:var(--acc-e);border-color:var(--acc-e);color:#fff;font-weight:600}

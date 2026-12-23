@@ -122,6 +122,8 @@ const DICT = {
     tripFreeSeatsShort: '{free} szabad hely',
     // 241: már menők, rugalmas ablak, térkép
     tripGoingFree: '{going} fő már megy · {free} szabad hely', tripFlexDays: '{days} napos, rugalmas időpont', tripOnMap: 'Megnyitás térképen',
+    photoPrev: 'Előző kép', photoNext: 'Következő kép', photoClose: 'Bezárás', photoOpen: 'Kép nagyban', // 324
+    appbanCim: "Ezt az appban tudod megnézni", appbanSzoveg: "A részletek az appban vannak. Telepítés után koppints újra erre a linkre.", appbanTobbi: "A többi az appban.", // 330 (145)
     tripShare: 'Megosztás', tripCopyLink: 'Link másolása', tripCopied: 'Link másolva', // 321
     tripFull: 'Betelt',
     tripOrganizer: 'Szervező: {name}',
@@ -188,6 +190,8 @@ const DICT = {
     tripFreeSeatsShort: '{free} seats left',
     // 241: már menők, rugalmas ablak, térkép
     tripGoingFree: '{going} already going · {free} seats left', tripFlexDays: '{days} days, flexible dates', tripOnMap: 'Open on the map',
+    photoPrev: 'Previous photo', photoNext: 'Next photo', photoClose: 'Close', photoOpen: 'View photo', // 324
+    appbanCim: "You can see this in the app", appbanSzoveg: "The details are in the app. After installing, tap this link again.", appbanTobbi: "The rest is in the app.", // 330 (145)
     tripShare: 'Share', tripCopyLink: 'Copy link', tripCopied: 'Link copied', // 321
     tripFull: 'Fully booked',
     tripOrganizer: 'Organizer: {name}',
@@ -254,6 +258,8 @@ const DICT = {
     tripFreeSeatsShort: '{free} slobodnih mjesta',
     // 241: már menők, rugalmas ablak, térkép
     tripGoingFree: 'Već idu: {going} · {free} slobodnih mjesta', tripFlexDays: '{days} dana, fleksibilan termin', tripOnMap: 'Otvori na karti',
+    photoPrev: 'Prethodna fotografija', photoNext: 'Sljedeća fotografija', photoClose: 'Zatvori', photoOpen: 'Povećaj fotografiju', // 324
+    appbanCim: "Ovo možeš vidjeti u aplikaciji", appbanSzoveg: "Detalji su u aplikaciji. Nakon instalacije ponovno dodirni ovaj link.", appbanTobbi: "Ostalo je u aplikaciji.", // 330 (145)
     tripShare: 'Podijeli', tripCopyLink: 'Kopiraj poveznicu', tripCopied: 'Poveznica kopirana', // 321
     tripFull: 'Popunjeno',
     tripOrganizer: 'Organizator: {name}',
@@ -320,6 +326,8 @@ const DICT = {
     tripFreeSeatsShort: '{free} ελεύθερες θέσεις',
     // 241: már menők, rugalmas ablak, térkép
     tripGoingFree: 'Ήδη πηγαίνουν: {going} · {free} ελεύθερες θέσεις', tripFlexDays: '{days} ημέρες, ευέλικτες ημερομηνίες', tripOnMap: 'Άνοιγμα στον χάρτη',
+    photoPrev: 'Προηγούμενη φωτογραφία', photoNext: 'Επόμενη φωτογραφία', photoClose: 'Κλείσιμο', photoOpen: 'Μεγέθυνση φωτογραφίας', // 324
+    appbanCim: "Αυτό μπορείς να το δεις στην εφαρμογή", appbanSzoveg: "Οι λεπτομέρειες είναι στην εφαρμογή. Μετά την εγκατάσταση πάτησε ξανά αυτόν τον σύνδεσμο.", appbanTobbi: "Τα υπόλοιπα στην εφαρμογή.", // 330 (145)
     tripShare: 'Κοινοποίηση', tripCopyLink: 'Αντιγραφή συνδέσμου', tripCopied: 'Ο σύνδεσμος αντιγράφηκε', // 321
     tripFull: 'Πλήρες',
     tripOrganizer: 'Διοργανωτής: {name}',
@@ -386,6 +394,8 @@ const DICT = {
     tripFreeSeatsShort: '{free} wolnych miejsc',
     // 241: már menők, rugalmas ablak, térkép
     tripGoingFree: 'Już jadą: {going} · {free} wolnych miejsc', tripFlexDays: '{days} dni, elastyczny termin', tripOnMap: 'Otwórz na mapie',
+    photoPrev: 'Poprzednie zdjęcie', photoNext: 'Następne zdjęcie', photoClose: 'Zamknij', photoOpen: 'Powiększ zdjęcie', // 324
+    appbanCim: "To zobaczysz w aplikacji", appbanSzoveg: "Szczegóły są w aplikacji. Po instalacji dotknij ponownie tego linku.", appbanTobbi: "Reszta w aplikacji.", // 330 (145)
     tripShare: 'Udostępnij', tripCopyLink: 'Kopiuj link', tripCopied: 'Link skopiowany', // 321
     tripFull: 'Komplet',
     tripOrganizer: 'Organizator: {name}',
@@ -452,6 +462,8 @@ const DICT = {
     tripFreeSeatsShort: '{free} freie Plätze',
     // 241: már menők, rugalmas ablak, térkép
     tripGoingFree: 'Schon dabei: {going} · {free} freie Plätze', tripFlexDays: '{days} Tage, flexibler Termin', tripOnMap: 'Auf der Karte öffnen',
+    photoPrev: 'Vorheriges Foto', photoNext: 'Nächstes Foto', photoClose: 'Schließen', photoOpen: 'Foto vergrößern', // 324
+    appbanCim: "Das kannst du in der App ansehen", appbanSzoveg: "Die Details findest du in der App. Tippe nach der Installation noch einmal auf diesen Link.", appbanTobbi: "Der Rest steht in der App.", // 330 (145)
     tripShare: 'Teilen', tripCopyLink: 'Link kopieren', tripCopied: 'Link kopiert', // 321
     tripFull: 'Ausgebucht',
     tripOrganizer: 'Veranstalter: {name}',
@@ -518,6 +530,8 @@ const DICT = {
     tripFreeSeatsShort: '{free} posti liberi',
     // 241: már menők, rugalmas ablak, térkép
     tripGoingFree: 'Già iscritti: {going} · {free} posti liberi', tripFlexDays: '{days} giorni, date flessibili', tripOnMap: 'Apri sulla mappa',
+    photoPrev: 'Foto precedente', photoNext: 'Foto successiva', photoClose: 'Chiudi', photoOpen: 'Ingrandisci foto', // 324
+    appbanCim: "Puoi vederlo nell'app", appbanSzoveg: "I dettagli sono nell'app. Dopo l'installazione tocca di nuovo questo link.", appbanTobbi: "Il resto è nell'app.", // 330 (145)
     tripShare: 'Condividi', tripCopyLink: 'Copia link', tripCopied: 'Link copiato', // 321
     tripFull: 'Al completo',
     tripOrganizer: 'Organizzatore: {name}',
@@ -1009,6 +1023,41 @@ function regi(u){var t=document.createElement('textarea');t.value=u;t.setAttribu
 function masol(g,u){function b(){if(regi(u))jelez(g);else window.prompt('',u);}if(n.clipboard&&window.isSecureContext)n.clipboard.writeText(u).then(function(){jelez(g);},b);else b();}
 document.addEventListener('click',function(e){var g=e.target.closest&&e.target.closest('[data-oszt]');if(!g)return;e.preventDefault();var u=g.getAttribute('data-oszt'),c=g.getAttribute('data-cim')||'';
 if(van&&g.getAttribute('data-csak')!=='masol'){n.share({title:c,text:c,url:u}).catch(function(h){if(!h||h.name!=='AbortError')masol(g,u);});return;}masol(g,u);});})();</script>`;
+}
+
+// ── 330 (145): ÉRZÉKENY BEJEGYZÉS („csak nőknek” túra, nő nőt keres / Titkos öböl / család … ablak) ─────────
+// A szerver dönt: `web_szint` 1 = semmi · 2 = a lényeg · 3 = amit a gazdája kiválasztott · 0 vagy hiányzik = sima bejegyzés.
+
+/** 'YYYY-MM' (és opcionálisan a vége) → „2027. július” / „2027. július – augusztus” a látogató nyelvén. */
+export function fmtHonap(lang, tol, ig) {
+  const m = (x) => String(x || '').match(/^(\d{4})-(\d{2})$/);
+  const a = m(tol);
+  if (!a) return '';
+  const ir = (y, h, opt) => new Intl.DateTimeFormat(lang || DEFAULT_LANG, { ...opt, timeZone: 'UTC' }).format(new Date(Date.UTC(+y, +h - 1, 15)));
+  const b = m(ig);
+  const elso = ir(a[1], a[2], { year: 'numeric', month: 'long' });
+  return b && b[0] !== a[0] ? `${elso} – ${ir(b[1], b[2], { year: 'numeric', month: 'long' })}` : elso;
+}
+
+/** 1-es fokozat: az oldal csak az appot kínálja. Szándékosan nem írja ki, hogy miért, és azt sem, hogy ez miféle bejegyzés. */
+export function renderAppban(lang) {
+  const l = lang || DEFAULT_LANG;
+  return renderPage({
+    lang: l,
+    noindex: true,
+    title: 'Aihoy!',
+    ogTitle: 'Aihoy!',
+    ogDesc: t(l, 'appbanCim'),
+    inner: `
+      <div class="card">
+        <div class="body gone">
+          <div class="em">${icon('compass')}</div>
+          <h1>${esc(t(l, 'appbanCim'))}</h1>
+          <p>${esc(t(l, 'appbanSzoveg'))}</p>
+          ${storeButtons(t(l, 'tripCtaOpen'))}
+        </div>
+      </div>`,
+  });
 }
 
 /**

@@ -13,7 +13,7 @@
 // Rugalmas időpontú túra: egész napos esemény az ablak első napjától az utolsóig.
 // Emlékeztető a fájlban: fix időpontnál 1 nappal előtte, egész naposnál előző nap 9:00-kor.
 
-import { callRpc, pickLang, t, clip, renderGone } from '../_shared.js';
+import { callRpc, pickLang, t, clip, renderGone, renderAppban } from '../_shared.js';
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -136,6 +136,8 @@ export async function onRequestGet({ params, env, request }) {
     console.error('[naptar]', e.message);
     return renderGone('trip', lang, request);
   }
+  // 330 (145): „csak nőknek” túra 1–2. fokozaton — a pontos időpont nem megy ki a webre
+  if (tr && (tr.web_szint === 1 || tr.web_szint === 2)) return renderAppban(lang);
   const fajl = tr ? naptarFajl(tr, id, lang) : null;
   if (!fajl) return renderGone('trip', lang, request);
 

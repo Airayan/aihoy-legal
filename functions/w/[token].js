@@ -26,8 +26,7 @@
 
 import {
   callRpc, esc, clip, fmtDate, renderPage, renderGone, PLAY_URL, storeButtons,
-  pickLang, t, activityLabel, icon, plainLabel,
-} from '../_shared.js';
+  pickLang, t, activityLabel, icon, plainLabel, fmtHonap, renderAppban } from '../_shared.js';
 
 const TOKEN_RE = /^[0-9a-f]{8,64}$/i;
 
@@ -161,9 +160,15 @@ export async function onRequestGet({ params, env, request }) {
   // Szándékosan nem különböztetjük meg — kívülről mindegy.
   if (!w) return renderGone('window', lang, request);
 
+  // 330 (145): érzékeny ablak — a gazdája által választott fokozat. 1: csak az app; 2: úti cél + hónap (név, kép, leírás a
+  // szervertől sem jön); 3: a rendes oldal a kijelölt képekkel. Az oldal egyiknél sem írja ki, hogy ez érzékeny ablak.
+  if (w.web_szint === 1) return renderAppban(lang);
+
   const from = fmtDate(w.date_from);
   const to = fmtDate(w.date_to);
-  const range = from && to ? (from === to ? from : `${from} – ${to}`) : from || to;
+  const range = w.web_szint === 2
+    ? fmtHonap(lang, w.web_honap, w.web_honap_ig)
+    : from && to ? (from === to ? from : `${from} – ${to}`) : from || to;
 
   // Elsődlegesen a felhasználónév (display_name), ha a user beállított ilyet.
   // A first_name fallback KELL: a 25-ös migráció előtti RPC csak azt adta
