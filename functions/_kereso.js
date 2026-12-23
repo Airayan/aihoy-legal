@@ -13,7 +13,7 @@
 // Minden felhasználói szöveg az esc()-en megy át.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { esc, clip, icon, activityLabel, modeLabel, plainLabel, mapUrl, PLAY_URL } from './_shared.js';
+import { esc, clip, icon, activityLabel, modeLabel, plainLabel, mapUrl, PLAY_URL, megosztScript } from './_shared.js';
 
 // iPhone: az App Store-link (2026-12-10 óta kint van az iOS-app).
 export const APP_STORE_URL = 'https://apps.apple.com/app/id6840762280';
@@ -59,6 +59,7 @@ const SZ = {
     honapFmt: (ev, nev) => `${ev}. ${nev}`,
     vizJel: 'Vízen', foldJel: 'Szárazföldön',
     jelLic: 'Jogosítvány kell',
+    oszt: 'Megosztás', masolva: 'Link másolva', // 321
     // 252 (128): közös foglalás
     kozos: 'Közös foglalás', kezdemenyezo: 'Kezdeményező',
     kozosMagy: 'Nem ő tartja a programot, ő is foglalja. Együtt foglaljátok le, és megosztjátok a költséget.',
@@ -98,6 +99,7 @@ const SZ = {
     honapFmt: (ev, nev) => `${nev} ${ev}`,
     vizJel: 'On the water', foldJel: 'On land',
     jelLic: 'Licence required',
+    oszt: 'Share', masolva: 'Link copied', // 321
     // 252 (128): shared booking
     kozos: 'Shared booking', kezdemenyezo: 'Initiator',
     kozosMagy: "They don't run this activity, they're booking it too. You book it together and share the cost.",
@@ -271,6 +273,7 @@ function kartya(sz, lang, tr) {
         ? `<img src="${esc(tr.image_url)}" alt="" loading="lazy" onerror="this.remove()">`
         : ''}
       <span class="tk-mod">${esc(land ? sz.foldJel : sz.vizJel)}${tipus ? ` · ${esc(tipus)}` : ''}</span>
+      <button type="button" class="tk-oszt" hidden data-oszt="https://aihoy.app/trip/${esc(tr.id)}" data-cim="${esc([clip(tr.title, 90), idoszak(tr.start_date, tr.end_date)].filter(Boolean).join(' · '))}" title="${esc(sz.oszt)}" aria-label="${esc(`${sz.oszt}: ${clip(tr.title, 80)}`)}">${icon('share')}<span class="tk-buborek" aria-hidden="true">${esc(sz.masolva)}</span></button>
     </div>
     <div class="tk-test">
       <h3><a class="tk-nyit" href="/trip/${esc(tr.id)}">${esc(clip(tr.title, 80))}</a></h3>
@@ -453,6 +456,7 @@ ${b.mod ? `<script>try{localStorage.setItem('aihoy_mod','${b.mod === 'fold' ? 'f
   <a href="${lang === 'hu' ? '/biztonsag' : '/safety'}">${esc(sz.biztonsag)}</a>
 </footer>
 <script>(function(){var h=document.querySelector('.fejlec'),g=h&&h.querySelector('.brand-logo');if(!g)return;var erinto=window.matchMedia&&matchMedia('(hover: none)').matches;g.addEventListener('click',function(e){if(erinto&&!h.classList.contains('nyitva')){e.preventDefault();e.stopPropagation();h.classList.add('nyitva');}});document.addEventListener('click',function(e){if(!g.contains(e.target))h.classList.remove('nyitva');});document.addEventListener('keydown',function(e){if(e.key==='Escape')h.classList.remove('nyitva');});window.addEventListener('scroll',function(){h.classList.remove('nyitva');},{passive:true});})();</script>
+${lista.length ? `<span id="oszt-szo" class="sr" role="status"></span>${megosztScript(sz.masolva)}` : ''}
 </body>
 </html>`;
 
@@ -563,6 +567,19 @@ h2{font-family:'Archivo',system-ui,sans-serif;font-size:24px;color:#fff;margin-b
 .tk-mod{position:absolute;left:10px;top:10px;background:rgba(10,22,40,.8);border:1px solid rgba(234,241,245,.2);border-radius:999px;
   padding:3px 10px;font-size:12px;color:var(--tx);backdrop-filter:blur(4px)}
 .tk-land .tk-mod{background:rgba(24,32,14,.85)}
+/* 321: megosztás a kártyán — a teljes kártyát lefedő link (.tk-nyit::after, z-index 1) fölött */
+.tk-oszt{position:absolute;right:8px;top:8px;z-index:3;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;padding:0;
+  border:1px solid rgba(234,241,245,.28);background:rgba(10,22,40,.82);color:#fff;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .2s,border-color .2s}
+.tk-oszt[hidden]{display:none}
+.tk-oszt .ic{width:20px;height:20px}
+.tk-oszt:hover,.tk-oszt.kesz{background:var(--acc-e);border-color:var(--acc-e)}
+.tk-oszt:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.tk-land .tk-oszt{background:rgba(24,32,14,.86)}
+.tk-land .tk-oszt:hover,.tk-land .tk-oszt.kesz{background:#56691F;border-color:#56691F}
+.tk-buborek{position:absolute;right:0;top:calc(100% + 6px);padding:6px 11px;border-radius:9px;background:#EAF1F5;color:#0A1628;font-size:13px;font-weight:600;
+  line-height:1.2;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
+.tk-oszt.kesz .tk-buborek{opacity:1}
+.tk-mod{max-width:calc(100% - 72px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tk-test{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
 .tk-test h3{font-family:'Archivo',system-ui,sans-serif;font-size:19px;line-height:1.25;color:#fff;margin-bottom:4px}
 .tk-sor{display:flex;gap:9px;align-items:flex-start;font-size:14px;color:var(--h)}

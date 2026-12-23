@@ -122,6 +122,7 @@ const DICT = {
     tripFreeSeatsShort: '{free} szabad hely',
     // 241: már menők, rugalmas ablak, térkép
     tripGoingFree: '{going} fő már megy · {free} szabad hely', tripFlexDays: '{days} napos, rugalmas időpont', tripOnMap: 'Megnyitás térképen',
+    tripShare: 'Megosztás', tripCopyLink: 'Link másolása', tripCopied: 'Link másolva', // 321
     tripFull: 'Betelt',
     tripOrganizer: 'Szervező: {name}',
     tripInitiator: 'Kezdeményező: {name}', // 252 (128): közös foglalás
@@ -187,6 +188,7 @@ const DICT = {
     tripFreeSeatsShort: '{free} seats left',
     // 241: már menők, rugalmas ablak, térkép
     tripGoingFree: '{going} already going · {free} seats left', tripFlexDays: '{days} days, flexible dates', tripOnMap: 'Open on the map',
+    tripShare: 'Share', tripCopyLink: 'Copy link', tripCopied: 'Link copied', // 321
     tripFull: 'Fully booked',
     tripOrganizer: 'Organizer: {name}',
     tripInitiator: 'Initiator: {name}', // 252 (128): közös foglalás
@@ -252,6 +254,7 @@ const DICT = {
     tripFreeSeatsShort: '{free} slobodnih mjesta',
     // 241: már menők, rugalmas ablak, térkép
     tripGoingFree: 'Već idu: {going} · {free} slobodnih mjesta', tripFlexDays: '{days} dana, fleksibilan termin', tripOnMap: 'Otvori na karti',
+    tripShare: 'Podijeli', tripCopyLink: 'Kopiraj poveznicu', tripCopied: 'Poveznica kopirana', // 321
     tripFull: 'Popunjeno',
     tripOrganizer: 'Organizator: {name}',
     tripInitiator: 'Pokretač: {name}', // 252 (128): közös foglalás
@@ -317,6 +320,7 @@ const DICT = {
     tripFreeSeatsShort: '{free} ελεύθερες θέσεις',
     // 241: már menők, rugalmas ablak, térkép
     tripGoingFree: 'Ήδη πηγαίνουν: {going} · {free} ελεύθερες θέσεις', tripFlexDays: '{days} ημέρες, ευέλικτες ημερομηνίες', tripOnMap: 'Άνοιγμα στον χάρτη',
+    tripShare: 'Κοινοποίηση', tripCopyLink: 'Αντιγραφή συνδέσμου', tripCopied: 'Ο σύνδεσμος αντιγράφηκε', // 321
     tripFull: 'Πλήρες',
     tripOrganizer: 'Διοργανωτής: {name}',
     tripInitiator: 'Συντονιστής: {name}', // 252 (128): közös foglalás
@@ -382,6 +386,7 @@ const DICT = {
     tripFreeSeatsShort: '{free} wolnych miejsc',
     // 241: már menők, rugalmas ablak, térkép
     tripGoingFree: 'Już jadą: {going} · {free} wolnych miejsc', tripFlexDays: '{days} dni, elastyczny termin', tripOnMap: 'Otwórz na mapie',
+    tripShare: 'Udostępnij', tripCopyLink: 'Kopiuj link', tripCopied: 'Link skopiowany', // 321
     tripFull: 'Komplet',
     tripOrganizer: 'Organizator: {name}',
     tripInitiator: 'Inicjator: {name}', // 252 (128): közös foglalás
@@ -447,6 +452,7 @@ const DICT = {
     tripFreeSeatsShort: '{free} freie Plätze',
     // 241: már menők, rugalmas ablak, térkép
     tripGoingFree: 'Schon dabei: {going} · {free} freie Plätze', tripFlexDays: '{days} Tage, flexibler Termin', tripOnMap: 'Auf der Karte öffnen',
+    tripShare: 'Teilen', tripCopyLink: 'Link kopieren', tripCopied: 'Link kopiert', // 321
     tripFull: 'Ausgebucht',
     tripOrganizer: 'Veranstalter: {name}',
     tripInitiator: 'Initiator: {name}', // 252 (128): közös foglalás
@@ -512,6 +518,7 @@ const DICT = {
     tripFreeSeatsShort: '{free} posti liberi',
     // 241: már menők, rugalmas ablak, térkép
     tripGoingFree: 'Già iscritti: {going} · {free} posti liberi', tripFlexDays: '{days} giorni, date flessibili', tripOnMap: 'Apri sulla mappa',
+    tripShare: 'Condividi', tripCopyLink: 'Copia link', tripCopied: 'Link copiato', // 321
     tripFull: 'Al completo',
     tripOrganizer: 'Organizzatore: {name}',
     tripInitiator: 'Promotore: {name}', // 252 (128): közös foglalás
@@ -728,6 +735,8 @@ export function fmtDate(iso) {
 // A sorok és címkék ikonjai. Belső, fix jelölők — nem felhasználói szöveg,
 // ezért nem mennek át az esc()-en.
 const ICONS = {
+  share: '<path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/>',
+  link: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
   calendar: '<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>',
   compass: '<path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/><circle cx="12" cy="12" r="10"/>',
   pin: '<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
@@ -970,6 +979,22 @@ export function renderPage(opts) {
       'vary': 'Accept-Language',
     },
   });
+}
+
+// ── 321: MEGOSZTÁS ───────────────────────────────────────────────────────────
+// Telefonon a rendszer saját megosztó lapja nyílik (WhatsApp, Messenger, SMS…), ahogy az appban is — külön
+// Facebook/Viber-gombot szándékosan nem építünk (08-09-i döntés). Gépen a link a vágólapra kerül.
+// A gombok `hidden`-nel jönnek, a script teszi ki őket: JavaScript nélkül nincs halott gomb.
+//   data-oszt="<link>" · data-cim="<a megosztott szöveg>" · data-csak="oszt" → csak ott látszik, ahol van megosztó lap
+//   data-csak="masol" → mindig másol
+export function megosztScript(masolva) {
+  return `<script>(function(){var n=navigator,erinto=window.matchMedia&&matchMedia('(pointer: coarse)').matches,van=!!n.share&&erinto,kesz=${JSON.stringify(masolva)};
+[].forEach.call(document.querySelectorAll('[data-oszt]'),function(g){if(g.getAttribute('data-csak')!=='oszt'||van)g.hidden=false;});
+function jelez(g){g.classList.add('kesz');var c=g.querySelector('[data-felirat]');if(c){if(!c.hasAttribute('data-eredeti'))c.setAttribute('data-eredeti',c.textContent);c.textContent=kesz;}var e=document.getElementById('oszt-szo');if(e)e.textContent=kesz;clearTimeout(g._t);g._t=setTimeout(function(){g.classList.remove('kesz');if(c)c.textContent=c.getAttribute('data-eredeti');if(e)e.textContent='';},2200);}
+function regi(u){var t=document.createElement('textarea');t.value=u;t.setAttribute('readonly','');t.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(t);t.select();t.setSelectionRange(0,u.length);var ok=false;try{ok=document.execCommand('copy');}catch(x){}t.remove();return ok;}
+function masol(g,u){function b(){if(regi(u))jelez(g);else window.prompt('',u);}if(n.clipboard&&window.isSecureContext)n.clipboard.writeText(u).then(function(){jelez(g);},b);else b();}
+document.addEventListener('click',function(e){var g=e.target.closest&&e.target.closest('[data-oszt]');if(!g)return;e.preventDefault();var u=g.getAttribute('data-oszt'),c=g.getAttribute('data-cim')||'';
+if(van&&g.getAttribute('data-csak')!=='masol'){n.share({title:c,text:c,url:u}).catch(function(h){if(!h||h.name!=='AbortError')masol(g,u);});return;}masol(g,u);});})();</script>`;
 }
 
 /**

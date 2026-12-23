@@ -9,11 +9,23 @@
 
 import {
   callRpc, esc, clip, fmtDateTime, renderPage, renderGone, storeButtons,
-  pickLang, t, modeLabel, icon, plainLabel, isLandMode, fmtDate, mapUrl, leirasHtml,
+  pickLang, t, modeLabel, icon, plainLabel, isLandMode, fmtDate, mapUrl, leirasHtml, megosztScript,
 } from '../_shared.js';
 
 const UUID_RE =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+// 321: a megosztás-sor stílusa — itt, nem a _shared.js-ben, hogy az utazási ablak oldala ne változzon
+const OSZT_CSS = `
+.oszt{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+.oszt button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(234,241,245,.28);
+  background:rgba(234,241,245,.06);color:#EAF1F5;font:inherit;font-size:15px;font-weight:600;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .2s,border-color .2s}
+.oszt button:hover{background:rgba(234,241,245,.12)}
+.oszt button:focus-visible{outline:2px solid #3BAE9F;outline-offset:2px}
+.oszt button .ic{width:18px;height:18px;color:#3BAE9F}
+.oszt button.kesz{border-color:#3BAE9F;background:rgba(59,174,159,.18)}
+.oszt [hidden]{display:none}
+.oszt-szo{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}`;
 
 export async function onRequestGet({ params, env, request }) {
   const lang = pickLang(request);
@@ -213,7 +225,19 @@ export async function onRequestGet({ params, env, request }) {
     rows.push(['user', t(lang, tr.kozos_foglalas ? 'tripInitiator' : 'tripOrganizer', { name: tr.organizer_name })]);
   }
 
+  // 321: megosztás — elindult túránál nincs (arra már nem lehet jelentkezni)
+  const osztLink = `https://aihoy.app/trip/${id}`;
+  const osztCim = [clip(tr.title, 90), when].filter(Boolean).join(' · ');
+  const osztSor = started
+    ? ''
+    : `<div class="oszt">
+          <button type="button" hidden data-csak="oszt" data-oszt="${esc(osztLink)}" data-cim="${esc(osztCim)}">${icon('share')}<span>${esc(t(lang, 'tripShare'))}</span></button>
+          <button type="button" hidden data-csak="masol" data-oszt="${esc(osztLink)}">${icon('link')}<span data-felirat>${esc(t(lang, 'tripCopyLink'))}</span></button>
+          <span id="oszt-szo" class="oszt-szo" role="status"></span>
+        </div>`;
+
   const inner = `
+    <style>${OSZT_CSS}</style>
     <div class="card">
       ${
         tr.image_url
@@ -223,6 +247,7 @@ export async function onRequestGet({ params, env, request }) {
       <div class="body">
         <h1>${esc(tr.title)}</h1>
         ${showMode ? `<div class="sub">${esc(mode)}</div>` : ''}
+        ${osztSor}
         <div class="rows">
           ${rows
             .map(
@@ -253,7 +278,7 @@ export async function onRequestGet({ params, env, request }) {
         <div class="cta-note">${esc(t(lang, 'tripCtaOpenNote'))}</div>`
         }
       </div>
-    </div>`;
+    </div>${osztSor ? megosztScript(t(lang, 'tripCopied')) : ''}`;
 
   // OG-leírás: a legfontosabb tények egy sorban, mert a Facebook ennyit mutat.
   //
