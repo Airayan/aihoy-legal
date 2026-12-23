@@ -13,7 +13,7 @@
 // Minden felhasználói szöveg az esc()-en megy át.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { esc, clip, icon, activityLabel, modeLabel, plainLabel, mapUrl, PLAY_URL, megosztScript } from './_shared.js';
+import { esc, clip, icon, activityLabel, modeLabel, plainLabel, mapUrl, PLAY_URL, megosztScript, turaRajz } from './_shared.js';
 
 // iPhone: az App Store-link (2026-12-10 óta kint van az iOS-app).
 export const APP_STORE_URL = 'https://apps.apple.com/app/id6840762280';
@@ -270,8 +270,8 @@ function kartya(sz, lang, tr) {
     <div class="tk-kep">
       <div class="tk-nokep">${icon(land ? 'route' : 'anchor')}</div>
       ${tr.image_url
-        ? `<img src="${esc(tr.image_url)}" alt="" loading="lazy" onerror="this.remove()">`
-        : ''}
+        ? `<img src="${esc(tr.image_url)}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${turaRajz(tr.trip_mode, 800, land)}'">`
+        : `<img src="${turaRajz(tr.trip_mode, 800, land)}" alt="" loading="lazy" onerror="this.remove()">`}
       <span class="tk-mod">${esc(land ? sz.foldJel : sz.vizJel)}${tipus ? ` · ${esc(tipus)}` : ''}</span>
       <button type="button" class="tk-oszt" hidden data-oszt="https://aihoy.app/trip/${esc(tr.id)}" data-cim="${esc([clip(tr.title, 90), idoszak(tr.start_date, tr.end_date)].filter(Boolean).join(' · '))}" title="${esc(sz.oszt)}" aria-label="${esc(`${sz.oszt}: ${clip(tr.title, 80)}`)}">${icon('share')}<span class="tk-buborek" aria-hidden="true">${esc(sz.masolva)}</span></button>
     </div>

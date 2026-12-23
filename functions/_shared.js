@@ -151,10 +151,10 @@ const DICT = {
     tagChildFriendly: '👶 gyerekbarát',
     tagLicense: '📄 jogosítvány szükséges',
     tagWomenOnly: '♀️ csak nőknek',
-    modeSkippered: 'Vitorlás bérlés kapitánnyal',
+    modeSkippered: 'Kapitányos túra',
     modeBareboat: 'Hajóbérlés kapitány nélkül',
-    modeCrewFinding: 'Legénységet keres',
-    modeCharterHost: 'Charter program',
+    modeCrewFinding: 'Hajóstársakat keres',
+    modeCharterHost: 'Hajóst keres',
     // 163: szárazföldi (TerrAihoy!) túratípusok — az app szövegeivel egyezően
     modeOffroad: 'Terepjárós túra', modeMotorbike: 'Motoros túra',
     modeCycling: 'Kerékpártúra', modeHiking: 'Gyalogtúra', modeWinter: 'Téli sporttúra',
@@ -217,10 +217,10 @@ const DICT = {
     tagChildFriendly: '👶 child-friendly',
     tagLicense: '📄 licence required',
     tagWomenOnly: '♀️ women only',
-    modeSkippered: 'Yacht charter with skipper',
+    modeSkippered: 'Skippered trip',
     modeBareboat: 'Bareboat charter',
     modeCrewFinding: 'Looking for crew',
-    modeCharterHost: 'Charter programme',
+    modeCharterHost: 'Captain wanted',
     // 163: szárazföldi (TerrAihoy!) túratípusok — az app szövegeivel egyezően
     modeOffroad: '4×4 off-road tour', modeMotorbike: 'Motorbike tour',
     modeCycling: 'Cycling trip', modeHiking: 'Hiking trip', modeWinter: 'Winter sports trip',
@@ -283,10 +283,10 @@ const DICT = {
     tagChildFriendly: '👶 prilagođeno djeci',
     tagLicense: '📄 potrebna dozvola',
     tagWomenOnly: '♀️ samo za žene',
-    modeSkippered: 'Najam jedrilice sa skiperom',
+    modeSkippered: 'Izlet sa skiperom',
     modeBareboat: 'Najam broda bez skipera',
     modeCrewFinding: 'Traži posadu',
-    modeCharterHost: 'Charter program',
+    modeCharterHost: 'Traži se kapetan',
     // 163: szárazföldi (TerrAihoy!) túratípusok — az app szövegeivel egyezően
     modeOffroad: 'Izlet terencem', modeMotorbike: 'Moto izlet',
     modeCycling: 'Biciklistički izlet', modeHiking: 'Pješačka tura', modeWinter: 'Zimski sportski izlet',
@@ -349,10 +349,10 @@ const DICT = {
     tagChildFriendly: '👶 φιλικό για παιδιά',
     tagLicense: '📄 απαιτείται δίπλωμα',
     tagWomenOnly: '♀️ μόνο για γυναίκες',
-    modeSkippered: 'Ενοικίαση ιστιοπλοϊκού με κυβερνήτη',
+    modeSkippered: 'Εκδρομή με καπετάνιο',
     modeBareboat: 'Ενοικίαση σκάφους χωρίς κυβερνήτη',
     modeCrewFinding: 'Αναζήτηση πληρώματος',
-    modeCharterHost: 'Πρόγραμμα charter',
+    modeCharterHost: 'Αναζήτηση καπετάνιου',
     // 163: szárazföldi (TerrAihoy!) túratípusok — az app szövegeivel egyezően
     modeOffroad: 'Εκδρομή με 4×4', modeMotorbike: 'Εκδρομή με μοτοσυκλέτα',
     modeCycling: 'Ποδηλατική εκδρομή', modeHiking: 'Πεζοπορία', modeWinter: 'Εκδρομή χειμερινών σπορ',
@@ -415,10 +415,10 @@ const DICT = {
     tagChildFriendly: '👶 przyjazny dzieciom',
     tagLicense: '📄 wymagany patent',
     tagWomenOnly: '♀️ tylko dla kobiet',
-    modeSkippered: 'Czarter jachtu ze sternikiem',
+    modeSkippered: 'Rejs ze skipperem',
     modeBareboat: 'Czarter bez sternika',
     modeCrewFinding: 'Szuka załogi',
-    modeCharterHost: 'Program czarterowy',
+    modeCharterHost: 'Szukam kapitana',
     // 163: szárazföldi (TerrAihoy!) túratípusok — az app szövegeivel egyezően
     modeOffroad: 'Wyprawa 4×4', modeMotorbike: 'Wyprawa motocyklowa',
     modeCycling: 'Wycieczka rowerowa', modeHiking: 'Wycieczka piesza', modeWinter: 'Wyjazd na sporty zimowe',
@@ -481,10 +481,10 @@ const DICT = {
     tagChildFriendly: '👶 kinderfreundlich',
     tagLicense: '📄 Führerschein erforderlich',
     tagWomenOnly: '♀️ nur für Frauen',
-    modeSkippered: 'Yachtcharter mit Skipper',
+    modeSkippered: 'Tour mit Skipper',
     modeBareboat: 'Bootscharter ohne Skipper',
     modeCrewFinding: 'Sucht Crew',
-    modeCharterHost: 'Charter-Programm',
+    modeCharterHost: 'Skipper gesucht',
     // 163: szárazföldi (TerrAihoy!) túratípusok — az app szövegeivel egyezően
     modeOffroad: 'Geländewagen-Tour', modeMotorbike: 'Motorradtour',
     modeCycling: 'Radtour', modeHiking: 'Wanderung', modeWinter: 'Wintersport-Tour',
@@ -547,10 +547,10 @@ const DICT = {
     tagChildFriendly: '👶 adatto ai bambini',
     tagLicense: '📄 patente richiesta',
     tagWomenOnly: '♀️ solo donne',
-    modeSkippered: 'Noleggio barca a vela con skipper',
+    modeSkippered: 'Gita con skipper',
     modeBareboat: 'Noleggio barca senza skipper',
     modeCrewFinding: 'Cerca equipaggio',
-    modeCharterHost: 'Programma charter',
+    modeCharterHost: 'Cercasi capitano',
     // 163: szárazföldi (TerrAihoy!) túratípusok — az app szövegeivel egyezően
     modeOffroad: 'Tour in fuoristrada', modeMotorbike: 'Tour in moto',
     modeCycling: 'Tour in bici', modeHiking: 'Escursione a piedi', modeWinter: 'Gita sulla neve',
@@ -620,6 +620,20 @@ export function modeLabel(lang, mode) {
 /** 163: szárazföldi (TerrAihoy!) túra-e — a trips.trip_mode alapján. */
 export function isLandMode(mode) {
   return ['offroad4x4', 'motorbike', 'cycling', 'hiking', 'winter_sports'].includes(mode);
+}
+
+/**
+ * 322–323: festett alapkép a fotó nélküli túrákhoz, típusonként (ugyanazok a képek, mint az appban:
+ * lib/widgets/tura_alapkep.dart). meret: 800 | 1280 (webp, relatív cím) · 'og' (1200×630 jpg, teljes cím
+ * a megosztási előnézethez). Új típusnál itt, az /img mappában és az appban is kell kép.
+ */
+const TURA_RAJZOK = ['skippered', 'bareboat', 'crew_finding', 'charter_host',
+  'offroad4x4', 'motorbike', 'cycling', 'hiking', 'winter_sports'];
+export function turaRajz(mode, meret, land = isLandMode(mode)) {
+  const tipus = TURA_RAJZOK.includes(mode) ? mode : land ? 'hiking' : 'skippered';
+  return meret === 'og'
+    ? `https://aihoy.app/img/tura-${tipus}-og.jpg`
+    : `/img/tura-${tipus}-${meret}.webp`;
 }
 
 /**

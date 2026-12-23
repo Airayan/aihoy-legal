@@ -3,6 +3,8 @@
 //   rugalmas_napok, capacity, free_seats, image_url } vagy { tura: null }.
 // Ugyanazt a web_turak-ot hívja, mint a /turak oldal (ugyanazok a kapuk: csak még el nem indult, felnőtt,
 // nem felfüggesztett szervező; koordináta és belső adat nem megy ki). 5 percig gyorsítótárazható.
+import { turaRajz } from '../_shared.js';
+
 const MEZOK = ['id', 'title', 'destination', 'indulas_nev', 'start_date', 'end_date', 'rugalmas_napok',
   'capacity', 'free_seats', 'image_url', 'domain'];
 
@@ -29,6 +31,8 @@ export async function onRequestGet({ request, env }) {
   } catch (_) {
     tr = null;
   }
+  // 322: fotó nélküli túránál a típus rajza (a képeslap különben a logót mutatná)
+  if (tr && !tr.image_url) tr.image_url = turaRajz(tr.trip_mode, 800, tr.domain === 'land');
   const ki = tr ? Object.fromEntries(MEZOK.filter((k) => tr[k] !== undefined).map((k) => [k, tr[k]])) : { tura: null };
   return new Response(JSON.stringify(ki), {
     headers: {

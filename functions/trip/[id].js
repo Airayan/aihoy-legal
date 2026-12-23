@@ -9,7 +9,7 @@
 
 import {
   callRpc, esc, clip, fmtDateTime, renderPage, renderGone, storeButtons,
-  pickLang, t, modeLabel, icon, plainLabel, isLandMode, fmtDate, mapUrl, leirasHtml, megosztScript,
+  pickLang, t, modeLabel, icon, plainLabel, isLandMode, fmtDate, mapUrl, leirasHtml, megosztScript, turaRajz,
 } from '../_shared.js';
 
 const UUID_RE =
@@ -241,8 +241,8 @@ export async function onRequestGet({ params, env, request }) {
     <div class="card">
       ${
         tr.image_url
-          ? `<img class="hero" src="${esc(tr.image_url)}" alt="" loading="lazy">`
-          : ''
+          ? `<img class="hero" src="${esc(tr.image_url)}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${turaRajz(tr.trip_mode, 1280)}'">`
+          : `<img class="hero" src="${turaRajz(tr.trip_mode, 1280)}" alt="" onerror="this.remove()">`
       }
       <div class="body">
         <h1>${esc(tr.title)}</h1>
@@ -318,7 +318,7 @@ export async function onRequestGet({ params, env, request }) {
     title: `${tr.title} | Aihoy!`,
     ogTitle: tr.title,
     ogDesc: ogDesc || t(lang, 'tripOgFallback'),
-    ogImage: tr.image_url,
+    ogImage: tr.image_url || turaRajz(tr.trip_mode, 'og'), // 322: fotó nélkül a típus rajza a megosztott linken is
     ogUrl: `https://aihoy.app/trip/${id}`,
     inner,
   });
