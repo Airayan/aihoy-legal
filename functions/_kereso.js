@@ -295,7 +295,7 @@ function kartya(sz, lang, tr) {
         ? `<img src="${esc(tr.image_url)}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${turaRajz(tr.trip_mode, 800, land)}'">`
         : `<img src="${turaRajz(tr.trip_mode, 800, land)}" alt="" loading="lazy" onerror="this.remove()">`}
       <span class="tk-mod">${esc(land ? sz.foldJel : sz.vizJel)}${tipus ? ` · ${esc(tipus)}` : ''}</span>
-      <button type="button" class="tk-oszt" hidden data-oszt="https://aihoy.app/trip/${esc(tr.id)}" data-cim="${esc([clip(tr.title, 90), idoszak(tr.start_date, tr.end_date)].filter(Boolean).join(' · '))}" title="${esc(sz.oszt)}" aria-label="${esc(`${sz.oszt}: ${clip(tr.title, 80)}`)}">${icon('share')}<span class="tk-buborek" aria-hidden="true">${esc(sz.masolva)}</span></button>
+      <button type="button" class="tk-oszt" hidden data-oszt="https://aihoy.app/trip/${esc(tr.id)}${tr.ny ? `?ny=${tr.ny}` : ''}" data-cim="${esc([clip(tr.title, 90), idoszak(tr.start_date, tr.end_date)].filter(Boolean).join(' · '))}" title="${esc(sz.oszt)}" aria-label="${esc(`${sz.oszt}: ${clip(tr.title, 80)}`)}">${icon('share')}<span class="tk-buborek" aria-hidden="true">${esc(sz.masolva)}</span></button>
     </div>
     <div class="tk-test">
       <h3><a class="tk-nyit" href="/trip/${esc(tr.id)}">${esc(clip(tr.title, 80))}</a></h3>
@@ -346,6 +346,15 @@ export async function kereso({ request, env }, lang) {
   }
 
   const lista = Array.isArray(turak?.turak) ? turak.turak : [];
+  // 332 (146): a túrák címe az oldal nyelvén, ahol van tárolt fordítás; ha nem jön, az eredeti cím marad
+  if (lista.length) {
+    try {
+      const cimek = await rpcJson(env, 'web_tura_cimek', { p_ids: lista.map((x) => x.id).filter(Boolean), p_nyelv: lang });
+      for (const x of lista) if (cimek && cimek[x.id]) { x.title = cimek[x.id]; x.ny = lang; }
+    } catch (e) {
+      console.error('[kereso] címek:', e.message);
+    }
+  }
   const osszes = Number(turak?.osszes) || 0;
   const csoportok = Array.isArray(tervek?.csoportok) ? tervek.csoportok : [];
 

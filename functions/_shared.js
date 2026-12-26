@@ -64,12 +64,25 @@ const OG_EN = 'https://aihoy.app/og-en-2.jpg';
 const SUPPORTED_LANGS = ['hu', 'en', 'hr', 'el', 'pl', 'de', 'it'];
 const DEFAULT_LANG = 'en';
 
+/** 332: a linkben kért nyelv (`?ny=en`), vagy '' */
+export function kertNyelv(request) {
+  try {
+    const ny = (new URL(request.url).searchParams.get('ny') || '').toLowerCase();
+    return SUPPORTED_LANGS.includes(ny) ? ny : '';
+  } catch (_e) {
+    return '';
+  }
+}
+
 /**
  * Accept-Language fejléc → a legjobb támogatott nyelv kódja.
  * Kezeli a q-értékeket ("hu-HU,hu;q=0.9,en;q=0.8") és a régió-utótagot
  * ("de-AT" → "de"). Ha semmi nem illik, DEFAULT_LANG.
  */
 export function pickLang(request) {
+  // 332: a link kérhet nyelvet (`?ny=en`) — így egy angol csoportba az angol változat osztható meg, az előnézete is angol
+  const kert = kertNyelv(request);
+  if (kert) return kert;
   try {
     const header = request?.headers?.get('accept-language') || '';
     if (!header) return DEFAULT_LANG;
@@ -124,6 +137,7 @@ const DICT = {
     tripGoingFree: '{going} fő már megy · {free} szabad hely', tripFlexDays: '{days} napos, rugalmas időpont', tripOnMap: 'Megnyitás térképen',
     photoPrev: 'Előző kép', photoNext: 'Következő kép', photoClose: 'Bezárás', photoOpen: 'Kép nagyban', // 324
     appbanCim: "Ezt az appban tudod megnézni", appbanSzoveg: "A részletek az appban vannak. Telepítés után koppints újra erre a linkre.", appbanTobbi: "A többi az appban.", // 330 (145)
+    fordAuto: "Automatikus fordítás", fordEredeti: "Eredeti szöveg", fordVissza: "Fordítás", // 332 (146)
     tripShare: 'Megosztás', tripCopyLink: 'Link másolása', tripCopied: 'Link másolva', // 321
     tripFull: 'Betelt',
     tripOrganizer: 'Szervező: {name}',
@@ -192,6 +206,7 @@ const DICT = {
     tripGoingFree: '{going} already going · {free} seats left', tripFlexDays: '{days} days, flexible dates', tripOnMap: 'Open on the map',
     photoPrev: 'Previous photo', photoNext: 'Next photo', photoClose: 'Close', photoOpen: 'View photo', // 324
     appbanCim: "You can see this in the app", appbanSzoveg: "The details are in the app. After installing, tap this link again.", appbanTobbi: "The rest is in the app.", // 330 (145)
+    fordAuto: "Automatic translation", fordEredeti: "Original text", fordVissza: "Translation", // 332 (146)
     tripShare: 'Share', tripCopyLink: 'Copy link', tripCopied: 'Link copied', // 321
     tripFull: 'Fully booked',
     tripOrganizer: 'Organizer: {name}',
@@ -260,6 +275,7 @@ const DICT = {
     tripGoingFree: 'Već idu: {going} · {free} slobodnih mjesta', tripFlexDays: '{days} dana, fleksibilan termin', tripOnMap: 'Otvori na karti',
     photoPrev: 'Prethodna fotografija', photoNext: 'Sljedeća fotografija', photoClose: 'Zatvori', photoOpen: 'Povećaj fotografiju', // 324
     appbanCim: "Ovo možeš vidjeti u aplikaciji", appbanSzoveg: "Detalji su u aplikaciji. Nakon instalacije ponovno dodirni ovaj link.", appbanTobbi: "Ostalo je u aplikaciji.", // 330 (145)
+    fordAuto: "Automatski prijevod", fordEredeti: "Izvorni tekst", fordVissza: "Prijevod", // 332 (146)
     tripShare: 'Podijeli', tripCopyLink: 'Kopiraj poveznicu', tripCopied: 'Poveznica kopirana', // 321
     tripFull: 'Popunjeno',
     tripOrganizer: 'Organizator: {name}',
@@ -328,6 +344,7 @@ const DICT = {
     tripGoingFree: 'Ήδη πηγαίνουν: {going} · {free} ελεύθερες θέσεις', tripFlexDays: '{days} ημέρες, ευέλικτες ημερομηνίες', tripOnMap: 'Άνοιγμα στον χάρτη',
     photoPrev: 'Προηγούμενη φωτογραφία', photoNext: 'Επόμενη φωτογραφία', photoClose: 'Κλείσιμο', photoOpen: 'Μεγέθυνση φωτογραφίας', // 324
     appbanCim: "Αυτό μπορείς να το δεις στην εφαρμογή", appbanSzoveg: "Οι λεπτομέρειες είναι στην εφαρμογή. Μετά την εγκατάσταση πάτησε ξανά αυτόν τον σύνδεσμο.", appbanTobbi: "Τα υπόλοιπα στην εφαρμογή.", // 330 (145)
+    fordAuto: "Αυτόματη μετάφραση", fordEredeti: "Αρχικό κείμενο", fordVissza: "Μετάφραση", // 332 (146)
     tripShare: 'Κοινοποίηση', tripCopyLink: 'Αντιγραφή συνδέσμου', tripCopied: 'Ο σύνδεσμος αντιγράφηκε', // 321
     tripFull: 'Πλήρες',
     tripOrganizer: 'Διοργανωτής: {name}',
@@ -396,6 +413,7 @@ const DICT = {
     tripGoingFree: 'Już jadą: {going} · {free} wolnych miejsc', tripFlexDays: '{days} dni, elastyczny termin', tripOnMap: 'Otwórz na mapie',
     photoPrev: 'Poprzednie zdjęcie', photoNext: 'Następne zdjęcie', photoClose: 'Zamknij', photoOpen: 'Powiększ zdjęcie', // 324
     appbanCim: "To zobaczysz w aplikacji", appbanSzoveg: "Szczegóły są w aplikacji. Po instalacji dotknij ponownie tego linku.", appbanTobbi: "Reszta w aplikacji.", // 330 (145)
+    fordAuto: "Tłumaczenie automatyczne", fordEredeti: "Tekst oryginalny", fordVissza: "Tłumaczenie", // 332 (146)
     tripShare: 'Udostępnij', tripCopyLink: 'Kopiuj link', tripCopied: 'Link skopiowany', // 321
     tripFull: 'Komplet',
     tripOrganizer: 'Organizator: {name}',
@@ -464,6 +482,7 @@ const DICT = {
     tripGoingFree: 'Schon dabei: {going} · {free} freie Plätze', tripFlexDays: '{days} Tage, flexibler Termin', tripOnMap: 'Auf der Karte öffnen',
     photoPrev: 'Vorheriges Foto', photoNext: 'Nächstes Foto', photoClose: 'Schließen', photoOpen: 'Foto vergrößern', // 324
     appbanCim: "Das kannst du in der App ansehen", appbanSzoveg: "Die Details findest du in der App. Tippe nach der Installation noch einmal auf diesen Link.", appbanTobbi: "Der Rest steht in der App.", // 330 (145)
+    fordAuto: "Automatische Übersetzung", fordEredeti: "Originaltext", fordVissza: "Übersetzung", // 332 (146)
     tripShare: 'Teilen', tripCopyLink: 'Link kopieren', tripCopied: 'Link kopiert', // 321
     tripFull: 'Ausgebucht',
     tripOrganizer: 'Veranstalter: {name}',
@@ -532,6 +551,7 @@ const DICT = {
     tripGoingFree: 'Già iscritti: {going} · {free} posti liberi', tripFlexDays: '{days} giorni, date flessibili', tripOnMap: 'Apri sulla mappa',
     photoPrev: 'Foto precedente', photoNext: 'Foto successiva', photoClose: 'Chiudi', photoOpen: 'Ingrandisci foto', // 324
     appbanCim: "Puoi vederlo nell'app", appbanSzoveg: "I dettagli sono nell'app. Dopo l'installazione tocca di nuovo questo link.", appbanTobbi: "Il resto è nell'app.", // 330 (145)
+    fordAuto: "Traduzione automatica", fordEredeti: "Testo originale", fordVissza: "Traduzione", // 332 (146)
     tripShare: 'Condividi', tripCopyLink: 'Copia link', tripCopied: 'Link copiato', // 321
     tripFull: 'Al completo',
     tripOrganizer: 'Organizzatore: {name}',

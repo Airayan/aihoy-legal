@@ -4,12 +4,13 @@
 // döntés, hogy nem csak a szervező oszthatja tovább. (2026-08-04)
 //
 // NYELV (2026-08-18): az oldal a LÁTOGATÓ böngészőnyelvén jelenik meg
-// (Accept-Language → pickLang). A szervező saját szövege (cím, leírás,
-// találkozási pont) marad úgy, ahogy beírták. Lásd _shared.js fejléc.
+// (Accept-Language → pickLang; `?ny=en` felülírja). A szervező saját szövege marad úgy, ahogy beírták.
+// 332 (146): ha a túrán a látogató nyelve is be van jelölve, a cím, a leírás és az odaút a tárolt automatikus fordításban
+// jelenik meg, „Eredeti szöveg” váltóval (`?eredeti=1`). A találkozási pont és a helynevek maradnak.
 
 import {
   callRpc, esc, clip, fmtDateTime, renderPage, renderGone, storeButtons,
-  pickLang, t, modeLabel, icon, plainLabel, isLandMode, fmtDate, mapUrl, leirasHtml, megosztScript, turaRajz, fmtHonap, renderAppban,
+  pickLang, kertNyelv, t, modeLabel, icon, plainLabel, isLandMode, fmtDate, mapUrl, leirasHtml, megosztScript, turaRajz, fmtHonap, renderAppban,
 } from '../_shared.js';
 
 const UUID_RE =
@@ -26,6 +27,13 @@ const OSZT_CSS = `
 .oszt button.kesz{border-color:#3BAE9F;background:rgba(59,174,159,.18)}
 .oszt [hidden]{display:none}
 .oszt-szo{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}`;
+
+// 332: „Automatikus fordítás · Eredeti szöveg” sor
+const FORD_CSS = `
+.ford{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:10px 0 0;font-size:14px;line-height:1.4;color:#A9BCC9}
+.ford .ic{width:16px;height:16px;flex:none}
+.ford a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;color:#5CCDBD;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.ford a:focus-visible{outline:2px solid #3BAE9F;outline-offset:2px;border-radius:6px}`;
 
 // 324: LAPOZHATÓ KÉPEK. A képek a `web_tura_kepek`-ből jönnek (144); ha az nincs vagy hibázik, marad az egy borító.
 // Ujjal húzható (scroll-snap, JavaScript nélkül is megy); a nyilak, a számláló és a nagy nézet a scripttel jönnek.
@@ -133,12 +141,18 @@ export async function onRequestGet({ params, env, request }) {
 
   let tr;
   let kepSor;
+  let ford;
   try {
     // 324: a többi kép külön, a túrával egyszerre; ha nem jön (a 144 még nincs kint, vagy hiba), a borító marad
-    [tr, kepSor] = await Promise.all([
+    // 332: a fordítás is külön jön; ha nincs (a 146 még nincs kint, nincs ilyen nyelv, hiba), az eredeti szöveg marad
+    [tr, kepSor, ford] = await Promise.all([
       callRpc(env, 'get_public_trip', { p_trip_id: id }),
       callRpc(env, 'web_tura_kepek', { p_trip_id: id }).catch((e) => {
         console.error('[trip] képek:', e.message);
+        return null;
+      }),
+      callRpc(env, 'web_tura_forditas', { p_trip_id: id, p_nyelv: lang }).catch((e) => {
+        console.error('[trip] fordítás:', e.message);
         return null;
       }),
     ]);
@@ -155,6 +169,23 @@ export async function onRequestGet({ params, env, request }) {
   // de a szerver ott sem ad találkozási pontot, és csak a kijelölt fotókat)
   if (tr.web_szint === 1) return renderAppban(lang);
   if (tr.web_szint === 2) return lenyegOldal(tr, id, lang);
+
+  // 332 (146): amit a látogató olvas (sz), és ami a link-előnézetbe megy (elo). Az előnézet az EREDETI szöveg, amíg a link
+  // maga nem kér nyelvet: a Facebook robotja nem küld nyelvet, a magyar csoportban se angolul jelenjen meg a magyar túra.
+  const eredeti = new URL(request.url).searchParams.has('eredeti');
+  const vanFord = !!(ford && (ford.cim || ford.leiras));
+  const mutat = vanFord && !eredeti;
+  const sz = {
+    cim: (mutat && ford.cim) || tr.title,
+    leiras: (mutat && ford.leiras) || tr.description,
+    utazas: (mutat && ford.utazas) || tr.utazas_leiras,
+  };
+  const elo = mutat && kertNyelv(request) ? sz.cim : tr.title;
+  const kertQ = kertNyelv(request) ? `ny=${lang}` : '';
+  const valto = (q) => `/trip/${id}${q.filter(Boolean).length ? `?${q.filter(Boolean).join('&')}` : ''}`;
+  const fordSor = vanFord
+    ? `<div class="ford">${icon('languages')}<span>${esc(t(lang, mutat ? 'fordAuto' : 'fordEredeti'))}</span><a href="${esc(valto(mutat ? [kertQ, 'eredeti=1'] : [kertQ]))}" rel="nofollow">${esc(t(lang, mutat ? 'fordEredeti' : 'fordVissza'))}</a></div>`
+    : '';
 
   // 241: rugalmas időpontnál a teljes ablak + a túra hossza (nem csak a legkorábbi indulás)
   const flex = tr.rugalmas_napok && tr.end_date;
@@ -336,8 +367,8 @@ export async function onRequestGet({ params, env, request }) {
   }
 
   // 321: megosztás — elindult túránál nincs (arra már nem lehet jelentkezni)
-  const osztLink = `https://aihoy.app/trip/${id}`;
-  const osztCim = [clip(tr.title, 90), when].filter(Boolean).join(' · ');
+  const osztLink = `https://aihoy.app/trip/${id}${mutat ? `?ny=${ford.nyelv}` : ''}`; // 332: aki fordítva olvassa, úgy is osztja meg
+  const osztCim = [clip(sz.cim, 90), when].filter(Boolean).join(' · ');
   const osztSor = started
     ? ''
     : `<div class="oszt">
@@ -353,16 +384,17 @@ export async function onRequestGet({ params, env, request }) {
   if (!kepek.length && tr.image_url) kepek.push({ u: tr.image_url, f: null });
 
   const inner = `
-    <style>${OSZT_CSS}${kepek.length ? LAP_CSS : ''}</style>
+    <style>${OSZT_CSS}${vanFord ? FORD_CSS : ''}${kepek.length ? LAP_CSS : ''}</style>
     <div class="card">
       ${
         kepek.length
-          ? lapozo(kepek, turaRajz(tr.trip_mode, 1280), clip(tr.title, 90), lang)
+          ? lapozo(kepek, turaRajz(tr.trip_mode, 1280), clip(sz.cim, 90), lang)
           : `<img class="hero" src="${turaRajz(tr.trip_mode, 1280)}" alt="" onerror="this.remove()">`
       }
       <div class="body">
-        <h1>${esc(tr.title)}</h1>
+        <h1>${esc(sz.cim)}</h1>
         ${showMode ? `<div class="sub">${esc(mode)}</div>` : ''}
+        ${fordSor}
         ${osztSor}
         <div class="rows">
           ${rows
@@ -374,11 +406,11 @@ export async function onRequestGet({ params, env, request }) {
         </div>
         ${priceHtml}
         ${
-          tr.utazas_leiras
-            ? `<div class="desc"><strong>${esc(t(lang, 'tripRouteTravel'))}:</strong> ${esc(tr.utazas_leiras)}</div>`
+          sz.utazas
+            ? `<div class="desc"><strong>${esc(t(lang, 'tripRouteTravel'))}:</strong> ${esc(sz.utazas)}</div>`
             : ''
         }
-        ${tr.description ? `<div class="desc fmt">${leirasHtml(tr.description)}</div>` : ''}
+        ${sz.leiras ? `<div class="desc fmt">${leirasHtml(sz.leiras)}</div>` : ''}
         ${
           tags.length
             ? `<div class="tags">${tags.map((x) => typeof x === 'string'
@@ -431,11 +463,11 @@ export async function onRequestGet({ params, env, request }) {
 
   return renderPage({
     lang,
-    title: `${tr.title} | Aihoy!`,
-    ogTitle: tr.title,
+    title: `${sz.cim} | Aihoy!`,
+    ogTitle: elo,
     ogDesc: ogDesc || t(lang, 'tripOgFallback'),
     ogImage: tr.image_url || turaRajz(tr.trip_mode, 'og'), // 322: fotó nélkül a típus rajza a megosztott linken is
-    ogUrl: `https://aihoy.app/trip/${id}`,
+    ogUrl: `https://aihoy.app/trip/${id}${mutat && kertQ ? `?${kertQ}` : ''}`,
     inner,
   });
 }
