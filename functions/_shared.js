@@ -167,6 +167,8 @@ const DICT = {
     tagChildFriendly: '👶 gyerekbarát',
     tagLicense: '📄 jogosítvány szükséges',
     tagWomenOnly: '♀️ csak nőknek',
+    tagWomenCap: '♀️ csak női vendégek · férfi kapitány',
+    tagWomenOrg: '♀️ csak női vendégek · férfi szervező',
     modeSkippered: 'Kapitányos túra',
     modeBareboat: 'Hajóbérlés kapitány nélkül',
     modeCrewFinding: 'Hajóstársakat keres',
@@ -236,6 +238,8 @@ const DICT = {
     tagChildFriendly: '👶 child-friendly',
     tagLicense: '📄 licence required',
     tagWomenOnly: '♀️ women only',
+    tagWomenCap: '♀️ women guests only · male skipper',
+    tagWomenOrg: '♀️ women guests only · male organizer',
     modeSkippered: 'Skippered trip',
     modeBareboat: 'Bareboat charter',
     modeCrewFinding: 'Looking for crew',
@@ -305,6 +309,8 @@ const DICT = {
     tagChildFriendly: '👶 prilagođeno djeci',
     tagLicense: '📄 potrebna dozvola',
     tagWomenOnly: '♀️ samo za žene',
+    tagWomenCap: '♀️ samo žene kao gosti · skiper je muškarac',
+    tagWomenOrg: '♀️ samo žene kao gosti · organizator je muškarac',
     modeSkippered: 'Izlet sa skiperom',
     modeBareboat: 'Najam broda bez skipera',
     modeCrewFinding: 'Traži posadu',
@@ -374,6 +380,8 @@ const DICT = {
     tagChildFriendly: '👶 φιλικό για παιδιά',
     tagLicense: '📄 απαιτείται δίπλωμα',
     tagWomenOnly: '♀️ μόνο για γυναίκες',
+    tagWomenCap: '♀️ μόνο γυναίκες επιβάτες · άνδρας καπετάνιος',
+    tagWomenOrg: '♀️ μόνο γυναίκες συμμετέχουσες · άνδρας διοργανωτής',
     modeSkippered: 'Εκδρομή με καπετάνιο',
     modeBareboat: 'Ενοικίαση σκάφους χωρίς κυβερνήτη',
     modeCrewFinding: 'Αναζήτηση πληρώματος',
@@ -443,6 +451,8 @@ const DICT = {
     tagChildFriendly: '👶 przyjazny dzieciom',
     tagLicense: '📄 wymagany patent',
     tagWomenOnly: '♀️ tylko dla kobiet',
+    tagWomenCap: '♀️ goście: tylko kobiety · skipper mężczyzna',
+    tagWomenOrg: '♀️ goście: tylko kobiety · organizator mężczyzna',
     modeSkippered: 'Rejs ze skipperem',
     modeBareboat: 'Czarter bez sternika',
     modeCrewFinding: 'Szuka załogi',
@@ -512,6 +522,8 @@ const DICT = {
     tagChildFriendly: '👶 kinderfreundlich',
     tagLicense: '📄 Führerschein erforderlich',
     tagWomenOnly: '♀️ nur für Frauen',
+    tagWomenCap: '♀️ nur weibliche Gäste · männlicher Skipper',
+    tagWomenOrg: '♀️ nur weibliche Gäste · männlicher Veranstalter',
     modeSkippered: 'Tour mit Skipper',
     modeBareboat: 'Bootscharter ohne Skipper',
     modeCrewFinding: 'Sucht Crew',
@@ -581,6 +593,8 @@ const DICT = {
     tagChildFriendly: '👶 adatto ai bambini',
     tagLicense: '📄 patente richiesta',
     tagWomenOnly: '♀️ solo donne',
+    tagWomenCap: '♀️ solo ospiti donne · skipper uomo',
+    tagWomenOrg: '♀️ solo ospiti donne · organizzatore uomo',
     modeSkippered: 'Gita con skipper',
     modeBareboat: 'Noleggio barca senza skipper',
     modeCrewFinding: 'Cerca equipaggio',
@@ -822,6 +836,11 @@ export function icon(name) {
  * tevékenység-címkéiben megmaradnak, a weboldal vonalas stílusa miatt
  * itt nem jelennek meg). Csak az elejéről vág, a szöveg többi része marad.
  */
+/** 334 (147): a „csak nőknek” címke; ha férfi vezeti a túrát, azt is kiírja (a szerver mondja meg, ki vezeti). */
+export function nokCimke(lang, ferfiVezeti, mode) {
+  return t(lang, !ferfiVezeti ? 'tagWomenOnly' : isLandMode(mode) ? 'tagWomenOrg' : 'tagWomenCap');
+}
+
 export function plainLabel(s) {
   return String(s ?? '').replace(/^(?:[\p{Extended_Pictographic}♀♂️‍]+\s*)+/u, '');
 }

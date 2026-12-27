@@ -10,7 +10,7 @@
 
 import {
   callRpc, esc, clip, fmtDateTime, renderPage, renderGone, storeButtons,
-  pickLang, kertNyelv, t, modeLabel, icon, plainLabel, isLandMode, fmtDate, mapUrl, leirasHtml, megosztScript, turaRajz, fmtHonap, renderAppban,
+  pickLang, kertNyelv, t, modeLabel, icon, plainLabel, isLandMode, fmtDate, mapUrl, leirasHtml, megosztScript, turaRajz, fmtHonap, renderAppban, nokCimke,
 } from '../_shared.js';
 
 const UUID_RE =
@@ -106,7 +106,7 @@ l.addEventListener('click',function(x){var a=x.target.closest&&x.target.closest(
 
 /** 2-es fokozat: típus + „csak nőknek”, tájegység, hónap és a típus festett képe. Cím, név, nap és fotó a szervertől sem jön. */
 function lenyegOldal(tr, id, lang) {
-  const nok = plainLabel(t(lang, 'tagWomenOnly'));
+  const nok = plainLabel(nokCimke(lang, tr.gender_preference === 'women_guests', tr.trip_mode));
   const cim = [modeLabel(lang, tr.trip_mode), nok].filter(Boolean).join(' · ');
   const mikor = fmtHonap(lang, tr.web_honap);
   const hol = clip(tr.web_terulet, 80);
@@ -297,7 +297,8 @@ export async function onRequestGet({ params, env, request }) {
   if (tr.license_required) tags.push(t(lang, 'tagLicense'));
   // A címke-szövegek vezető emojiját a megjelenítés veszi le (plainLabel);
   // a nyelvek címkéje vonalas ikont kap. (2026-09-17, új arculat)
-  if (tr.gender_preference === 'women_only') tags.push(t(lang, 'tagWomenOnly'));
+  const ferfiVezeti = tr.gender_preference === 'women_guests'; // 334: csak női vendégek, férfi vezeti
+  if (ferfiVezeti || tr.gender_preference === 'women_only') tags.push(nokCimke(lang, ferfiVezeti, tr.trip_mode));
   if (Array.isArray(tr.languages) && tr.languages.length > 0) {
     tags.push({ ico: 'languages', text: tr.languages.join(', ') });
   }

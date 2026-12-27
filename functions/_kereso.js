@@ -13,7 +13,7 @@
 // Minden felhasználói szöveg az esc()-en megy át.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { esc, clip, icon, activityLabel, modeLabel, plainLabel, mapUrl, PLAY_URL, megosztScript, turaRajz, t, fmtHonap } from './_shared.js';
+import { esc, clip, icon, activityLabel, modeLabel, plainLabel, mapUrl, PLAY_URL, megosztScript, turaRajz, t, fmtHonap, nokCimke } from './_shared.js';
 
 // iPhone: az App Store-link (2026-12-10 óta kint van az iOS-app).
 export const APP_STORE_URL = 'https://apps.apple.com/app/id6840762280';
@@ -229,6 +229,12 @@ function arMegj(sz, tr) {
 }
 
 // 330 (145): „csak nőknek” túra 2-es fokozata — típus, tájegység, hónap, festett kép; a többi az appban
+function nokJel(sz, lang, tr) { // 334: ha férfi vezeti, azt is kiírja
+  if (!tr.nok_ferfi) return sz.nok;
+  const s = plainLabel(nokCimke(lang, true, tr.trip_mode));
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+
 function lenyegKartya(sz, lang, tr, land) {
   const tipus = modeLabel(lang, tr.trip_mode);
   return `
@@ -239,7 +245,7 @@ function lenyegKartya(sz, lang, tr, land) {
       <span class="tk-mod">${esc(land ? sz.foldJel : sz.vizJel)}</span>
     </div>
     <div class="tk-test">
-      <h3><a class="tk-nyit" href="/trip/${esc(tr.id)}">${esc([tipus, sz.nok].filter(Boolean).join(' · '))}</a></h3>
+      <h3><a class="tk-nyit" href="/trip/${esc(tr.id)}">${esc([tipus, nokJel(sz, lang, tr)].filter(Boolean).join(' · '))}</a></h3>
       <div class="tk-sor">${icon('calendar')}<span>${esc(fmtHonap(lang, tr.web_honap))}</span></div>
       ${tr.web_terulet ? `<div class="tk-sor">${icon('pin')}<span>${esc(clip(tr.web_terulet, 60))}</span></div>` : ''}
       <div class="tk-jelek"><span>${esc(t(lang, 'appbanTobbi'))}</span></div>
@@ -269,7 +275,7 @@ function kartya(sz, lang, tr) {
   const jelek = [];
   if (tr.gyerekbarat) jelek.push(sz.gyerek);
   if (tr.nemdohanyzo) jelek.push(sz.nemdoh);
-  if (tr.csak_nok) jelek.push(sz.nok);
+  if (tr.csak_nok) jelek.push(nokJel(sz, lang, tr));
   if (tr.license_required) jelek.push(sz.jelLic);
   if (Array.isArray(tr.languages) && tr.languages.length) jelek.push(tr.languages.join(' · '));
   // 241: már menők = létszám − szabad hely (a szerver ugyanígy számol: elfogadott foglalások +
@@ -562,7 +568,7 @@ h2{font-family:'Archivo',system-ui,sans-serif;font-size:24px;color:#fff;margin-b
 .sor1{display:grid;grid-template-columns:1fr 150px 150px auto;gap:10px;align-items:end}
 .sor2{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
 .sor3{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px}
-.mezo{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--hh);position:relative}
+.mezo{min-width:0;display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--hh);position:relative}
 .mezo.nagy{flex-direction:row;align-items:center;gap:8px;background:var(--k2);border:1px solid rgba(234,241,245,.12);border-radius:12px;padding:0 12px;color:var(--acc)}
 .mezo.nagy input{border:0;background:transparent;padding:12px 0}
 .mezo input,.mezo select{width:100%;background:var(--k2);border:1px solid rgba(234,241,245,.12);border-radius:10px;color:var(--tx);
