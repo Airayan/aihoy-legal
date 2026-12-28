@@ -234,6 +234,7 @@ export async function onRequestGet({ params, env, request }) {
     // 105: a borító (photos[0] = photo_url) — több kép esetén is csak ez.
     ogImage: photos[0] || null,
     ogUrl: `https://aihoy.app/w/${token}`,
+    ut: `/w/${token}`, // 341: nyelvválasztó a fejlécben
     // A megosztott ablak ne kerüljön keresőbe: a link címzetteknek szól.
     noindex: true,
     inner,

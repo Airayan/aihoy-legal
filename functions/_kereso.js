@@ -13,7 +13,7 @@
 // Minden felhasználói szöveg az esc()-en megy át.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { esc, clip, icon, activityLabel, modeLabel, plainLabel, mapUrl, PLAY_URL, megosztScript, turaRajz, t, fmtHonap, nokCimke } from './_shared.js';
+import { esc, clip, icon, activityLabel, modeLabel, plainLabel, mapUrl, PLAY_URL, megosztScript, turaRajz, t, fmtHonap, nokCimke, pickLang } from './_shared.js';
 
 // iPhone: az App Store-link (2026-12-10 óta kint van az iOS-app).
 export const APP_STORE_URL = 'https://apps.apple.com/app/id6840762280';
@@ -235,6 +235,33 @@ function nokJel(sz, lang, tr) { // 334: ha férfi vezeti, azt is kiírja
   return s.charAt(0).toUpperCase() + s.slice(1);
 }
 
+// ── 341: a kártya képei lapozhatók (a lista a 151-es web_tura_kepek_lista-ból; ha az nincs, marad az egy borító) ─────
+const KEP_ELOTAG = 'https://seufpmzohygxjycpplli.supabase.co/storage/v1/object/public/';
+const kicsi = (u, w) => (u.startsWith(KEP_ELOTAG) && !u.includes('?')
+  ? `${u.replace('/object/public/', '/render/image/public/')}?width=${w}&quality=70&resize=contain` : u);
+const nyil = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+
+/** A kép a kártya linkje alatt is a túrára visz; ujjal húzható, egérrel nyilakkal lapozható. */
+function kepSor(lang, tr, land, cel) {
+  const alap = turaRajz(tr.trip_mode, 800, land);
+  const kepek = tr.kepek.filter((u) => typeof u === 'string' && u.startsWith(KEP_ELOTAG));
+  return `<div class="tk-lap">${kepek.map((u, i) => `<a href="${esc(cel)}" tabindex="-1" aria-hidden="true" draggable="false"><img src="${esc(kicsi(u, 800))}" data-ere="${esc(u)}" alt="" draggable="false"${i ? ' loading="lazy"' : ''} onerror="if(this.dataset.ere){this.src=this.dataset.ere;delete this.dataset.ere}else{this.onerror=null;this.src='${alap}'}"></a>`).join('')}</div>
+      <span class="tk-db" aria-hidden="true">1 / ${kepek.length}</span>
+      <button type="button" class="tk-ny el" hidden aria-label="${esc(t(lang, 'photoPrev'))}">${nyil('M15 5l-7 7 7 7')}</button><button type="button" class="tk-ny kov" hidden aria-label="${esc(t(lang, 'photoNext'))}">${nyil('M9 5l7 7-7 7')}</button>`;
+}
+
+const LAP_SCRIPT = `<script>(function(){var lassu=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,eger=window.matchMedia&&matchMedia('(hover: hover)').matches;
+[].forEach.call(document.querySelectorAll('.tk-lap'),function(s){var d=s.parentNode,n=d.querySelector('.tk-db'),e=d.querySelector('.el'),k=d.querySelector('.kov'),db=s.children.length;
+function hol(){return Math.max(0,Math.min(db-1,Math.round(s.scrollLeft/(s.clientWidth||1))));}
+function ir(){var v=hol();n.textContent=(v+1)+' / '+db;e.disabled=v===0;k.disabled=v===db-1;}
+function lep(m){s.scrollTo({left:Math.max(0,Math.min(db-1,hol()+m))*s.clientWidth,behavior:lassu?'auto':'smooth'});}
+s.addEventListener('scroll',function(){requestAnimationFrame(ir);},{passive:true});
+if(eger){e.hidden=k.hidden=false;e.addEventListener('click',function(){lep(-1);});k.addEventListener('click',function(){lep(1);});}ir();});})();</script>`;
+
+/** 341: a túra linkje a lista nyelvén nyíljon, ha a böngésző másikat kérne (angol lista + magyar telefon → `?ny=en`).
+ *  Az angol listát olvasó német látogató viszont a túrát továbbra is németül kapja. */
+const turaLink = (tr) => `/trip/${tr.id}${tr.nyKer ? `?ny=${tr.nyKer}` : ''}`;
+
 function lenyegKartya(sz, lang, tr, land) {
   const tipus = modeLabel(lang, tr.trip_mode);
   return `
@@ -245,7 +272,7 @@ function lenyegKartya(sz, lang, tr, land) {
       <span class="tk-mod">${esc(land ? sz.foldJel : sz.vizJel)}</span>
     </div>
     <div class="tk-test">
-      <h3><a class="tk-nyit" href="/trip/${esc(tr.id)}">${esc([tipus, nokJel(sz, lang, tr)].filter(Boolean).join(' · '))}</a></h3>
+      <h3><a class="tk-nyit" href="${esc(turaLink(tr))}">${esc([tipus, nokJel(sz, lang, tr)].filter(Boolean).join(' · '))}</a></h3>
       <div class="tk-sor">${icon('calendar')}<span>${esc(fmtHonap(lang, tr.web_honap))}</span></div>
       ${tr.web_terulet ? `<div class="tk-sor">${icon('pin')}<span>${esc(clip(tr.web_terulet, 60))}</span></div>` : ''}
       <div class="tk-jelek"><span>${esc(t(lang, 'appbanTobbi'))}</span></div>
@@ -297,14 +324,16 @@ function kartya(sz, lang, tr) {
   <div class="tk ${land ? 'tk-land' : ''}">
     <div class="tk-kep">
       <div class="tk-nokep">${icon(land ? 'route' : 'anchor')}</div>
-      ${tr.image_url
+      ${Array.isArray(tr.kepek) && tr.kepek.length > 1
+        ? kepSor(lang, tr, land, turaLink(tr))
+        : tr.image_url
         ? `<img src="${esc(tr.image_url)}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${turaRajz(tr.trip_mode, 800, land)}'">`
         : `<img src="${turaRajz(tr.trip_mode, 800, land)}" alt="" loading="lazy" onerror="this.remove()">`}
       <span class="tk-mod">${esc(land ? sz.foldJel : sz.vizJel)}${tipus ? ` · ${esc(tipus)}` : ''}</span>
       <button type="button" class="tk-oszt" hidden data-oszt="https://aihoy.app/trip/${esc(tr.id)}${tr.ny ? `?ny=${tr.ny}` : ''}" data-cim="${esc([clip(tr.title, 90), idoszak(tr.start_date, tr.end_date)].filter(Boolean).join(' · '))}" title="${esc(sz.oszt)}" aria-label="${esc(`${sz.oszt}: ${clip(tr.title, 80)}`)}">${icon('share')}<span class="tk-buborek" aria-hidden="true">${esc(sz.masolva)}</span></button>
     </div>
     <div class="tk-test">
-      <h3><a class="tk-nyit" href="/trip/${esc(tr.id)}">${esc(clip(tr.title, 80))}</a></h3>
+      <h3><a class="tk-nyit" href="${esc(turaLink(tr))}">${esc(clip(tr.title, 80))}</a></h3>
       <div class="tk-sor">${icon('calendar')}<span>${esc(idoszak(tr.start_date, tr.end_date))}${tr.rugalmas_napok ? ` · ${esc(sz.rugalmas(tr.rugalmas_napok))}` : ''}</span></div>
       ${helyHtml ? `<div class="tk-sor">${icon(cel && ind ? 'route' : 'pin')}<span>${helyHtml}</span></div>` : ''}
       ${hely_ ? `<div class="tk-sor">${icon('users')}<span>${esc(hely_)}</span></div>` : ''}
@@ -353,12 +382,19 @@ export async function kereso({ request, env }, lang) {
 
   const lista = Array.isArray(turak?.turak) ? turak.turak : [];
   // 332 (146): a túrák címe az oldal nyelvén, ahol van tárolt fordítás; ha nem jön, az eredeti cím marad
+  // 341: a lapozható képek ugyanígy, külön jönnek; ha nem jönnek, a borító marad
   if (lista.length) {
-    try {
-      const cimek = await rpcJson(env, 'web_tura_cimek', { p_ids: lista.map((x) => x.id).filter(Boolean), p_nyelv: lang });
-      for (const x of lista) if (cimek && cimek[x.id]) { x.title = cimek[x.id]; x.ny = lang; }
-    } catch (e) {
-      console.error('[kereso] címek:', e.message);
+    const p_ids = lista.map((x) => x.id).filter(Boolean);
+    const [cimek, kepek] = await Promise.all([
+      rpcJson(env, 'web_tura_cimek', { p_ids, p_nyelv: lang }).catch((e) => { console.error('[kereso] címek:', e.message); return null; }),
+      rpcJson(env, 'web_tura_kepek_lista', { p_ids }).catch((e) => { console.error('[kereso] képek:', e.message); return null; }),
+    ]);
+    const bongeszo = pickLang(request);
+    const nyKer = (lang === 'hu' ? bongeszo !== 'hu' : bongeszo === 'hu') ? lang : '';
+    for (const x of lista) {
+      if (cimek && cimek[x.id]) { x.title = cimek[x.id]; x.ny = lang; }
+      if (kepek && Array.isArray(kepek[x.id])) x.kepek = kepek[x.id];
+      x.nyKer = nyKer;
     }
   }
   const osszes = Number(turak?.osszes) || 0;
@@ -498,7 +534,7 @@ ${b.mod ? `<script>try{localStorage.setItem('aihoy_mod','${b.mod === 'fold' ? 'f
   <a href="${lang === 'hu' ? '/biztonsag' : '/safety'}">${esc(sz.biztonsag)}</a>
 </footer>
 <script>(function(){var h=document.querySelector('.fejlec'),g=h&&h.querySelector('.brand-logo');if(!g)return;var erinto=window.matchMedia&&matchMedia('(hover: none)').matches;g.addEventListener('click',function(e){if(erinto&&!h.classList.contains('nyitva')){e.preventDefault();e.stopPropagation();h.classList.add('nyitva');}});document.addEventListener('click',function(e){if(!g.contains(e.target))h.classList.remove('nyitva');});document.addEventListener('keydown',function(e){if(e.key==='Escape')h.classList.remove('nyitva');});window.addEventListener('scroll',function(){h.classList.remove('nyitva');},{passive:true});})();</script>
-${lista.length ? `<span id="oszt-szo" class="sr" role="status"></span>${megosztScript(sz.masolva)}` : ''}
+${lista.length ? `<span id="oszt-szo" class="sr" role="status"></span>${megosztScript(sz.masolva)}` : ''}${lista.some((x) => Array.isArray(x.kepek)) ? LAP_SCRIPT : ''}
 </body>
 </html>`;
 
@@ -508,6 +544,7 @@ ${lista.length ? `<span id="oszt-szo" class="sr" role="status"></span>${megosztS
       'content-type': 'text/html; charset=utf-8',
       // rövid cache: a szabad helyek változnak, de a Supabase-t se terheljük minden kattintásra
       'cache-control': 'public, max-age=120',
+      'vary': 'Accept-Language', // 341: a túralinkek nyelve a böngészőtől is függ
     },
   });
 }
@@ -604,11 +641,20 @@ h2{font-family:'Archivo',system-ui,sans-serif;font-size:24px;color:#fff;margin-b
 .tk-land:hover{border-color:rgba(176,201,108,.55)}
 .tk-kep{position:relative;aspect-ratio:16/9;background:var(--k2)}
 .tk-kep img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+/* 341: lapozható képek — a kártyát lefedő link (z-index 1) fölött, a jelek és gombok (3) alatt */
+.tk-lap{position:absolute;inset:0;z-index:2;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tk-lap::-webkit-scrollbar{display:none}
+.tk-lap a{position:relative;flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;display:block;-webkit-tap-highlight-color:transparent}
+.tk-db{position:absolute;right:10px;bottom:10px;z-index:3;padding:3px 10px;border-radius:999px;background:rgba(10,22,40,.8);color:#fff;font-size:12px;font-weight:600;line-height:1.4;font-variant-numeric:tabular-nums;pointer-events:none}
+.tk-ny{position:absolute;top:50%;z-index:3;width:38px;height:38px;margin-top:-19px;padding:0;border:1px solid rgba(234,241,245,.28);border-radius:50%;background:rgba(10,22,40,.78);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;transition:opacity .2s}
+.tk-ny svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.tk-ny.el{left:10px}.tk-ny.kov{right:10px}.tk-ny[hidden]{display:none}
+.tk:hover .tk-ny:not(:disabled),.tk-ny:focus-visible{opacity:1}
 .tk-nokep{width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:var(--acc);
   background:radial-gradient(circle at 30% 30%,#173a4f,var(--k2))}
 .tk-land .tk-nokep{color:#B0C96C;background:radial-gradient(circle at 30% 30%,#2c3a1e,#121a0e)}
 .tk-nokep .ic{width:40px;height:40px}
-.tk-mod{position:absolute;left:10px;top:10px;background:rgba(10,22,40,.8);border:1px solid rgba(234,241,245,.2);border-radius:999px;
+.tk-mod{position:absolute;z-index:3;pointer-events:none;left:10px;top:10px;background:rgba(10,22,40,.8);border:1px solid rgba(234,241,245,.2);border-radius:999px;
   padding:3px 10px;font-size:12px;color:var(--tx);backdrop-filter:blur(4px)}
 .tk-land .tk-mod{background:rgba(24,32,14,.85)}
 /* 321: megosztás a kártyán — a teljes kártyát lefedő link (.tk-nyit::after, z-index 1) fölött */

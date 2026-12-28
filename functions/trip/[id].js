@@ -119,6 +119,7 @@ function lenyegOldal(tr, id, lang) {
     ogDesc: [hol, mikor].filter(Boolean).join(' · ') || t(lang, 'tripOgFallback'),
     ogImage: turaRajz(tr.trip_mode, 'og'),
     ogUrl: `https://aihoy.app/trip/${id}`,
+    ut: `/trip/${id}`, // 341
     inner: `
     <div class="card">
       <img class="hero" src="${turaRajz(tr.trip_mode, 1280)}" alt="" onerror="this.remove()">
@@ -469,6 +470,7 @@ export async function onRequestGet({ params, env, request }) {
     ogDesc: ogDesc || t(lang, 'tripOgFallback'),
     ogImage: tr.image_url || turaRajz(tr.trip_mode, 'og'), // 322: fotó nélkül a típus rajza a megosztott linken is
     ogUrl: `https://aihoy.app/trip/${id}${mutat && kertQ ? `?${kertQ}` : ''}`,
+    ut: `/trip/${id}`, // 341: nyelvválasztó a fejlécben
     inner,
   });
 }

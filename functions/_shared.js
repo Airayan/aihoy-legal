@@ -64,6 +64,13 @@ const OG_EN = 'https://aihoy.app/og-en-2.jpg';
 const SUPPORTED_LANGS = ['hu', 'en', 'hr', 'el', 'pl', 'de', 'it'];
 const DEFAULT_LANG = 'en';
 
+/** 341: nyelvválasztó a fejlécbe — `ut`: az oldal útvonala lekérdezés nélkül („/trip/<id>”) */
+const NYELV_NEV = { hu: 'Magyar', en: 'English', de: 'Deutsch', it: 'Italiano', el: 'Ελληνικά', hr: 'Hrvatski', pl: 'Polski' };
+const nyelvValaszto = (l, ut) => (ut
+  ? `<details class="nyv"><summary class="nyelv" aria-label="${esc(NYELV_NEV[l] || l)}">${esc(l.toUpperCase())}</summary><div class="nyv-l">${Object.entries(NYELV_NEV)
+      .map(([k, n]) => `<a href="${esc(ut)}?ny=${k}" hreflang="${k}" lang="${k}" rel="nofollow"${k === l ? ' aria-current="true"' : ''}>${n}</a>`).join('')}</div></details>`
+  : '');
+
 /** 332: a linkben kért nyelv (`?ny=en`), vagy '' */
 export function kertNyelv(request) {
   try {
@@ -894,6 +901,17 @@ html[data-mod="fold"]{--logo:var(--nagylogo);--logo512:var(--nagylogo);--fej-bg:
 .modkapcs .ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .fejlec .nyelv{display:inline-flex;align-items:center;height:34px;box-sizing:border-box;font-size:13.5px;font-weight:700;line-height:1;text-decoration:none;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:0 11px;color:var(--fej-h)}
 .fejlec .nyelv:hover{color:#fff}
+/* 341: nyelvválasztó a túra és az utazási ablak oldalán (JavaScript nélkül is működik) */
+.nyv{position:relative}
+.nyv summary{height:44px!important;gap:6px;cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}
+.nyv summary::-webkit-details-marker{display:none}
+.nyv summary::after{content:'';width:7px;height:7px;margin-top:-4px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.nyv[open] summary::after{margin-top:3px;transform:rotate(225deg)}
+.nyv summary:focus-visible,.nyv-l a:focus-visible{outline:2px solid var(--fej-acc);outline-offset:2px}
+.nyv-l{position:absolute;right:0;top:calc(100% + 8px);z-index:30;min-width:164px;padding:6px;border-radius:16px;background:#0F2036;border:1px solid rgba(255,255,255,.16);box-shadow:0 18px 44px rgba(0,0,0,.5)}
+.nyv-l a{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:11px;color:#EAF1F5;text-decoration:none;font-size:15px;font-weight:500}
+.nyv-l a:hover{background:rgba(255,255,255,.08)}
+.nyv-l a[aria-current]{background:rgba(255,255,255,.1);font-weight:700}
 @media (max-width:1020px){.fejlec{flex-wrap:wrap;row-gap:2px}.fomenu{order:3;width:100%;margin:0;gap:20px;font-size:14.5px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.fomenu::-webkit-scrollbar{display:none}}
 @media (max-width:700px){.fejlec{padding:9px 14px;gap:10px}.fejlec .brand-logo{width:54px;height:54px;border-radius:14px;margin:-4px 0 -10px}.modkapcs{height:40px}.modkapcs button{padding:0 11px}.modkapcs button span{display:none}}
 .logo-nagy{position:absolute;left:14px;top:calc(100% + 14px);width:300px;height:300px;border-radius:32px;background:#0A1628 var(--logo512) center/cover;border:3px solid #fff;box-shadow:0 30px 80px rgba(0,0,0,.6);opacity:0;visibility:hidden;transform:scale(.22) rotate(-4deg);transform-origin:40px -50px;transition:opacity .2s,transform .3s cubic-bezier(.2,.8,.2,1),visibility .3s;pointer-events:none;z-index:40}
@@ -983,7 +1001,7 @@ html[data-mod="fold"]{--logo:var(--nagylogo);--logo512:var(--nagylogo);--fej-bg:
   :focus-visible{outline:2px solid var(--t-acc);outline-offset:3px}
 `;
 
-function shell({ lang, title, ogTitle, ogDesc, ogImage, ogUrl, noindex, inner }) {
+function shell({ lang, title, ogTitle, ogDesc, ogImage, ogUrl, noindex, inner, ut }) { // ut: 341, nyelvválasztóhoz
   const l = lang || DEFAULT_LANG;
   return `<!DOCTYPE html>
 <html lang="${esc(l)}">
@@ -1016,7 +1034,7 @@ ${ogUrl ? `<meta property="og:url" content="${esc(ogUrl)}">` : ''}
   <a class="brand" href="${l === 'hu' ? '/hu/' : '/'}"><span class="brand-logo" aria-hidden="true"></span><span>Aihoy!</span></a>
   <span class="logo-nagy" aria-hidden="true"></span>
   <nav class="fomenu">${(l === 'hu' ? [['Túrák', '/turak'], ['Utazóknak', '/hu/pitch_user'], ['Szervezőknek', '/hu/pitch_business-2'], ['Biztonság', '/biztonsag'], ['Letöltés', '/hu/#letoltes']] : [['Trips', '/trips'], ['For travellers', '/pitch_user'], ['For organisers', '/pitch_business-2'], ['Safety', '/safety'], ['Download', '/#letoltes']]).map(([n, u]) => `<a href="${u}">${n}</a>`).join('')}</nav>
-  <div class="fej-jobb">${l === 'hu' ? '<div class="modkapcs" role="group" aria-label="Mód"><button type="button" data-set="viz" aria-label="Vízen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22V8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/><circle cx="12" cy="5" r="3"/></svg><span>Vízen</span></button><button type="button" data-set="fold" aria-label="Szárazföldön"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg><span>Szárazföldön</span></button></div>' : '<div class="modkapcs" role="group" aria-label="Mode"><button type="button" data-set="viz" aria-label="On the water"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22V8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/><circle cx="12" cy="5" r="3"/></svg><span>On the water</span></button><button type="button" data-set="fold" aria-label="On land"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg><span>On land</span></button></div>'}</div>
+  <div class="fej-jobb">${l === 'hu' ? '<div class="modkapcs" role="group" aria-label="Mód"><button type="button" data-set="viz" aria-label="Vízen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22V8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/><circle cx="12" cy="5" r="3"/></svg><span>Vízen</span></button><button type="button" data-set="fold" aria-label="Szárazföldön"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg><span>Szárazföldön</span></button></div>' : '<div class="modkapcs" role="group" aria-label="Mode"><button type="button" data-set="viz" aria-label="On the water"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22V8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/><circle cx="12" cy="5" r="3"/></svg><span>On the water</span></button><button type="button" data-set="fold" aria-label="On land"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg><span>On land</span></button></div>'}${nyelvValaszto(l, ut)}</div>
 </header>
 <script>/* 274: mód-kapcsoló: a választás megmarad; a túrakereső linkje a módhoz igazodik */(function(){var d=document.documentElement,gs=[].slice.call(document.querySelectorAll('.modkapcs button'));if(!gs.length)return;function linkek(m){[].forEach.call(document.querySelectorAll('a[href]'),function(a){var u=a.getAttribute('href').split('?');if((u[0]==='/turak'||u[0]==='/trips')&&(u.length===1||u[1]==='mod=viz'||u[1]==='mod=fold'))a.setAttribute('href',u[0]+(m==='fold'?'?mod=fold':''));});}function jel(m){gs.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-set')===m?'true':'false');});}var ugrik=gs[0].hasAttribute('data-href');if(!ugrik){var m0=d.getAttribute('data-mod')==='fold'?'fold':'viz';jel(m0);linkek(m0);}gs.forEach(function(b){b.addEventListener('click',function(){var m=b.getAttribute('data-set');try{localStorage.setItem('aihoy_mod',m);}catch(e){}if(ugrik){location.href=b.getAttribute('data-href');return;}d.setAttribute('data-mod',m);jel(m);linkek(m);try{if(window.gtag)gtag('event','mode_switch',{mode:m});}catch(e){}});});})();</script>
 <div class="wrap">
