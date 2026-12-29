@@ -39,9 +39,9 @@ const FORD_CSS = `
 // Ujjal húzható (scroll-snap, JavaScript nélkül is megy); a nyilak, a számláló és a nagy nézet a scripttel jönnek.
 const KEP_ELOTAG = 'https://seufpmzohygxjycpplli.supabase.co/storage/v1/object/public/';
 const KEP_MAX = 12;
-/** Kicsinyített változat a Supabase képszolgáltatásából — ugyanaz, mint az appban az imgUrl(). */
+/** 347: kicsinyített változat a Cloudflare-ről (volt: Supabase, havi 100 kép) — az appban: services/kicsi_kep.dart. */
 const kicsi = (u, w) => (u.startsWith(KEP_ELOTAG) && !u.includes('?')
-  ? `${u.replace('/object/public/', '/render/image/public/')}?width=${w}&quality=70&resize=contain` : u);
+  ? `/cdn-cgi/image/width=${w},fit=scale-down,quality=70,format=auto/${u}` : u);
 
 const LAP_CSS = `
 .lap{position:relative;background:var(--t-k2)}

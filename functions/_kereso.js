@@ -237,8 +237,9 @@ function nokJel(sz, lang, tr) { // 334: ha férfi vezeti, azt is kiírja
 
 // ── 341: a kártya képei lapozhatók (a lista a 151-es web_tura_kepek_lista-ból; ha az nincs, marad az egy borító) ─────
 const KEP_ELOTAG = 'https://seufpmzohygxjycpplli.supabase.co/storage/v1/object/public/';
+/** 347: kicsinyített változat a Cloudflare-ről (volt: Supabase, havi 100 kép). Ha nem jön meg, a `data-ere` az eredetit tölti. */
 const kicsi = (u, w) => (u.startsWith(KEP_ELOTAG) && !u.includes('?')
-  ? `${u.replace('/object/public/', '/render/image/public/')}?width=${w}&quality=70&resize=contain` : u);
+  ? `/cdn-cgi/image/width=${w},fit=scale-down,quality=70,format=auto/${u}` : u);
 const nyil = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
 
 /** A kép a kártya linkje alatt is a túrára visz; ujjal húzható, egérrel nyilakkal lapozható. */
