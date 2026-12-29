@@ -9,7 +9,7 @@
 // jelenik meg, „Eredeti szöveg” váltóval (`?eredeti=1`). A találkozási pont és a helynevek maradnak.
 
 import {
-  callRpc, esc, clip, fmtDateTime, renderPage, renderGone, storeButtons,
+  callRpc, rpcJson, esc, clip, fmtDateTime, renderPage, renderGone, storeButtons,
   pickLang, kertNyelv, t, modeLabel, icon, plainLabel, isLandMode, fmtDate, mapUrl, leirasHtml, megosztScript, turaRajz, fmtHonap, renderAppban, nokCimke,
 } from '../_shared.js';
 
@@ -143,10 +143,11 @@ export async function onRequestGet({ params, env, request }) {
   let tr;
   let kepSor;
   let ford;
+  let elojel; // 348 (154): előjelentkezés — { [id]: {max, fo, hatarido, feltetelek, nyitva} }
   try {
     // 324: a többi kép külön, a túrával egyszerre; ha nem jön (a 144 még nincs kint, vagy hiba), a borító marad
     // 332: a fordítás is külön jön; ha nincs (a 146 még nincs kint, nincs ilyen nyelv, hiba), az eredeti szöveg marad
-    [tr, kepSor, ford] = await Promise.all([
+    [tr, kepSor, ford, elojel] = await Promise.all([
       callRpc(env, 'get_public_trip', { p_trip_id: id }),
       callRpc(env, 'web_tura_kepek', { p_trip_id: id }).catch((e) => {
         console.error('[trip] képek:', e.message);
@@ -154,6 +155,10 @@ export async function onRequestGet({ params, env, request }) {
       }),
       callRpc(env, 'web_tura_forditas', { p_trip_id: id, p_nyelv: lang }).catch((e) => {
         console.error('[trip] fordítás:', e.message);
+        return null;
+      }),
+      rpcJson(env, 'web_elo', { p_ids: [id] }).catch((e) => {
+        console.error('[trip] előjelentkezés:', e.message);
         return null;
       }),
     ]);
@@ -310,6 +315,16 @@ export async function onRequestGet({ params, env, request }) {
   // 252 (128): közös foglalás — a feltöltő nem tartja a programot, ő is foglalja (a crew_finding mód mindig ilyen)
   if (tr.kozos_foglalas) {
     rows.push(['handshake', { html: `<strong style="color:#CDA6E8">${esc(t(lang, 'tripKozos'))}</strong>: ${esc(t(lang, 'tripKozosNote'))}` }]);
+  }
+  // 348 (154): a szervező választ a jelentkezők közül — hányan jelentkeztek, mikor dől el, mik a feltételek
+  const ej = elojel && elojel[id];
+  if (ej && !started) {
+    const felt = (Array.isArray(ej.feltetelek) ? ej.feltetelek : []).slice(0, 5);
+    rows.push(['valaszt', { html: `<strong>${esc(t(lang, 'tripElo'))}</strong>: ${esc(t(lang, 'tripEloNote'))}<br>${ej.nyitva
+      ? esc(t(lang, 'tripEloAllas', { fo: ej.fo, max: ej.max, nap: fmtDate(ej.hatarido) }))
+      : esc(t(lang, 'tripEloZart'))}${felt.length
+      ? `<br>${esc(t(lang, 'tripEloFelt'))}:<ul style="margin:4px 0 0;padding-left:18px">${felt.map((x) => `<li>${esc(clip(x, 120))}</li>`).join('')}</ul>`
+      : ''}${ej.nyitva ? `<span style="opacity:.8">${esc(t(lang, 'tripEloHogyan'))}</span>` : ''}` }]);
   }
   if (when) rows.push(['calendar', when]);
   // 241: indulás → cél, a cél neve térképlink. A cél a túra célpontja (destination), nem az indulás.

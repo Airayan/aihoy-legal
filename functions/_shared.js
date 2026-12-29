@@ -150,6 +150,12 @@ const DICT = {
     tripOrganizer: 'Szervező: {name}',
     tripInitiator: 'Kezdeményező: {name}', // 252 (128): közös foglalás
     tripKozos: 'Közös foglalás',
+    tripElo: 'Előjelentkezés', // 348 (154): a szervező választ a jelentkezőkből
+    tripEloNote: 'a szervező választ a jelentkezők közül, a jelentkezés még nem foglal helyet.',
+    tripEloAllas: '{fo} / {max} fő jelentkezett · döntés: {nap}',
+    tripEloZart: 'A jelentkezés lezárult.',
+    tripEloFelt: 'A szervező feltételei',
+    tripEloHogyan: 'Jelentkezés az appban, a túra lapján.',
     tripKozosNote: 'nem ő tartja a programot, ő is foglalja. Együtt foglaljátok le, és megosztjátok a költséget.',
     tripPerBoat: '/ hajó',
     tripOwnCost: "Saját költségen",
@@ -221,6 +227,12 @@ const DICT = {
     tripOrganizer: 'Organizer: {name}',
     tripInitiator: 'Initiator: {name}', // 252 (128): közös foglalás
     tripKozos: 'Shared booking',
+    tripElo: 'Pre-registration', // 348 (154): a szervező választ a jelentkezőkből
+    tripEloNote: 'the organizer chooses from the applicants, applying does not reserve a place yet.',
+    tripEloAllas: '{fo} / {max} people applied · decision: {nap}',
+    tripEloZart: 'Applications are closed.',
+    tripEloFelt: 'The organizer\'s conditions',
+    tripEloHogyan: 'Apply in the app, on the trip page.',
     tripKozosNote: 'they don\'t run this activity, they\'re booking it too. You book it together and share the cost.',
     tripPerBoat: '/ boat',
     tripOwnCost: "Pay your own way",
@@ -292,6 +304,12 @@ const DICT = {
     tripOrganizer: 'Organizator: {name}',
     tripInitiator: 'Pokretač: {name}', // 252 (128): közös foglalás
     tripKozos: 'Zajednička rezervacija',
+    tripElo: 'Predbilježba', // 348 (154): a szervező választ a jelentkezőkből
+    tripEloNote: 'organizator bira između prijavljenih, prijava još ne rezervira mjesto.',
+    tripEloAllas: 'prijavljeno {fo} / {max} · odluka: {nap}',
+    tripEloZart: 'Prijave su zatvorene.',
+    tripEloFelt: 'Uvjeti organizatora',
+    tripEloHogyan: 'Prijava u aplikaciji, na stranici ture.',
     tripKozosNote: 'ne vodi on program, i on ga rezervira. Rezervirate zajedno i dijelite trošak.',
     tripPerBoat: '/ brod',
     tripOwnCost: "Svatko plaća svoje",
@@ -363,6 +381,12 @@ const DICT = {
     tripOrganizer: 'Διοργανωτής: {name}',
     tripInitiator: 'Συντονιστής: {name}', // 252 (128): közös foglalás
     tripKozos: 'Κοινή κράτηση',
+    tripElo: 'Προεγγραφή', // 348 (154): a szervező választ a jelentkezőkből
+    tripEloNote: 'ο διοργανωτής επιλέγει από τις αιτήσεις, η αίτηση δεν κρατά ακόμη θέση.',
+    tripEloAllas: '{fo} / {max} άτομα έκαναν αίτηση · απόφαση: {nap}',
+    tripEloZart: 'Οι αιτήσεις έκλεισαν.',
+    tripEloFelt: 'Οι όροι του διοργανωτή',
+    tripEloHogyan: 'Αίτηση στην εφαρμογή, στη σελίδα της εκδρομής.',
     tripKozosNote: 'δεν διοργανώνει ο ίδιος το πρόγραμμα, το κλείνει κι αυτός. Το κλείνετε μαζί και μοιράζεστε το κόστος.',
     tripPerBoat: '/ σκάφος',
     tripOwnCost: "Ο καθένας πληρώνει τα δικά του",
@@ -434,6 +458,12 @@ const DICT = {
     tripOrganizer: 'Organizator: {name}',
     tripInitiator: 'Inicjator: {name}', // 252 (128): közös foglalás
     tripKozos: 'Wspólna rezerwacja',
+    tripElo: 'Wstępne zgłoszenia', // 348 (154): a szervező választ a jelentkezőkből
+    tripEloNote: 'organizator wybiera spośród zgłoszonych, zgłoszenie nie rezerwuje jeszcze miejsca.',
+    tripEloAllas: 'zgłoszeni: {fo} / {max} · decyzja: {nap}',
+    tripEloZart: 'Zgłoszenia są zamknięte.',
+    tripEloFelt: 'Warunki organizatora',
+    tripEloHogyan: 'Zgłoszenie w aplikacji, na stronie wyprawy.',
     tripKozosNote: 'nie prowadzi tego programu, sam też go rezerwuje. Rezerwujecie razem i dzielicie koszty.',
     tripPerBoat: '/ łódź',
     tripOwnCost: "Każdy płaci za siebie",
@@ -505,6 +535,12 @@ const DICT = {
     tripOrganizer: 'Veranstalter: {name}',
     tripInitiator: 'Initiator: {name}', // 252 (128): közös foglalás
     tripKozos: 'Gemeinsam buchen',
+    tripElo: 'Voranmeldung', // 348 (154): a szervező választ a jelentkezőkből
+    tripEloNote: 'der Veranstalter wählt aus den Anmeldungen aus, eine Voranmeldung reserviert noch keinen Platz.',
+    tripEloAllas: '{fo} / {max} Personen angemeldet · Entscheidung: {nap}',
+    tripEloZart: 'Die Anmeldung ist geschlossen.',
+    tripEloFelt: 'Bedingungen des Veranstalters',
+    tripEloHogyan: 'Anmeldung in der App, auf der Seite der Tour.',
     tripKozosNote: 'diese Person veranstaltet das Programm nicht, sondern bucht es selbst. Ihr bucht gemeinsam und teilt die Kosten.',
     tripPerBoat: '/ Boot',
     tripOwnCost: "Auf eigene Kosten",
@@ -576,6 +612,12 @@ const DICT = {
     tripOrganizer: 'Organizzatore: {name}',
     tripInitiator: 'Promotore: {name}', // 252 (128): közös foglalás
     tripKozos: 'Prenotazione condivisa',
+    tripElo: 'Pre-iscrizione', // 348 (154): a szervező választ a jelentkezőkből
+    tripEloNote: 'l\'organizzatore sceglie tra le candidature, candidarsi non riserva ancora un posto.',
+    tripEloAllas: '{fo} / {max} persone candidate · decisione: {nap}',
+    tripEloZart: 'Le candidature sono chiuse.',
+    tripEloFelt: 'Le condizioni dell\'organizzatore',
+    tripEloHogyan: 'Candidatura nell\'app, sulla pagina del tour.',
     tripKozosNote: 'chi l\'ha pubblicata non organizza l\'attività, la prenota anche lui. La prenotate insieme e dividete la spesa.',
     tripPerBoat: '/ barca',
     tripOwnCost: "Ognuno paga per sé",
@@ -689,6 +731,24 @@ export function turaRajz(mode, meret, land = isLandMode(mode)) {
   return meret === 'og'
     ? `https://aihoy.app/img/tura-${tipus}-og.jpg`
     : `/img/tura-${tipus}-${meret}.webp`;
+}
+
+/** 348: jsonb-t visszaadó függvény hívása (a callRpc a táblát visszaadókhoz való). */
+export async function rpcJson(env, fn, body) {
+  if (!env.SUPABASE_URL || !env.SUPABASE_ANON_KEY) {
+    throw new Error('Hiányzó SUPABASE_URL vagy SUPABASE_ANON_KEY környezeti változó.');
+  }
+  const res = await fetch(`${env.SUPABASE_URL}/rest/v1/rpc/${fn}`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      apikey: env.SUPABASE_ANON_KEY,
+      Authorization: `Bearer ${env.SUPABASE_ANON_KEY}`,
+    },
+    body: JSON.stringify(body),
+  });
+  if (!res.ok) throw new Error(`RPC ${fn} hiba: ${res.status} ${await res.text()}`);
+  return res.json();
 }
 
 /**
@@ -818,6 +878,8 @@ const ICONS = {
   car: '<path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/>',
   route: '<circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/>',
   anchor: '<path d="M12 22V8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/><circle cx="12" cy="5" r="3"/>',
+  // 348: előjelentkezés (Lucide user-check)
+  valaszt: '<path d="m16 11 2 2 4-4"/><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>',
   // 252: közös foglalás (Lucide handshake)
   handshake: '<path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/>',
 };

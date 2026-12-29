@@ -62,6 +62,8 @@ const SZ = {
     jelLic: 'Jogosítvány kell',
     oszt: 'Megosztás', masolva: 'Link másolva', // 321
     // 252 (128): közös foglalás
+    elo: (d) => `Előjelentkezés${d ? ` · döntés: ${d.ho}. ${d.nap}.` : ''}`, eloZart: 'Előjelentkezés lezárult', // 348
+    eloMagy: 'A szervező választ a jelentkezők közül. A jelentkezés még nem foglal helyet.',
     kozos: 'Közös foglalás', kezdemenyezo: 'Kezdeményező',
     kozosMagy: 'Nem ő tartja a programot, ő is foglalja. Együtt foglaljátok le, és megosztjátok a költséget.',
   },
@@ -103,6 +105,8 @@ const SZ = {
     jelLic: 'Licence required',
     oszt: 'Share', masolva: 'Link copied', // 321
     // 252 (128): shared booking
+    elo: (d) => `Pre-registration${d ? ` · decision: ${d.nap}/${d.ho}` : ''}`, eloZart: 'Pre-registration closed', // 348
+    eloMagy: 'The organizer chooses from the applicants. Applying does not reserve a place yet.',
     kozos: 'Shared booking', kezdemenyezo: 'Initiator',
     kozosMagy: "They don't run this activity, they're booking it too. You book it together and share the cost.",
   },
@@ -321,6 +325,10 @@ function kartya(sz, lang, tr) {
   const kozosJel = tr.kozos_foglalas
     ? `<span class="tk-kozos" title="${esc(sz.kozosMagy)}">${icon('handshake')}${esc(sz.kozos)}</span>`
     : '';
+  // 348 (154): a szervező választ a jelentkezők közül
+  const eloJel = tr.elo && !elindult
+    ? `<span class="tk-elo" title="${esc(sz.eloMagy)}">${icon('valaszt')}${esc(tr.elo.nyitva ? sz.elo(nap(tr.elo.hatarido)) : sz.eloZart)}</span>`
+    : '';
   return `
   <div class="tk ${land ? 'tk-land' : ''}">
     <div class="tk-kep">
@@ -340,7 +348,7 @@ function kartya(sz, lang, tr) {
       ${hely_ ? `<div class="tk-sor">${icon('users')}<span>${esc(hely_)}</span></div>` : ''}
       ${ki ? `<div class="tk-sor">${icon(tr.company_name ? 'building' : 'user')}<span>${esc(ki)}</span></div>` : ''}
       ${ar ? `<div class="tk-ar">${esc(ar)}${megj ? `<small>${esc(megj)}</small>` : ''}</div>` : ''}
-      ${jelek.length || kozosJel ? `<div class="tk-jelek">${kozosJel}${jelek.map((j) => `<span>${esc(j)}</span>`).join('')}</div>` : ''}
+      ${jelek.length || kozosJel || eloJel ? `<div class="tk-jelek">${eloJel}${kozosJel}${jelek.map((j) => `<span>${esc(j)}</span>`).join('')}</div>` : ''}
     </div>
   </div>`;
 }
@@ -386,15 +394,17 @@ export async function kereso({ request, env }, lang) {
   // 341: a lapozható képek ugyanígy, külön jönnek; ha nem jönnek, a borító marad
   if (lista.length) {
     const p_ids = lista.map((x) => x.id).filter(Boolean);
-    const [cimek, kepek] = await Promise.all([
+    const [cimek, kepek, elo] = await Promise.all([
       rpcJson(env, 'web_tura_cimek', { p_ids, p_nyelv: lang }).catch((e) => { console.error('[kereso] címek:', e.message); return null; }),
       rpcJson(env, 'web_tura_kepek_lista', { p_ids }).catch((e) => { console.error('[kereso] képek:', e.message); return null; }),
+      rpcJson(env, 'web_elo', { p_ids }).catch((e) => { console.error('[kereso] előjelentkezés:', e.message); return null; }), // 348
     ]);
     const bongeszo = pickLang(request);
     const nyKer = (lang === 'hu' ? bongeszo !== 'hu' : bongeszo === 'hu') ? lang : '';
     for (const x of lista) {
       if (cimek && cimek[x.id]) { x.title = cimek[x.id]; x.ny = lang; }
       if (kepek && Array.isArray(kepek[x.id])) x.kepek = kepek[x.id];
+      if (elo && elo[x.id]) x.elo = elo[x.id];
       x.nyKer = nyKer;
     }
   }
@@ -682,7 +692,8 @@ h2{font-family:'Archivo',system-ui,sans-serif;font-size:24px;color:#fff;margin-b
 .tk-jelek{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .tk-jelek span{border:1px solid rgba(234,241,245,.18);border-radius:999px;padding:2px 9px;font-size:12px;color:var(--h)}
 .tk-jelek .tk-kozos{border-color:rgba(155,89,182,.75);background:rgba(155,89,182,.18);color:#DCC0F0;font-weight:600;display:inline-flex;align-items:center;gap:5px}
-.tk-jelek .tk-kozos .ic{width:13px;height:13px}
+.tk-jelek .tk-elo{border-color:rgba(59,174,159,.75);background:rgba(59,174,159,.18);color:#9FE3D8;font-weight:600;display:inline-flex;align-items:center;gap:5px}
+.tk-jelek .tk-kozos .ic,.tk-jelek .tk-elo .ic{width:13px;height:13px}
 .ures{background:var(--k);border:1px dashed rgba(234,241,245,.2);border-radius:18px;padding:32px 20px;text-align:center;color:var(--h)}
 .ures .ic{width:34px;height:34px;color:var(--acc);margin-bottom:8px}
 .ures p+p{margin-top:6px;color:var(--hh);font-size:14.5px}
