@@ -7,6 +7,8 @@
 // (Accept-Language → pickLang; `?ny=en` felülírja). A szervező saját szövege marad úgy, ahogy beírták.
 // 332 (146): ha a túrán a látogató nyelve is be van jelölve, a cím, a leírás és az odaút a tárolt automatikus fordításban
 // jelenik meg, „Eredeti szöveg” váltóval (`?eredeti=1`). A találkozási pont és a helynevek maradnak.
+// 349 (155): a nem nyilvános túra (VIP-időszak, csak meghívóval) itt NEM nyílik meg — azt a meghívó link mutatja
+// (functions/m/[kod].js), ugyanezzel a lappal: `turaOldal(…, meghivo)`.
 
 import {
   callRpc, rpcJson, esc, clip, fmtDateTime, renderPage, renderGone, storeButtons,
@@ -168,8 +170,17 @@ export async function onRequestGet({ params, env, request }) {
     return renderGone('trip', lang, request);
   }
 
-  // Üres válasz = nincs ilyen túra, VAGY lejárt (end_date + 12 óra).
+  // Üres válasz = nincs ilyen túra, lejárt (end_date + 12 óra), VAGY nem nyilvános (155).
   if (!tr) return renderGone('trip', lang, request);
+  return turaOldal({ tr, kepSor, ford, elojel, id, lang, request });
+}
+
+/**
+ * A túra oldala. [meghivo]: { kod, sor, gomb } — a meghívó linkről nyitva: `sor` egy mondat a kártya tetején, `gomb` a
+ * „Megnyitás az appban” blokk; a cím ilyenkor /m/<kód>, nem kereshető, és nincs rajta megosztás (azt a szervező intézi).
+ */
+export function turaOldal({ tr, kepSor, ford, elojel, id, lang, request, meghivo = null }) {
+  const ut = meghivo ? `/m/${meghivo.kod}` : `/trip/${id}`;
 
   // 330 (145): „csak nőknek” túra — a szervező által választott fokozat (1: semmi, 2: a lényeg; a 3-as a rendes oldal,
   // de a szerver ott sem ad találkozási pontot, és csak a kijelölt fotókat)
@@ -188,7 +199,7 @@ export async function onRequestGet({ params, env, request }) {
   };
   const elo = mutat && kertNyelv(request) ? sz.cim : tr.title;
   const kertQ = kertNyelv(request) ? `ny=${lang}` : '';
-  const valto = (q) => `/trip/${id}${q.filter(Boolean).length ? `?${q.filter(Boolean).join('&')}` : ''}`;
+  const valto = (q) => `${ut}${q.filter(Boolean).length ? `?${q.filter(Boolean).join('&')}` : ''}`;
   const fordSor = vanFord
     ? `<div class="ford">${icon('languages')}<span>${esc(t(lang, mutat ? 'fordAuto' : 'fordEredeti'))}</span><a href="${esc(valto(mutat ? [kertQ, 'eredeti=1'] : [kertQ]))}" rel="nofollow">${esc(t(lang, mutat ? 'fordEredeti' : 'fordVissza'))}</a></div>`
     : '';
@@ -386,7 +397,7 @@ export async function onRequestGet({ params, env, request }) {
   // 321: megosztás — elindult túránál nincs (arra már nem lehet jelentkezni)
   const osztLink = `https://aihoy.app/trip/${id}${mutat ? `?ny=${ford.nyelv}` : ''}`; // 332: aki fordítva olvassa, úgy is osztja meg
   const osztCim = [clip(sz.cim, 90), when].filter(Boolean).join(' · ');
-  const osztSor = started
+  const osztSor = started || meghivo
     ? ''
     : `<div class="oszt">
           <button type="button" hidden data-csak="oszt" data-oszt="${esc(osztLink)}" data-cim="${esc(osztCim)}">${icon('share')}<span>${esc(t(lang, 'tripShare'))}</span></button>
@@ -412,6 +423,7 @@ export async function onRequestGet({ params, env, request }) {
         <h1>${esc(sz.cim)}</h1>
         ${showMode ? `<div class="sub">${esc(mode)}</div>` : ''}
         ${fordSor}
+        ${meghivo ? meghivo.sor : ''}
         ${osztSor}
         <div class="rows">
           ${rows
@@ -439,7 +451,9 @@ export async function onRequestGet({ params, env, request }) {
           started
             ? `${storeButtons(t(lang, 'tripCtaStarted'))}
         <div class="cta-note">${esc(t(lang, 'tripCtaStartedNote'))}</div>`
-            : `${storeButtons(t(lang, 'tripCtaOpen'))}
+            : meghivo
+              ? meghivo.gomb
+              : `${storeButtons(t(lang, 'tripCtaOpen'))}
         <div class="cta-note">${esc(t(lang, 'tripCtaOpenNote'))}</div>`
         }
       </div>
@@ -484,8 +498,9 @@ export async function onRequestGet({ params, env, request }) {
     ogTitle: elo,
     ogDesc: ogDesc || t(lang, 'tripOgFallback'),
     ogImage: tr.image_url || turaRajz(tr.trip_mode, 'og'), // 322: fotó nélkül a típus rajza a megosztott linken is
-    ogUrl: `https://aihoy.app/trip/${id}${mutat && kertQ ? `?${kertQ}` : ''}`,
-    ut: `/trip/${id}`, // 341: nyelvválasztó a fejlécben
+    ogUrl: `https://aihoy.app${ut}${mutat && kertQ ? `?${kertQ}` : ''}`,
+    noindex: !!meghivo,
+    ut, // 341: nyelvválasztó a fejlécben
     inner,
   });
 }
