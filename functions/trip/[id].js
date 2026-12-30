@@ -13,6 +13,7 @@
 import {
   callRpc, rpcJson, esc, clip, fmtDateTime, renderPage, renderGone, storeButtons,
   pickLang, kertNyelv, t, modeLabel, icon, plainLabel, isLandMode, fmtDate, mapUrl, leirasHtml, megosztScript, turaRajz, fmtHonap, renderAppban, nokCimke,
+  szivGomb, SZIV_CSS, SZIV_JS,
 } from '../_shared.js';
 
 const UUID_RE =
@@ -145,11 +146,12 @@ export async function onRequestGet({ params, env, request }) {
   let tr;
   let kepSor;
   let ford;
+  let sziv; // 355 (159): { [id]: szám } — csak 5-től
   let elojel; // 348 (154): előjelentkezés — { [id]: {max, fo, hatarido, feltetelek, nyitva} }
   try {
     // 324: a többi kép külön, a túrával egyszerre; ha nem jön (a 144 még nincs kint, vagy hiba), a borító marad
     // 332: a fordítás is külön jön; ha nincs (a 146 még nincs kint, nincs ilyen nyelv, hiba), az eredeti szöveg marad
-    [tr, kepSor, ford, elojel] = await Promise.all([
+    [tr, kepSor, ford, elojel, sziv] = await Promise.all([
       callRpc(env, 'get_public_trip', { p_trip_id: id }),
       callRpc(env, 'web_tura_kepek', { p_trip_id: id }).catch((e) => {
         console.error('[trip] képek:', e.message);
@@ -163,6 +165,10 @@ export async function onRequestGet({ params, env, request }) {
         console.error('[trip] előjelentkezés:', e.message);
         return null;
       }),
+      rpcJson(env, 'web_szivek', { p_ids: [id] }).catch((e) => {
+        console.error('[trip] szív:', e.message);
+        return null;
+      }),
     ]);
   } catch (e) {
     // Ne bukjon némán, de a felhasználó se lásson technikai részletet.
@@ -172,14 +178,14 @@ export async function onRequestGet({ params, env, request }) {
 
   // Üres válasz = nincs ilyen túra, lejárt (end_date + 12 óra), VAGY nem nyilvános (155).
   if (!tr) return renderGone('trip', lang, request);
-  return turaOldal({ tr, kepSor, ford, elojel, id, lang, request });
+  return turaOldal({ tr, kepSor, ford, elojel, sziv, id, lang, request });
 }
 
 /**
  * A túra oldala. [meghivo]: { kod, sor, gomb } — a meghívó linkről nyitva: `sor` egy mondat a kártya tetején, `gomb` a
  * „Megnyitás az appban” blokk; a cím ilyenkor /m/<kód>, nem kereshető, és nincs rajta megosztás (azt a szervező intézi).
  */
-export function turaOldal({ tr, kepSor, ford, elojel, id, lang, request, meghivo = null }) {
+export function turaOldal({ tr, kepSor, ford, elojel, sziv = null, id, lang, request, meghivo = null }) {
   const ut = meghivo ? `/m/${meghivo.kod}` : `/trip/${id}`;
 
   // 330 (145): „csak nőknek” túra — a szervező által választott fokozat (1: semmi, 2: a lényeg; a 3-as a rendes oldal,
@@ -400,6 +406,7 @@ export function turaOldal({ tr, kepSor, ford, elojel, id, lang, request, meghivo
   const osztSor = started || meghivo
     ? ''
     : `<div class="oszt">
+          ${szivGomb(lang, id, sziv && sziv[id], { felirat: true })}
           <button type="button" hidden data-csak="oszt" data-oszt="${esc(osztLink)}" data-cim="${esc(osztCim)}">${icon('share')}<span>${esc(t(lang, 'tripShare'))}</span></button>
           <button type="button" hidden data-csak="masol" data-oszt="${esc(osztLink)}">${icon('link')}<span data-felirat>${esc(t(lang, 'tripCopyLink'))}</span></button>
           <span id="oszt-szo" class="oszt-szo" role="status"></span>
@@ -412,7 +419,7 @@ export function turaOldal({ tr, kepSor, ford, elojel, id, lang, request, meghivo
   if (!kepek.length && tr.image_url) kepek.push({ u: tr.image_url, f: null });
 
   const inner = `
-    <style>${OSZT_CSS}${vanFord ? FORD_CSS : ''}${kepek.length ? LAP_CSS : ''}</style>
+    <style>${OSZT_CSS}${osztSor ? SZIV_CSS : ''}${vanFord ? FORD_CSS : ''}${kepek.length ? LAP_CSS : ''}</style>
     <div class="card">
       ${
         kepek.length
@@ -457,7 +464,7 @@ export function turaOldal({ tr, kepSor, ford, elojel, id, lang, request, meghivo
         <div class="cta-note">${esc(t(lang, 'tripCtaOpenNote'))}</div>`
         }
       </div>
-    </div>${osztSor ? megosztScript(t(lang, 'tripCopied')) : ''}${kepek.length ? LAP_JS : ''}`;
+    </div>${osztSor ? megosztScript(t(lang, 'tripCopied')) + SZIV_JS : ''}${kepek.length ? LAP_JS : ''}`;
 
   // OG-leírás: a legfontosabb tények egy sorban, mert a Facebook ennyit mutat.
   //

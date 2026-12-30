@@ -13,7 +13,7 @@
 // Minden felhasználói szöveg az esc()-en megy át.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { esc, clip, icon, activityLabel, modeLabel, plainLabel, mapUrl, PLAY_URL, megosztScript, turaRajz, t, fmtHonap, nokCimke, pickLang } from './_shared.js';
+import { esc, clip, icon, activityLabel, modeLabel, plainLabel, mapUrl, PLAY_URL, megosztScript, turaRajz, t, fmtHonap, nokCimke, pickLang, szivGomb, SZIV_CSS, SZIV_JS } from './_shared.js';
 
 // iPhone: az App Store-link (2026-12-10 óta kint van az iOS-app).
 export const APP_STORE_URL = 'https://apps.apple.com/app/id6840762280';
@@ -340,6 +340,7 @@ function kartya(sz, lang, tr) {
         : `<img src="${turaRajz(tr.trip_mode, 800, land)}" alt="" loading="lazy" onerror="this.remove()">`}
       <span class="tk-mod">${esc(land ? sz.foldJel : sz.vizJel)}${tipus ? ` · ${esc(tipus)}` : ''}</span>
       <button type="button" class="tk-oszt" hidden data-oszt="https://aihoy.app/trip/${esc(tr.id)}${tr.ny ? `?ny=${tr.ny}` : ''}" data-cim="${esc([clip(tr.title, 90), idoszak(tr.start_date, tr.end_date)].filter(Boolean).join(' · '))}" title="${esc(sz.oszt)}" aria-label="${esc(`${sz.oszt}: ${clip(tr.title, 80)}`)}">${icon('share')}<span class="tk-buborek" aria-hidden="true">${esc(sz.masolva)}</span></button>
+      ${elindult ? '' : szivGomb(lang, tr.id, tr.sziv, { oszt: 'tk-sziv' })}
     </div>
     <div class="tk-test">
       <h3><a class="tk-nyit" href="${esc(turaLink(tr))}">${esc(clip(tr.title, 80))}</a></h3>
@@ -394,10 +395,11 @@ export async function kereso({ request, env }, lang) {
   // 341: a lapozható képek ugyanígy, külön jönnek; ha nem jönnek, a borító marad
   if (lista.length) {
     const p_ids = lista.map((x) => x.id).filter(Boolean);
-    const [cimek, kepek, elo] = await Promise.all([
+    const [cimek, kepek, elo, sziv] = await Promise.all([
       rpcJson(env, 'web_tura_cimek', { p_ids, p_nyelv: lang }).catch((e) => { console.error('[kereso] címek:', e.message); return null; }),
       rpcJson(env, 'web_tura_kepek_lista', { p_ids }).catch((e) => { console.error('[kereso] képek:', e.message); return null; }),
       rpcJson(env, 'web_elo', { p_ids }).catch((e) => { console.error('[kereso] előjelentkezés:', e.message); return null; }), // 348
+      rpcJson(env, 'web_szivek', { p_ids }).catch((e) => { console.error('[kereso] szív:', e.message); return null; }), // 355
     ]);
     const bongeszo = pickLang(request);
     const nyKer = (lang === 'hu' ? bongeszo !== 'hu' : bongeszo === 'hu') ? lang : '';
@@ -405,6 +407,7 @@ export async function kereso({ request, env }, lang) {
       if (cimek && cimek[x.id]) { x.title = cimek[x.id]; x.ny = lang; }
       if (kepek && Array.isArray(kepek[x.id])) x.kepek = kepek[x.id];
       if (elo && elo[x.id]) x.elo = elo[x.id];
+      if (sziv && sziv[x.id]) x.sziv = sziv[x.id];
       x.nyKer = nyKer;
     }
   }
@@ -545,7 +548,7 @@ ${b.mod ? `<script>try{localStorage.setItem('aihoy_mod','${b.mod === 'fold' ? 'f
   <a href="${lang === 'hu' ? '/biztonsag' : '/safety'}">${esc(sz.biztonsag)}</a>
 </footer>
 <script>(function(){var h=document.querySelector('.fejlec'),g=h&&h.querySelector('.brand-logo');if(!g)return;var erinto=window.matchMedia&&matchMedia('(hover: none)').matches;g.addEventListener('click',function(e){if(erinto&&!h.classList.contains('nyitva')){e.preventDefault();e.stopPropagation();h.classList.add('nyitva');}});document.addEventListener('click',function(e){if(!g.contains(e.target))h.classList.remove('nyitva');});document.addEventListener('keydown',function(e){if(e.key==='Escape')h.classList.remove('nyitva');});window.addEventListener('scroll',function(){h.classList.remove('nyitva');},{passive:true});})();</script>
-${lista.length ? `<span id="oszt-szo" class="sr" role="status"></span>${megosztScript(sz.masolva)}` : ''}${lista.some((x) => Array.isArray(x.kepek)) ? LAP_SCRIPT : ''}
+${lista.length ? `<span id="oszt-szo" class="sr" role="status"></span>${megosztScript(sz.masolva)}${SZIV_JS}` : ''}${lista.some((x) => Array.isArray(x.kepek)) ? LAP_SCRIPT : ''}
 </body>
 </html>`;
 
@@ -680,6 +683,13 @@ h2{font-family:'Archivo',system-ui,sans-serif;font-size:24px;color:#fff;margin-b
 .tk-buborek{position:absolute;right:0;top:calc(100% + 6px);padding:6px 11px;border-radius:9px;background:#EAF1F5;color:#0A1628;font-size:13px;font-weight:600;
   line-height:1.2;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
 .tk-oszt.kesz .tk-buborek{opacity:1}
+/* 355: szív a kép bal alsó sarkában */
+.tk-sziv{position:absolute;left:8px;bottom:8px;z-index:3;min-width:44px;height:44px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:7px;padding:0 11px;
+  border:1px solid rgba(234,241,245,.28);background:rgba(10,22,40,.82);color:#fff;font:inherit;font-size:14px;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .2s,border-color .2s}
+.tk-sziv .ic{width:20px;height:20px}
+.tk-sziv:hover,.tk-sziv[aria-pressed="true"]{border-color:rgba(255,122,142,.75)}
+.tk-sziv:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.tk-land .tk-sziv{background:rgba(24,32,14,.86)}${SZIV_CSS}
 .tk-mod{max-width:calc(100% - 72px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tk-test{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
 .tk-test h3{font-family:'Archivo',system-ui,sans-serif;font-size:19px;line-height:1.25;color:#fff;margin-bottom:4px}

@@ -146,6 +146,7 @@ const DICT = {
     appbanCim: "Ezt az appban tudod megnézni", appbanSzoveg: "A részletek az appban vannak. Telepítés után koppints újra erre a linkre.", appbanTobbi: "A többi az appban.", // 330 (145)
     fordAuto: "Automatikus fordítás", fordEredeti: "Eredeti szöveg", fordVissza: "Fordítás", // 332 (146)
     tripShare: 'Megosztás', tripCopyLink: 'Link másolása', tripCopied: 'Link másolva', // 321
+    sziv: 'Tetszik', szivDb: '{n} embernek tetszik', // 355
     tripFull: 'Betelt',
     tripOrganizer: 'Szervező: {name}',
     tripInitiator: 'Kezdeményező: {name}', // 252 (128): közös foglalás
@@ -236,6 +237,7 @@ const DICT = {
     appbanCim: "You can see this in the app", appbanSzoveg: "The details are in the app. After installing, tap this link again.", appbanTobbi: "The rest is in the app.", // 330 (145)
     fordAuto: "Automatic translation", fordEredeti: "Original text", fordVissza: "Translation", // 332 (146)
     tripShare: 'Share', tripCopyLink: 'Copy link', tripCopied: 'Link copied', // 321
+    sziv: 'Like', szivDb: '{n} people like this', // 355
     tripFull: 'Fully booked',
     tripOrganizer: 'Organizer: {name}',
     tripInitiator: 'Initiator: {name}', // 252 (128): közös foglalás
@@ -326,6 +328,7 @@ const DICT = {
     appbanCim: "Ovo možeš vidjeti u aplikaciji", appbanSzoveg: "Detalji su u aplikaciji. Nakon instalacije ponovno dodirni ovaj link.", appbanTobbi: "Ostalo je u aplikaciji.", // 330 (145)
     fordAuto: "Automatski prijevod", fordEredeti: "Izvorni tekst", fordVissza: "Prijevod", // 332 (146)
     tripShare: 'Podijeli', tripCopyLink: 'Kopiraj poveznicu', tripCopied: 'Poveznica kopirana', // 321
+    sziv: 'Sviđa mi se', szivDb: 'Oznaka „sviđa mi se”: {n}', // 355
     tripFull: 'Popunjeno',
     tripOrganizer: 'Organizator: {name}',
     tripInitiator: 'Pokretač: {name}', // 252 (128): közös foglalás
@@ -416,6 +419,7 @@ const DICT = {
     appbanCim: "Αυτό μπορείς να το δεις στην εφαρμογή", appbanSzoveg: "Οι λεπτομέρειες είναι στην εφαρμογή. Μετά την εγκατάσταση πάτησε ξανά αυτόν τον σύνδεσμο.", appbanTobbi: "Τα υπόλοιπα στην εφαρμογή.", // 330 (145)
     fordAuto: "Αυτόματη μετάφραση", fordEredeti: "Αρχικό κείμενο", fordVissza: "Μετάφραση", // 332 (146)
     tripShare: 'Κοινοποίηση', tripCopyLink: 'Αντιγραφή συνδέσμου', tripCopied: 'Ο σύνδεσμος αντιγράφηκε', // 321
+    sziv: 'Μου αρέσει', szivDb: '«Μου αρέσει»: {n}', // 355
     tripFull: 'Πλήρες',
     tripOrganizer: 'Διοργανωτής: {name}',
     tripInitiator: 'Συντονιστής: {name}', // 252 (128): közös foglalás
@@ -506,6 +510,7 @@ const DICT = {
     appbanCim: "To zobaczysz w aplikacji", appbanSzoveg: "Szczegóły są w aplikacji. Po instalacji dotknij ponownie tego linku.", appbanTobbi: "Reszta w aplikacji.", // 330 (145)
     fordAuto: "Tłumaczenie automatyczne", fordEredeti: "Tekst oryginalny", fordVissza: "Tłumaczenie", // 332 (146)
     tripShare: 'Udostępnij', tripCopyLink: 'Kopiuj link', tripCopied: 'Link skopiowany', // 321
+    sziv: 'Lubię to', szivDb: 'Polubienia: {n}', // 355
     tripFull: 'Komplet',
     tripOrganizer: 'Organizator: {name}',
     tripInitiator: 'Inicjator: {name}', // 252 (128): közös foglalás
@@ -596,6 +601,7 @@ const DICT = {
     appbanCim: "Das kannst du in der App ansehen", appbanSzoveg: "Die Details findest du in der App. Tippe nach der Installation noch einmal auf diesen Link.", appbanTobbi: "Der Rest steht in der App.", // 330 (145)
     fordAuto: "Automatische Übersetzung", fordEredeti: "Originaltext", fordVissza: "Übersetzung", // 332 (146)
     tripShare: 'Teilen', tripCopyLink: 'Link kopieren', tripCopied: 'Link kopiert', // 321
+    sziv: 'Gefällt mir', szivDb: 'Gefällt {n} Leuten', // 355
     tripFull: 'Ausgebucht',
     tripOrganizer: 'Veranstalter: {name}',
     tripInitiator: 'Initiator: {name}', // 252 (128): közös foglalás
@@ -686,6 +692,7 @@ const DICT = {
     appbanCim: "Puoi vederlo nell'app", appbanSzoveg: "I dettagli sono nell'app. Dopo l'installazione tocca di nuovo questo link.", appbanTobbi: "Il resto è nell'app.", // 330 (145)
     fordAuto: "Traduzione automatica", fordEredeti: "Testo originale", fordVissza: "Traduzione", // 332 (146)
     tripShare: 'Condividi', tripCopyLink: 'Copia link', tripCopied: 'Link copiato', // 321
+    sziv: 'Mi piace', szivDb: 'Piace a {n} persone', // 355
     tripFull: 'Al completo',
     tripOrganizer: 'Organizzatore: {name}',
     tripInitiator: 'Promotore: {name}', // 252 (128): közös foglalás
@@ -955,6 +962,7 @@ export function fmtDate(iso) {
 // A sorok és címkék ikonjai. Belső, fix jelölők — nem felhasználói szöveg,
 // ezért nem mennek át az esc()-en.
 const ICONS = {
+  sziv: '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>', // 355
   share: '<path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/>',
   link: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
   calendar: '<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>',
@@ -991,6 +999,37 @@ export function icon(name) {
     ? `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${body}</svg>`
     : '';
 }
+
+/**
+ * 355 (159): SZÍV — belépés nélkül nyomható. A szám csak 5-től látszik (a szerver adja), név soha.
+ * A gomb rejtve megy ki, a script teszi láthatóvá (JavaScript nélkül nem működne). `felirat`: szöveggel együtt (a túra lapján).
+ */
+export function szivGomb(lang, id, db, { oszt = '', felirat = false } = {}) {
+  const n = Number(db) > 0 ? Number(db) : 0;
+  const hany = n ? t(lang, 'szivDb', { n }) : '';
+  return `<button type="button" hidden class="sziv ${oszt}" data-sziv="${esc(id)}" data-hany="${esc(t(lang, 'szivDb', { n: '#' }))}" aria-pressed="false" aria-label="${esc(t(lang, 'sziv'))}" title="${esc(hany || t(lang, 'sziv'))}">${icon('sziv')}${felirat ? `<span>${esc(t(lang, 'sziv'))}</span>` : ''}<b class="sziv-db"${n ? '' : ' hidden'}>${n || ''}</b></button>`;
+}
+
+export const SZIV_CSS = `
+.sziv[hidden],.sziv-db[hidden]{display:none!important}
+button.sziv .ic{color:#FF7A8E;transition:transform .25s cubic-bezier(.3,1.6,.6,1)}
+button.sziv[aria-pressed="true"] .ic{fill:currentColor;color:#FF5C76}
+.sziv.dob .ic{transform:scale(1.35)}
+.sziv-db{font-weight:700;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){.sziv .ic{transition:none}.sziv.dob .ic{transform:none}}`;
+
+/** A böngésző túránként egy véletlen jelet jegyez meg (localStorage `aihoy_sziv`): ettől marad piros, és ettől vonható vissza. */
+export const SZIV_JS = `<script>(function(){var gs=[].slice.call(document.querySelectorAll('[data-sziv]'));if(!gs.length||!window.fetch||!window.crypto||!crypto.getRandomValues)return;
+var K='aihoy_sziv',T={};try{T=JSON.parse(localStorage.getItem(K))||{};}catch(e){}
+function ment(){try{var k=Object.keys(T);while(k.length>300)delete T[k.shift()];localStorage.setItem(K,JSON.stringify(T));}catch(e){}}
+function uj(){var b=crypto.getRandomValues(new Uint8Array(16));b[6]=b[6]&15|64;b[8]=b[8]&63|128;return [].map.call(b,function(x,i){return([4,6,8,10].indexOf(i)>-1?'-':'')+('0'+x.toString(16)).slice(-2);}).join('');}
+function mind(id,f){gs.forEach(function(g){if(g.getAttribute('data-sziv')===id)f(g);});}
+function jel(id,be){mind(id,function(g){g.setAttribute('aria-pressed',be?'true':'false');});}
+function szam(id,n){mind(id,function(g){var s=g.querySelector('.sziv-db');s.textContent=n||'';s.hidden=!n;g.title=n?g.getAttribute('data-hany').replace('#',n):g.getAttribute('aria-label');});}
+var fut={};gs.forEach(function(g){var id=g.getAttribute('data-sziv');g.hidden=false;if(T[id])g.setAttribute('aria-pressed','true');
+g.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();if(fut[id])return;fut[id]=true;var be=!T[id],j=T[id]||uj();
+if(be){T[id]=j;g.classList.add('dob');setTimeout(function(){g.classList.remove('dob');},180);}else delete T[id];ment();jel(id,be);
+fetch('/api/sziv',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:id,jel:j,be:be}),keepalive:true}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){fut[id]=false;szam(id,d.db);}).catch(function(){fut[id]=false;if(be)delete T[id];else T[id]=j;ment();jel(id,!be);});});});})();</script>`;
 
 /**
  * Címke-szövegből leveszi a vezető emojit (a szótárban és az app
